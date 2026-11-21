@@ -20,3 +20,14 @@ release; local absolute paths in the scripts listed below were made relative to 
 | `r13/run_red270A.sh` | 88400eb159edb8f6deb1a3b7ab91d48fcd91bc32d0eea3b714b7768a7c15143c | f854ecfc0c79371e49bc87736ec91065bfd3905c379ed3beb5f8d332a82dff76 |
 | `r13/sc_e300.py` | d74ddaa9b9c2d2a2d1df45f160f0b1990b56c0ea34e43a39b65480d1486bec14 | b070741ba9e5531d54ae6d163389f841bdc589007579a2559c6eadf4b672bee6 |
 | `r13/sc_final.py` | 194041622666ea686df63a5bf1bd71b90ac850e93681a560ade95a66ea639561 | b3dfc4052f95c78d9e45830a8050ee7b8b2a850f675888f256f1a912a03e0ce1 |
+
+Added 22 November 2026 (round 16, c* + 9/25000): the folder `r16/` (new files, copied unchanged from our working
+repository except the first line of `r16/ROUND16.md`, whose status sentences were rewritten for the public copy), and
+proof v6 as `r13/SELF_CONTAINED.md` (only its status sentence differs from our working copy). `r16/hashes_r16_e360.txt`
+refers to the lab versions; `r16/certA_r16.py`, `r16/certB_r16.py`, `r16/params_r16_e360.json` and
+`r16/cert_r16_e360.json` are byte-identical to them.
+
+| file | SHA-256 of the lab version | SHA-256 here |
+|---|---|---|
+| `r16/ROUND16.md` | 294f287aa1b480dca061818de1d2ac3eeb8650326324c07f39a67c717dc45340 | 5109490f41a1b82c7dfe6532f021005cbad0b8d5b4da4d95eaa46d067bc5ea7d |
+| `r13/SELF_CONTAINED.md` (v6) | 638046ab71fe05190d8962e1b0e43728719d17b3e7fe78967ece2f154a9ec02c | 3138be787b5a73a017b9df93eae15d19d17cb6a02b95b577f00e667e04b80592 |

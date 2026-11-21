@@ -1,0 +1,117 @@
+# Round 16 (21-22 Nov 2026): an exact form of E F and the LP-dual G side (NOTEBOOK 13.15 draft)
+
+Quantavane union-closed work. Public copy of 22 Nov 2026 (the only change from our working copy is in this line, up to "Builds on"): not yet peer reviewed; the complete proof, with these two lemmas as Lemmas 6.6 and 6.7, is `../r13/SELF_CONTAINED.md` (v6). Builds on Theorem JB (NOTEBOOK 13.3, SELF_CONTAINED.md v5 Sec. 5)
+and replaces its G-side relaxation (Lemma 13.2 / Lemma 6.2 with N1, N3, N6, N7 and the kernels (I3), S2-kappa_F, (I9)) by a
+relaxation that equals the ideal per-law bound at the binding laws. Everything on the T side (Lemma 13.3, N2, N4), the scalar
+condition N5 and Theorem JB itself are unchanged.
+
+Notation as NOTEBOOK 13.2. Natural logarithms; L = ln 2; h(x) = -x ln x - (1-x) ln(1-x); I(x,y) = xy(1 + tau(1-x)(1-y));
+phi(x) = sqrt(h(I(x,x))/L); F(x,y) = h(xy) + qL phi(x)phi(y) - y h(x) - x h(y); R(x) = F(r,x)/(qL). For a law of X on [0,1]:
+s = E X, e = E h(X), t = E phi(X). EF := E F(X, X') for INDEPENDENT copies X, X' (SU: EF = U + qL t^2 - 2 s e).
+
+## 1. Lemma 6.6 (exact form of F; the omega bound)
+Let g(u) = u + (1-u) ln(1-u) (g(1) = 1) and c_k = 1/(k(k-1)), k >= 2.
+
+(i) For u in [0,1], g(u) = sum_{k>=2} c_k u^k (absolutely convergent; at u = 1 the sum telescopes to 1).
+(ii) For x, y in [0,1]: F(x,y) = qL phi(x) phi(y) - sum_{k>=2} c_k (x - x^k)(y - y^k).
+(iii) For every law of X on [0,1]: EF = qL t^2 - sum_{k>=2} c_k (s - E X^k)^2.
+(iv) Put omega(x) = [x^2 - 2x g(x) + g(x^2)] / phi(x) for 0 < x < 1 and omega(0) = omega(1) = 0. Then omega >= 0 and for every
+     law of X on [0,1]:   EF >= t (qL t - E omega(X)) = t E[qL phi(X) - omega(X)],
+     with EQUALITY for every law supported on {0, y, 1} (any y in (0,1)). omega is continuous on [0,1] (by (v) and (vi) it tends to 0 at
+     both ends), so E omega(X) is finite.
+
+Proof. (i) g(0) = g'(0) = 0 and g''(u) = 1/(1-u) = sum_{j>=0} u^j on [0,1); integrate twice; at u = 1 use monotone convergence
+(sum c_k = sum (1/(k-1) - 1/k) = 1 = g(1)).
+(ii) h(xy) = -xy ln x - xy ln y - (1-xy) ln(1-xy), y h(x) = -xy ln x - y(1-x) ln(1-x), x h(y) = -xy ln y - x(1-y) ln(1-y), so
+h(xy) - y h(x) - x h(y) = -(1-xy) ln(1-xy) + y(1-x) ln(1-x) + x(1-y) ln(1-y). With (1-u) ln(1-u) = g(u) - u this is
+x g(y) + y g(x) - xy - g(xy). By (i) and sum c_k = 1:
+x g(y) + y g(x) - xy - g(xy) = sum_k c_k [x y^k + y x^k - xy - x^k y^k] = -sum_k c_k (x - x^k)(y - y^k).
+(The conventions 0 ln 0 = 0 hold at the endpoints; every identity is between continuous functions on [0,1]^2.)
+(iii) Integrate (ii) against the product law; Fubini applies since |(x - x^k)(y - y^k)| <= 1 and sum c_k < infinity.
+(iv) phi > 0 on (0,1): I(x,x) = x^2 (1 + tau (1-x)^2) increases on [0,1] (derivative 2x[1 + tau(1-x)(1-2x)] > 0 as tau < 1/2) from
+0 to 1, so 0 < I(x,x) < 1 and h(I(x,x)) > 0 on (0,1). For k >= 2, x - x^k = 0 at x = 0 and x = 1, so with 1_(0,1) the indicator of
+(0,1) and Cauchy-Schwarz:
+  (E[X - X^k])^2 = (E[ sqrt(phi(X)) * (X - X^k)/sqrt(phi(X)) 1_(0,1)(X) ])^2 <= E[phi(X)] * E[(X - X^k)^2 / phi(X) 1_(0,1)(X)].
+Multiply by c_k and sum (Tonelli; all terms >= 0): sum_k c_k (s - E X^k)^2 <= t E[omega(X)], because
+sum_k c_k (x - x^k)^2 = x^2 sum c_k - 2x sum c_k x^k + sum c_k x^{2k} = x^2 - 2x g(x) + g(x^2) >= 0. Insert into (iii).
+Equality: Cauchy-Schwarz is an equality when (X - X^k)/phi(X) is a.s. constant on {0 < X < 1}; for a law on {0, y, 1} only the atom
+y lies in (0,1). QED.
+
+Remarks. (a) The bound acts only on EF and needs no moment beyond t and E omega(X); no 2-D certificate is needed (unlike (I9)).
+(b) It is exact on the laws that bind the round-15 relaxation (an atom at 0 plus an atom near the contact point y ~ 0.65; extra mass at
+1 is free for it because F(1, .) = F(0, .) = 0). (c) The series of g also appears in Costa-Sadhu 2610.02295 (proof of their Lemma
+"M decreasing" and eq. (tuned-F-D)), for a one-dimensional monotonicity argument; the product form (ii), its integrated form (iii) and the
+phi-weighted Cauchy-Schwarz bound (iv) are not in SU, Costa-Sadhu, Jiang or Liu (searched: "Cauchy", "Schwarz", "sum_{k", "series",
+"k(k-1)", "k(k+1)", "x - x^k" in the four sources, 21 Nov 2026).
+
+Bounds used by the programs near the endpoints (part of Lemma 6.6):
+(v) For 0 < x <= r: omega(x) <= x sqrt(L / (2 ln(1/x))) (increasing in x). Proof: sum c_k (x - x^k)^2 <= sum c_k x^2 = x^2;
+    x^2 <= I(x,x) <= 1/2 for x <= r (I increasing, I(r,r) = 1/2) and h increases on [0,1/2], so h(I(x,x)) >= h(x^2) >= 2 x^2 ln(1/x).
+(vi) For x in [1 - b, 1) with 0 < b <= 1/1000: omega(x) <= sqrt(L b ln(1/b)) / (1 - b). Proof: with eps' = 1 - x,
+    sum c_k x^2 (1 - x^{k-1})^2 <= sum c_k (1 - x^{k-1}) = 1 - g(x)/x = eps' ln(1/eps')/x; and u := 1 - I(x,x) =
+    2 eps' - eps'^2 - tau eps'^2 + 2 tau eps'^3 - tau eps'^4 lies in [eps', 2 eps'] subset (0, 1/e), so h(I) = h(u) >= u ln(1/u) >=
+    eps' ln(1/eps') (u ln(1/u) increases on (0, 1/e)); hence omega <= sqrt(L eps' ln(1/eps'))/x <= sqrt(L b ln(1/b))/(1 - b).
+(vii) (Program B) num(x) := x^2 - 2x g(x) + g(x^2) has num'(x) = -2(1-x) ln(1-x) - 2x ln(1+x) in [-2 ln 2, 2/e] on [0,1].
+
+## 2. Lemma 6.7 (G side, LP form) and the finite inequality N8
+Let X be a law with s >= m - eps and e >= z, with any CIID coupling (Theorem JB, (P_G)). From NOTEBOOK 13.2-13.4 (SU's identities):
+l_G - theta beta = lx(e) + [C Rbar - sigma']_+ + mu (a* e + d0 x - U) - theta (g + 2 (s - m + eps) e), x = e - e*,
+U = EF - qL t^2 + 2 s e, g = EF + Jp, Jp >= 0 (SU Lemma 2.1), lx(e) = (A0 + B') x_+ + (A0 - B') x_-,
+C Rbar - sigma' = E zeta(X) + b_m m with zeta(x) = C R(x) - (x - m) h(x) - D h(x)   (D, b_m: SU's constants; EXACT, SU (2.8) not used).
+Using Jp >= 0 (coefficient -theta <= 0) and Lemma 6.6(iv) (coefficient of EF is -(mu + theta) <= 0), with Dm := E[qL phi(X) - omega(X)]:
+  l_G - theta beta - Psi e <= N(X) - Psi e,
+  N(X) := lx(e) + [E zeta + b_m m]_+ + mu (a* e + d0 x) + mu qL t^2 - 2 (mu + theta) s e + 2 theta (m - eps) e - (mu + theta) t Dm.
+(P_G) with constant Psi therefore follows from: N(X) - Psi e <= 0 for every law with s >= m - eps, e >= z.
+
+Boxes. Cover [m - eps, 1] x [0, 1] (the possible values of (s, t); 0 <= phi <= 1) by finitely many boxes [s_lo, s_hi] x [t_lo, t_hi].
+For a law whose (s, t) lies in a box, every product of moments is bounded by a LINEAR functional of the law:
+  - s e >= s_lo e + z (s - s_lo)            ((s - s_lo)(e - z) >= 0), coefficient -2 (mu + theta) < 0;
+  - t^2 <= (t_lo + t_hi) t - t_lo t_hi      (chord of a convex function), coefficient mu qL > 0;
+  - t Dm >= t_lo Dm if Dm >= 0 and t Dm >= t_hi Dm if Dm <= 0, coefficient -(mu + theta) < 0;
+  - lx(e) = max over sig of the two linear pieces; [.]_+ = max over beta in {0,1}.
+So for each branch (sig, beta, dlt) in {+1,-1} x {0,1} x {+1,-1} (dlt = sign of Dm, imposed as the constraint dlt Dm >= 0):
+  N(X) - Psi e <= K0 + E psi(X)  with
+  psi(x) = c_h h(x) + beta zeta(x) + mu qL (t_lo + t_hi) phi(x) - 2 (mu + theta) z x - (mu + theta) t_* (qL phi(x) - omega(x)),
+  c_h = lx_sig + mu (a* + d0) - 2 (mu + theta) s_lo + 2 theta (m - eps) - Psi,  lx_+ = A0 + B', lx_- = -(A0 - B'),
+  K0 = (sig = +: -(A0 + B') e*; sig = -: (A0 - B') e*) + beta b_m m - mu d0 e* - mu qL t_lo t_hi + 2 (mu + theta) z s_lo,
+  t_* = t_lo (dlt = +1) or t_hi (dlt = -1).
+Weak LP duality: if y0 in R, y1..y6 >= 0 satisfy, for every x in [0,1],
+  Phi(x) := y0 + (y1 - y2) x + (y3 - y4) phi(x) - y5 h(x) - y6 dlt (qL phi(x) - omega(x)) - psi(x) >= 0,
+then for every law in the box with e >= z and dlt Dm >= 0:
+  E psi <= y0 + y1 s - y2 s + y3 t - y4 t - y5 e - y6 dlt Dm <= y0 + y1 s_hi - y2 s_lo + y3 t_hi - y4 t_lo - y5 z.
+**N8.** The boxes cover [m - eps, 1] x [0, 1]; every box carries all 8 branches; in each branch y1..y6 >= 0,
+Phi >= 0 on [0,1], and K0 + y0 + y1 s_hi - y2 s_lo + y3 t_hi - y4 t_lo - y5 z <= 0.
+N8 implies (P_G) with constant Psi. With (P_T) from N2 + N4 (NOTEBOOK 13.4, unchanged) and N5 (Gamma0 - Psi - 2 eps theta > 0),
+Theorem JB gives: every finite union-closed family with a nonempty member has an element in more than a fraction c* + eps of its members.
+
+Expanded, Phi = a0 + a1 x + a2 h(x) + a3 phi(x) + a4 omega(x) + a5 x h(x) + a6 h(r x) (R expanded):
+a0 = y0; a1 = y1 - y2 + 2(mu+theta) z + beta C h_r/(qL); a2 = -y5 - c_h + beta (C r/(qL) + D - m);
+a3 = y3 - y4 - y6 dlt qL - mu qL (t_lo + t_hi) + (mu+theta) t_* qL - beta C; a4 = y6 dlt - (mu+theta) t_*; a5 = beta; a6 = -beta C/(qL).
+
+## 3. Parameters (params_r16_e360.json) and what is used from SU
+eps = 9/25000 (3.6e-4), z = 77/200, a0 = 9/50, mu = 14/5, theta = 23, Psi = 39/2500 (0.0156), e1 = 1/200, the 8 minorants of round 13.
+Gamma0 = 0.0324183331206 (a0 = 9/50, mu = 14/5, as round 15); N5 margin Gamma0 - Psi - 2 eps theta = 2.583331206e-4.
+Float per-law sup of N/e at these parameters (LP over laws on a grid; equals the 2-atom family {0, y*} with y* = 0.650936,
+pi* = 0.947488): 0.01532484 < Psi. T side float sup of Lambda_T/e: -0.0059 (not binding). N4's analytic small-e part:
+theta = 23 >= 12.5 mu q = 8.198; P_m = mu (2(m - eps) - 1) - m - Gamma0 + Psi > 0 and e1 <= P_m/(3.92 mu q).
+Inputs from Sadhu-Ursin used: Lemma 3.1 (budgets and fibre inequality), peeling, Lemma 6.1, S4 (kappa = 39/100, C = 13/25), Lemma 2.1
+(Jp >= 0), SU's identities for U, g, sigma', and on the T side (unchanged) Prop. 2.2 / (hregular), (hproduct), (point2), (hsmall).
+NO LONGER USED on the G side: the kernels (I3), S2-kappa_F and (I9), the moment-hull cuts (N6, N7), N1, SU (2.8). Still used: Theorem JB
+with Lemmas 3.1 (J >= 0) and 6.1, (I8) = S4 inside Theorem JB, and on the T side (I2)-(I7) as in Lemma 6.3; only (I9), N1, N3, N6, N7 are
+dropped from the proof.
+
+## 4. Certificates and checks
+gen_cert.py (float, untrusted): boxes adaptively (s-levels geometric from m - eps, t uniform, then split), dual LP per branch on a grid
+with an exchange step against a 404,001-point check grid, margin 2e-5 in Phi on the grid; rational y. Output cert_r16_e360.json.
+Program A certA_r16.py (Arb, 160 bits): coverage by exact area + pairwise-disjoint interiors; 8 branches per box; y >= 0; scalar bound
+(Arb); Phi >= 0 by depth-first bisection with monotone enclosures of h, phi, h(r x), x h(x), and of omega via Lemma 6.6(v)/(vi) on the
+end intervals and, inside, num/phi with num enclosed termwise (x^2, x g(x) and g(x^2) are each increasing), divided by the phi enclosure. N2, N4, N5 as certA_v2.py.
+Program B certB_r16.py (binary64 with one-ulp outward rounding, mpmath.iv point values and scalar bounds): coverage strip by strip
+(t-intervals chain from 0 to 1 in every elementary s-strip); branches; y >= 0; scalar bound in mpmath.iv; Phi >= 0 by breadth-first
+bisection, coefficients recomputed in mpmath.iv, zeta enclosed as ONE function through R (one term at a time, not A's a0..a6 expansion),
+omega via (v)/(vi) on the end intervals and num from endpoint values with the derivative bound (vii) inside. Both programs stop with a
+LOCATED failure when the rigorous value of Phi at the midpoint of a failing interval is negative. N2, N4, N5 as certB_v2.py.
+Red controls (each must FAIL in both programs): y0 of the hardest certificate lowered by 1e-4 (Phi < 0 located at x = 0.6484375);
+the multipliers of the hardest box swapped with those of a neighbouring box; one box removed (coverage); one branch
+removed; Psi = 3/200 (below the per-law sup; the point control at mu* gives N - Psi e = +1.99094e-4 in both programs, so no certificate
+can pass); eps = 19/50000 (N5 fails).

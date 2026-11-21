@@ -1,6 +1,10 @@
-# Union-closed families: c_UC ≥ c* + 3.0·10⁻⁴, a barrier for the method, and unions of translates
+# Union-closed families: c_UC ≥ c* + 3.6·10⁻⁴, a barrier for the method, and unions of translates
 
 **Status: verified by two independent programs and an internal referee; not yet peer reviewed.**
+
+**22 November 2026:** the bound moved from c* + 3.0·10⁻⁴ (20 November) to c* + 9/25000 = c* + 3.6·10⁻⁴. The new step is an
+exact identity for the function F of the method, which turns one side of the proof into a linear program over laws
+(`r16/ROUND16.md`; Lemmas 6.6 and 6.7 of the proof).
 
 Author: Arhan Canli (Quantavane, arhan@quantavane.com). On the use of AI, see
 [Authorship and the role of AI](#authorship-and-the-role-of-ai).
@@ -11,12 +15,12 @@ A finite family of sets is union-closed if the union of any two members is a mem
 conjecture says that every finite union-closed family with a nonempty member has an element in at least half of its
 members. Let c_UC be the largest constant for which "at least a proportion c_UC" is true.
 
-**Theorem.** c_UC ≥ c* + 3/10000 = 0.38318525996679779…, where c* = 0.38288525996679… is the limit of the
+**Theorem.** c_UC ≥ c* + 9/25000 = 0.38324525996679779…, where c* = 0.38288525996679… is the limit of the
 single-coordinate entropy method (Costa and Sadhu).
 
-This is 3.0·10⁻⁴ above the bound 0.3828852549667978 of Costa and Sadhu (arXiv:2610.02295). The proof is
-computer-assisted: `r13/SELF_CONTAINED.md` (v5) is the complete proof, with every finite inequality reduced to checks
-that two programs certify.
+This is 3.6·10⁻⁴ above the bound 0.3828852549667978 of Costa and Sadhu (arXiv:2610.02295). The proof is
+computer-assisted: `r13/SELF_CONTAINED.md` (v6) is the complete proof, with every finite inequality reduced to checks
+that two programs certify. The step that is new in v6 is also written out on its own in `r16/ROUND16.md`.
 
 ## The earlier work this builds on
 
@@ -33,28 +37,51 @@ that two programs certify.
 
 New here: one shared gap budget with per-law losses in one random order (Theorem 6.2), the Cauchy–Schwarz fibre bound
 for removed coordinates (Lemma 6.1), Lemma 3.2(d), the joint kernel input (I9) and its certificate, the moment-hull
-cuts (Lemma 6.4), the Jensen-free kernel bounds (Lemma 6.5) and the finite inequalities N1–N7. The previous version
-(c* + 2.9·10⁻⁴, proof v4, without Lemma 6.5) is commit 41a2e8f of this repository; its programs and parameter file
-(`r13/certA_cut.py`, `r13/certB_cut.py`, `r13/params_e290.json`) are still here.
+cuts (Lemma 6.4), the Jensen-free kernel bounds (Lemma 6.5), the finite inequalities N1–N7, and in v6 the exact form
+F(x,y) = qL φ(x)φ(y) − Σ_{k≥2} (x − x^k)(y − y^k)/(k(k−1)) with the φ-weighted Cauchy–Schwarz bound
+E F(X,X′) ≥ t E[qL φ(X) − ω(X)], exact on every law on {0, y, 1} (Lemma 6.6), and the G side as a linear program over laws
+with dual certificates (Lemma 6.7, the finite inequality N8). The power series of g(u) = u + (1 − u) log(1 − u) used in
+Lemma 6.6 also appears in Costa and Sadhu (arXiv:2610.02295), in a one-dimensional monotonicity argument. The previous
+version (c* + 3.0·10⁻⁴, proof v5, without Lemmas 6.6 and 6.7) is commit 2830d88 of this repository; v6 still contains it
+(Lemmas 6.2–6.5 with N1–N7), and its programs and parameter file (`r13/certA_v2.py`, `r13/certB_v2.py`,
+`r13/params_r15_e300.json`) are still here. Proof v4 (c* + 2.9·10⁻⁴) is commit 41a2e8f.
 
 ## Checking it: one command
 
-    PYTHON=/path/to/python sh check.sh          # Python with python-flint and mpmath; about 1.5-2 hours
-    PYTHON=/path/to/python sh check.sh full     # also Program B on N4 and N3, about 16-18 hours
+    PYTHON=/path/to/python sh check.sh          # Python with python-flint and mpmath; about 2 hours on one core
+    PYTHON=/path/to/python sh check.sh r15      # the previous value c* + 3.0·10⁻⁴ instead; about 1.5-2 hours
+    PYTHON=/path/to/python sh check.sh r15full  # as r15, plus Program B on N4 and N3, about 16-18 hours
 
-- **Program A** (`r13/certA_v2.py`, python-flint/Arb) and **Program B** (`r13/certB_v2.py`, binary64 intervals
-  widened outward plus mpmath.iv), written separately, certify N1–N7 for `r13/params_r15_e300.json`. Recorded counts
+- **Program A** (`r16/certA_r16.py`, python-flint/Arb) and **Program B** (`r16/certB_r16.py`, binary64 intervals
+  widened outward plus mpmath.iv), written separately, certify N5, N8, N2 and N4 for `r16/params_r16_e360.json` with the
+  5,456 dual certificates in `r16/cert_r16_e360.json` (682 boxes × 8 branches, 1.9 MB, SHA-256 15dd1f7f…; made by the
+  floating-point generator `r16/gen_cert.py`, which is not trusted and not needed for checking). Both programs recompute
+  every inequality from the parameter file and read only the boxes, branches and rational multipliers from the
+  certificate file. Recorded counts (22 November 2026): N5 margin 2.5833·10⁻⁴; N8 PASS with worst scalar bound
+  −3.85·10⁻⁵ (35,327,314 intervals in A, 67,588,994 in B); N2 38,814; N4 6,055,039 (A), 6,052,229 (B); all PASS
+  (`r16/certA_r16_e360.log`, `r16/certB_r16_e360.log`; hashes `r16/hashes_r16_e360.txt`, which refer to the lab
+  copies). These runs used the committed files in our working tree; a full run of `check.sh` from a fresh clone of this
+  repository is the reproduction step, and its log will be added here.
+- **Red controls** (each must be refused by both programs), run by `check.sh` in about 10 seconds or on their own with
+  `sh r16/run_red_r16.sh /path/to/python params_r16_e360.json cert_r16_e360.json` (inputs built by `r16/make_red.py`):
+  the hardest certificate's y0 lowered by 10⁻⁴; the hardest box given a neighbouring box's multipliers; one box
+  removed; one branch removed; Ψ = 3/200, below the floating-point per-law supremum, together with a point control at
+  the binding two-atom law, where N − Ψe = +1.99·10⁻⁴ in both programs, so no certificate can pass there; and
+  ε = 19/50000, which fails N5. Log: `r16/red_r16_e360.log`.
+- **The previous value** c* + 3.0·10⁻⁴ (`sh check.sh r15`): Program A (`r13/certA_v2.py`) and Program B
+  (`r13/certB_v2.py`) certify N1–N7 for `r13/params_r15_e300.json`. Recorded counts
   (fresh clone at the lab's commit 9ddf4556): N5 margin 5.8333·10⁻⁵; N1 757; N2 38,814; N6 232,393; N7 272,367;
   N4 3,734,909 (A), 3,732,593 (B); N3 43,249,271 boxes (A), 226,118,751 (B); all PASS (`r13/certA_r15_e300_cap30M.log`
   and `r13/certA_r15_e300.log`, `r13/fresh_clone/fresh_certA_r15_e300.log`, `r13/fresh_clone/fresh_certB_r15_e300.log`;
   hashes `r13/hashes_r15_e300.txt`, which refer to the lab copies).
-- **Red controls** (each must fail): eps = 3.05·10⁻⁴ fails N5 in both programs (run by `check.sh`); a six-component cut
+  Its red controls (each must fail): eps = 3.05·10⁻⁴ fails N5 in both programs (run by `check.sh r15`); a six-component cut
   made negative at x = 0 fails N7 (Program A, located; Program B by its value −10⁻⁶ at x = 0); Ψ below its float
   supremum and the six-component cuts removed are refused as point controls in both programs
   (`r13/redpoint300_final.log`); earlier parameter sets have their own controls (Section 8 of the proof).
 - **The certified inputs** (I1)–(I8), by two programs each, after a code audit: `r13/lane1_fixed/` (Program A
   `progA_checks.py` groups SC, K, W, Z, C, H, G1–G4 and `closure.py`; Program B `progB.c`, C with MPFR), logs in
-  `r13/lane1_fixed/logs/`. (I9): `r13/jk_kernels/` (group GK2, both programs, red controls). Boppana: `r13/boppana/`.
+  `r13/lane1_fixed/logs/`. (I9), used only by the 3.0·10⁻⁴ proof and earlier: `r13/jk_kernels/` (group GK2, both
+  programs, red controls). Boppana: `r13/boppana/`.
   These were run in the lab on 18–19 November 2026; their scripts contain the lab's paths.
 
 ## Also here
@@ -81,6 +108,8 @@ The few files edited for this public copy (status sentences, local paths) are li
 ## Not yet done
 
 - Outside review: none yet. A paper is in preparation.
+- Lemmas 6.6 and 6.7 (22 November) have been read by one internal referee (VALID WITH FIXES, all applied), not yet by a
+  second.
 - Lean 4: not started. The plan is a Lean check of the finite certificate layer; the analytic reduction stays a written
   proof.
 
@@ -100,13 +129,13 @@ Documents, parameter files, logs and text are under CC BY 4.0 (`LICENSE`); the c
 
 ## How to cite
 
-Please cite as: Arhan Canli, *Union-closed families: c_UC ≥ c* + 3.0·10⁻⁴*,
+Please cite as: Arhan Canli, *Union-closed families: c_UC ≥ c* + 3.6·10⁻⁴*,
 https://github.com/arhancanli/quantavane-union-closed (2026), together with Sadhu–Ursin and Costa–Sadhu.
 
 ```bibtex
 @misc{quantavane-union-closed,
   author       = {Canli, Arhan},
-  title        = {Union-closed families: {$c_{\mathrm{UC}} \ge c^* + 3.0 \cdot 10^{-4}$}, a barrier for the method, and unions of translates},
+  title        = {Union-closed families: {$c_{\mathrm{UC}} \ge c^* + 3.6 \cdot 10^{-4}$}, a barrier for the method, and unions of translates},
   year         = {2026},
   howpublished = {\url{https://github.com/arhancanli/quantavane-union-closed}},
   note         = {Quantavane; CC BY 4.0; code MIT}

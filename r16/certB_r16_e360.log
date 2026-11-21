@@ -1,0 +1,19 @@
+START Sun Nov 22 00:45:30 +04 2026
+Program B r16 (binary64 outward + mpmath.iv); params params_r16_e360.json; certificates cert_r16_e360.json
+m in [0.617114740033202, 0.6171147400332022], Gamma0 in [0.03241833312063103, 0.03241833312063104], A0+B' in [0.2493536242735969, 0.24935362427359695], A0-B' in [0.03168029970569962, 0.03168029970569963], SMIN = 0.6167547400332019
+N5: PASS (0.0002583331206310347) [0.0s]
+  N8 progress 0/5456: 977 intervals, 0s
+  N8 progress 500/5456: 2605423 intervals, 133s
+  N8 progress 1000/5456: 7209061 intervals, 385s
+  N8 progress 1500/5456: 13342899 intervals, 695s
+  N8 progress 2000/5456: 18577599 intervals, 922s
+  N8 progress 2500/5456: 24869251 intervals, 1265s
+  N8 progress 3000/5456: 30361669 intervals, 1658s
+  N8 progress 3500/5456: 36973887 intervals, 2014s
+  N8 progress 4000/5456: 44159489 intervals, 2327s
+  N8 progress 4500/5456: 51042365 intervals, 2658s
+  N8 progress 5000/5456: 60467175 intervals, 2984s
+N8: PASS (certificates [0, 5456) step 1 of 5456: 682 boxes in 17 strips, 5456 branches, 67588994 intervals; worst scalar bound -3.851857e-05) [3229.7s]
+N2: PASS (38814) [0.5s]
+N4: PASS (6052229) [301.2s]
+END Sun Nov 22 01:44:23 +04 2026

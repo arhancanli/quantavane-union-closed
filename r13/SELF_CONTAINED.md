@@ -1,25 +1,31 @@
-# c_UC >= c* + 3.0e-4: one self-contained proof (v5: v4 plus Jensen-free kernels, Lemma 6.5 and N7)
+# c_UC >= c* + 3.6e-4: one self-contained proof (v6: v5 with the G side replaced by the exact form of E F, Lemmas 6.6-6.7 and N8)
 
 Quantavane union-closed lane, round 13. Draft written 18 Nov 2026, 20:4x +04; updated 21:2x to the 2.3e-4 parameter set; v2 21:57 (all fixes of
 the full fresh referee); v2.1 23:0x (all fixes of the short referee of the added parts); v3 19 Nov 00:1x (the new input (I9) and
 the 2.7e-4 parameters; short fresh referee VALID WITH FIXES, applied; v3 kept as `SELF_CONTAINED_v3_e270.md`); v4 19 Nov 13:4x
 (round 14: Lemma 6.4, the finite inequality N6, N3 on D_G cut by N6's cuts, and the 2.85e-4 and 2.9e-4 parameters; v4 kept as
-`SELF_CONTAINED_v4_e290.md`); v5 20 Nov 19:0x (round 15: Lemma 6.5, N7, w_lo in EF_lo, and the 3.0e-4 parameters; v2.1 kept as `SELF_CONTAINED_v2_1_e230.md`; Appendices A-B fold in every finite-check reduction, so this file stands alone; v1 is kept as
-`SELF_CONTAINED_v1_refereed.md`). Public copy (deposit of 20 Nov 2026; this status sentence is the only change): not yet peer reviewed. Every lemma taken from Sadhu-Ursin (SU: A. Sadhu and T. Ursin, "An improved lower bound for union-closed
+`SELF_CONTAINED_v4_e290.md`); v5 20 Nov 19:0x (round 15: Lemma 6.5, N7, w_lo in EF_lo, and the 3.0e-4 parameters; v5 kept as `SELF_CONTAINED_v5_e300.md`);
+v6 22 Nov 02:0x (round 16: Lemma 6.6, the exact form E F = qL t^2 - sum_k (s - E X^k)^2/(k(k-1)) and the phi-weighted bound
+E F >= t E[qL phi(X) - omega(X)]; Lemma 6.7, the G side as a linear program over laws with dual certificates, the finite inequality N8;
+the 3.6e-4 parameters `../r16/params_r16_e360.json`; the round-16 statement is `../r16/ROUND16.md`; v2.1 kept as `SELF_CONTAINED_v2_1_e230.md`; Appendices A-B fold in every finite-check reduction, so this file stands alone; v1 is kept as
+`SELF_CONTAINED_v1_refereed.md`). Public copy (deposit of 22 Nov 2026; this status sentence is the only change): not yet peer reviewed. Every lemma taken from Sadhu-Ursin (SU: A. Sadhu and T. Ursin, "An improved lower bound for union-closed
 families", Zenodo 10.5281/zenodo.23322347, v1, 12 Oct 2026, unrefereed) is credited to them and re-proved here. SU equations are
 cited by their LaTeX labels (paper.tex in `../../../union-closed/lit/zen_23322347/UC92_compact/`). The new parts (Lemma 6.1,
-Theorem JB, Lemmas 6.2-6.3, Lemma 3.2(d), N1-N5, Appendix B; NOTEBOOK.md Sec. 13) are ours. Status of every ingredient: Section 9.
+Theorem JB, Lemmas 6.2-6.7, Lemma 3.2(d), N1-N8, Appendix B; NOTEBOOK.md Sec. 13) are ours. Status of every ingredient: Section 9.
 
 **Theorem.** Every finite union-closed family with a nonempty member has an element that belongs to more than a fraction
-c* + 3/10000 = 0.38318525996679779... of its members. Hence c_UC >= c* + 3.0e-4 (parameter file `params_r15_e300.json`).
-(Without Lemma 6.5, the same proof with `params_e290.json` or `params_e285.json` gives c* + 2.9e-4 or c* + 2.85e-4. v3 of this document, without Lemma 6.4 and
+c* + 9/25000 = 0.38324525996679779... of its members. Hence c_UC >= c* + 3.6e-4 (parameter file `../r16/params_r16_e360.json`;
+the G side is Lemma 6.7 with N8, the T side Lemma 6.3 with N2 and N4, as stated in Section 7).
+(v5 of this document, with Lemmas 6.2, 6.4 and 6.5 on the G side and `params_r15_e300.json`, gives c* + 3.0e-4. Without Lemma 6.5, the same proof with `params_e290.json` or `params_e285.json` gives c* + 2.9e-4 or c* + 2.85e-4. v3 of this document, without Lemma 6.4 and
 with `params_e270.json`, gives c* + 2.7e-4; v2.1, also without (I9) and with `params_e230.json`, gives c* + 2.3e-4 and was refereed
 in full.) (If the family has one member, that member is
 nonempty and each of its elements has abundance 1; the rest of the proof assumes |F| >= 2. The same proof with the parameter files
 `params.json` and `params_e225.json` gives c* + 2e-4 and c* + 2.25e-4. Every parameter set is certified by two programs; the
 2.25e-4, 2.3e-4 and 2.7e-4 sets were checked by short fresh referees; the 2.85e-4 and 2.9e-4 sets use the same proof plus Lemma 6.4, and that change
 was checked by a short fresh referee (19 Nov 13:5x: VALID WITH FIXES, all applied); the 3.0e-4 set adds Lemma 6.5, checked by a
-short fresh referee (19 Nov 22:1x: VALID WITH FIXES, all applied).)
+short fresh referee (19 Nov 22:1x: VALID WITH FIXES, all applied); the 3.6e-4 set replaces the G side by Lemmas 6.6-6.7 and N8,
+checked by a fresh referee given only the round-16 statement, this document's v5 and the code (22 Nov 00:2x: VALID WITH FIXES,
+all applied).)
 Here c* = 1 - m with m from (1.1) below; c* = 0.38288525996679779... is the ceiling of every single-coordinate (mean-weighted
 product) entropy inequality (Costa-Sadhu, arXiv 2610.02295; Sadhu, Zenodo 10.5281/zenodo.22225967; see also Jiang, arXiv 2609.08291).
 
@@ -174,11 +180,14 @@ delta(a0) = sum_j (a_j - e*)[P(N >= j) - (1 - a0)]. The bracket lies in [a0 - 1,
 sum_j (a_j - e*) = H_G - d e*. Nothing here uses a0 = 3/8. QED.
 
 ## 6. The new parts (ours; NOTEBOOK.md Sec. 13)
-**Parameters** (`params_r15_e300.json`). eps = 3/10000, a0 = 9/50, mu = 14/5, theta = 61/2, Psi = 703/50000, kernel (I9), five cuts
-(Lemma 6.4) and 23 six-component cuts (Lemma 6.5) (z = 77/200, R_max = 431/2000, e1 = 1/200, eight minorants). With beta, b0, W, eta
-from Sec. 5, put A0 = W/2, B' = eta (t0 + D) + W (a0 - 1/2) - mu d0, Gamma0 = eta t0 - mu (1 - a*). Values: eta = 0.449986952230,
-W = 0.281033923979, A0 = 0.140516961990, B' = 0.108836662284, A0 + B' = 0.24935 > 0, A0 - B' = 0.031680 > 0, Gamma0 = 0.0324183331206.
-(The 2.9e-4 set of v4, `params_e290.json`: eps = 29/100000, a0 = 19/100, theta = 31, Psi = 1513/100000, five cuts, no 6-cuts;
+**Parameters** (the 3.6e-4 set of v6, `../r16/params_r16_e360.json`). eps = 9/25000, a0 = 9/50, mu = 14/5, theta = 23,
+Psi = 39/2500 (z = 77/200, e1 = 1/200, the same eight minorants; no kernels, no cuts, R_max unused). With beta, b0, W, eta from
+Sec. 5, put A0 = W/2, B' = eta (t0 + D) + W (a0 - 1/2) - mu d0, Gamma0 = eta t0 - mu (1 - a*). Values (a0 and mu as in the 3.0e-4
+set): eta = 0.449986952230, W = 0.281033923979, A0 = 0.140516961990, B' = 0.108836662284, A0 + B' = 0.24935 > 0,
+A0 - B' = 0.031680 > 0, Gamma0 = 0.0324183331206.
+(The 3.0e-4 set of v5, `params_r15_e300.json`: eps = 3/10000, a0 = 9/50, mu = 14/5, theta = 61/2, Psi = 703/50000, kernel (I9), five
+cuts (Lemma 6.4) and 23 six-component cuts (Lemma 6.5) (z = 77/200, R_max = 431/2000, e1 = 1/200, eight minorants); eta, W, A0, B',
+Gamma0 as above. The 2.9e-4 set of v4, `params_e290.json`: eps = 29/100000, a0 = 19/100, theta = 31, Psi = 1513/100000, five cuts, no 6-cuts;
 eta = 0.460654846537, W = 0.288324007081, B' = 0.113268919745, Gamma0 = 0.0332055490313; `params_e285.json` differs from it only in
 eps = 57/200000. The 2.7e-4 set of v3, `params_e270.json`: eps = 27/100000, a0 = 21/100,
 theta = 35, Psi = 1537/100000, no cuts; eta = 0.48121287198, W = 0.30317225585, B' = 0.12221008247, A0 + B' = 0.27380,
@@ -236,7 +245,7 @@ Domain: (I1) and N1 (R <= R_max); t = E phi in [0,1]; (I5) integrated; e <= h(s)
 and l_T - theta beta <= Lambda_T := (Gamma0 + m + mu) e - sig_lo^2 - mu U0 - theta (g_lo + 2 (s - m + eps) e), where
 U0 = max((809/500) s e, 2 s e - qLt^2), g_lo = max(U0 + qLt^2 - 2se, 2 k_E t (e - h_r t)^2, (t^2/D_b)(s - e/p - c t)_+,
 (4/25)((sqrt(L) t - 7e/5)_+)^2), sig_lo = max(0, max_k (a_k t + b_k e + c_k s + d_k)) (coefficients in params_e270.json, identical
-in params_e230.json, params_e270.json, params_e285.json and params_e290.json; the kernel (I9) is identical in the last three).
+in params_e230.json, params_e270.json, params_e285.json, params_e290.json, params_r15_e300.json and `../r16/params_r16_e360.json`; the kernel (I9) is identical in params_e270.json, params_e285.json and params_e290.json).
 Proof. U >= (809/500) s e by (I6) integrated under mu x mu; U >= 2se - qLt^2 since EF >= 0; g >= EF >= U0 + qLt^2 - 2se;
 g >= 2 k_E t v-bar^2 (3.2 a, b); g >= t^2 b-bar/D_b (3.2 e; trivial if t = 0) with b-bar = s - e/p - ct (1.4); g >= EF >=
 (4/25)(E[sqrt(L) phi - 7h/5]_+)^2 >= (4/25)((sqrt(L) t - 7e/5)_+)^2 ((I7) integrated, then convexity of (.)_+). E sqrt(X h(X))
@@ -260,6 +269,83 @@ Proof. g6 is continuous on [0,1]; take expectations; w >= v-bar^2 is Jensen. (I3
 and (I9) gives EF >= 2 t ((3/20) w + (51/2000) R-bar) (independent copies, no Jensen step); both increase in w since t >= 0, so
 they are >= the same expressions at w_lo. 6-cuts with alpha_5 = 0 are cuts of Lemma 6.4; alpha_5 < 0 is not used. QED.
 
+**Lemma 6.6 (exact form of F and the omega bound; ours, round 16).** Let lambda(u) = u + (1-u) log(1-u) on [0,1] (lambda(1) = 1) and
+c_k = 1/(k(k-1)) for k >= 2.
+(i) For u in [0,1], lambda(u) = sum_{k>=2} c_k u^k (absolutely convergent; at u = 1 the sum telescopes to 1).
+(ii) For x, y in [0,1]: F(x,y) = qL phi(x) phi(y) - sum_{k>=2} c_k (x - x^k)(y - y^k).
+(iii) For every law of X in [0,1]: EF = qL t^2 - sum_{k>=2} c_k (s - E X^k)^2.
+(iv) Put omega(x) = [x^2 - 2x lambda(x) + lambda(x^2)] / phi(x) for 0 < x < 1 and omega(0) = omega(1) = 0. Then omega >= 0, omega is
+continuous on [0,1] (by (v) and (vi) it tends to 0 at both ends), and for every law of X in [0,1]
+  EF >= t (qL t - E omega(X)) = t E[qL phi(X) - omega(X)],
+with EQUALITY for every law supported on {0, y, 1} (any y in (0,1)).
+(v) For 0 < x <= r: omega(x) <= x sqrt(L / (2 log(1/x))) (increasing in x).
+(vi) For x in [1 - b, 1) with 0 < b <= 1/1000: omega(x) <= sqrt(L b log(1/b)) / (1 - b).
+(vii) num(x) := x^2 - 2x lambda(x) + lambda(x^2) has num'(x) = -2(1-x) log(1-x) - 2x log(1+x), which lies in [-2 log 2, 2/e] on [0,1].
+Proof. (i) lambda(0) = lambda'(0) = 0 and lambda''(u) = 1/(1-u) = sum_{j>=0} u^j on [0,1); integrate twice; at u = 1 use monotone convergence
+(sum c_k = sum (1/(k-1) - 1/k) = 1 = lambda(1)).
+(ii) h(xy) = -xy log x - xy log y - (1-xy) log(1-xy), y h(x) = -xy log x - y(1-x) log(1-x), x h(y) = -xy log y - x(1-y) log(1-y), so
+h(xy) - y h(x) - x h(y) = -(1-xy) log(1-xy) + y(1-x) log(1-x) + x(1-y) log(1-y). With (1-u) log(1-u) = lambda(u) - u this is
+x lambda(y) + y lambda(x) - xy - lambda(xy), and by (i) and sum c_k = 1:
+x lambda(y) + y lambda(x) - xy - lambda(xy) = sum_k c_k [x y^k + y x^k - xy - x^k y^k] = -sum_k c_k (x - x^k)(y - y^k).
+(With 0 log 0 = 0 every identity is between continuous functions on [0,1]^2.) Add qL phi(x) phi(y).
+(iii) Integrate (ii) against mu x mu; Fubini applies since |(x - x^k)(y - y^k)| <= 1 and sum c_k < infinity; the k-th term factors
+as (s - E X^k)^2.
+(iv) phi > 0 on (0,1): I(x,x) = x^2 (1 + tau (1-x)^2) has derivative 2x[1 + tau(1-x)(1-2x)] > 0 (tau < 1/2), so it increases from 0
+to 1 and 0 < I(x,x) < 1, h(I(x,x)) > 0 on (0,1). For k >= 2, x - x^k vanishes at x = 0 and x = 1, so with 1_(0,1) the indicator of
+(0,1) and Cauchy-Schwarz:
+  (E[X - X^k])^2 = (E[ sqrt(phi(X)) (X - X^k)/sqrt(phi(X)) 1_(0,1)(X) ])^2 <= E[phi(X)] E[(X - X^k)^2 / phi(X) 1_(0,1)(X)].
+Multiply by c_k and sum (Tonelli; all terms >= 0): sum_k c_k (s - E X^k)^2 <= t E[omega(X)], because
+sum_k c_k (x - x^k)^2 = x^2 sum c_k - 2x sum c_k x^k + sum c_k x^{2k} = x^2 - 2x lambda(x) + lambda(x^2) >= 0. Insert into (iii).
+Equality: Cauchy-Schwarz is an equality when (X - X^k)/phi(X) is a.s. constant on {0 < X < 1}; for a law on {0, y, 1} only the atom
+y lies in (0,1).
+(v) sum_k c_k (x - x^k)^2 <= sum_k c_k x^2 = x^2; x^2 <= I(x,x) <= 1/2 for x <= r (I(x,x) increases and I(r,r) = 1/2) and h increases
+on [0, 1/2], so h(I(x,x)) >= h(x^2) >= 2 x^2 log(1/x); hence omega(x) <= x^2 / sqrt(2 x^2 log(1/x)/L) = x sqrt(L/(2 log(1/x))).
+(vi) With eps' = 1 - x: sum_k c_k x^2 (1 - x^{k-1})^2 <= sum_k c_k (1 - x^{k-1}) = 1 - lambda(x)/x = eps' log(1/eps')/x; and
+u := 1 - I(x,x) = 2 eps' - eps'^2 - tau eps'^2 + 2 tau eps'^3 - tau eps'^4 lies in [eps', 2 eps'], a subset of (0, 1/e), so
+h(I(x,x)) = h(u) >= u log(1/u) >= eps' log(1/eps') (u log(1/u) increases on (0, 1/e)); hence
+omega(x) <= sqrt(L eps' log(1/eps'))/x <= sqrt(L b log(1/b))/(1 - b).
+(vii) Differentiate, using lambda'(u) = -log(1-u): num' = 2x - 2 lambda(x) + 2x log(1-x) - 2x log(1-x^2) = -2(1-x) log(1-x) - 2x log(1+x);
+the first term lies in [0, 2/e] and the second in [-2 log 2, 0]. QED.
+(Remarks. The bound acts on EF alone and is exact on the laws that bind the 3.0e-4 relaxation: an atom at 0 and an atom near the
+contact point y ~ 0.65; extra mass at 1 costs nothing since F(1, .) = F(0, .) = 0. The series of lambda also appears in Costa-Sadhu,
+arXiv 2610.02295 (proof of their Lemma "M decreasing" and eq. (tuned-F-D)), in a one-dimensional monotonicity argument; the product
+form (ii), its integrated form (iii) and the phi-weighted bound (iv) are not in SU, Costa-Sadhu, Jiang or Liu as far as we have
+read them, 21 Nov 2026.)
+
+**Lemma 6.7 (the G side as a linear program over laws; ours, round 16).** For a law with s >= m - eps, e >= z and any CIID coupling,
+put x = e - e*, zeta(x) = C R(x) - (x - m) h(x) - D h(x), Dm = E[qL phi(X) - omega(X)] and
+  N(X) := (A0 + B') x_+ + (A0 - B') x_- + [E zeta(X) + b_m m]_+ + mu (a* e + d0 x) + mu qL t^2 - 2 (mu + theta) s e
+          + 2 theta (m - eps) e - (mu + theta) t Dm.
+Then l_G - theta beta <= N(X).
+Proof. By the definition of sigma' (Sec. 6), C R-bar - sigma' = E zeta(X) + b_m m EXACTLY (Lemma 3.3 is not used). By (1.3),
+U = EF - qLt^2 + 2se; by Lemma 3.2(a), g = EF + Jp with Jp >= 0. Substituting,
+l_G - theta beta = (A0 + B') x_+ + (A0 - B') x_- + [E zeta + b_m m]_+ + mu (a* e + d0 x) + mu qL t^2 - 2 (mu + theta) s e
++ 2 theta (m - eps) e - (mu + theta) EF - theta Jp. The coefficients of EF and Jp are <= 0; use EF >= t Dm (Lemma 6.6(iv)) and
+Jp >= 0. QED.
+**Boxes, branches and dual certificates.** Cover [m - eps, 1] x [0, 1] (the possible values of (s, t); 0 <= phi <= 1) by finitely
+many boxes [s_lo, s_hi] x [t_lo, t_hi]. For a law whose (s, t) lies in a box, with e >= z:
+  - s e >= s_lo e + z (s - s_lo) (since (s - s_lo)(e - z) >= 0); its coefficient in N is -2 (mu + theta) < 0;
+  - t^2 <= (t_lo + t_hi) t - t_lo t_hi (chord of a convex function); coefficient mu qL > 0;
+  - t Dm >= t_lo Dm if Dm >= 0 and t Dm >= t_hi Dm if Dm <= 0; coefficient -(mu + theta) < 0;
+  - (A0 + B') x_+ + (A0 - B') x_- is the larger of the two linear pieces (A0 + B') x and -(A0 - B') x; [.]_+ = max over beta in {0,1}.
+For each branch (sig, beta, dlt) in {+1,-1} x {0,1} x {+1,-1} (sig picks the piece, dlt = the sign of Dm, imposed as dlt Dm >= 0):
+  N(X) - Psi e <= K0 + E psi(X), where
+  psi(x) = c_h h(x) + beta zeta(x) + mu qL (t_lo + t_hi) phi(x) - 2 (mu + theta) z x - (mu + theta) t_* (qL phi(x) - omega(x)),
+  c_h = lx_sig + mu (a* + d0) - 2 (mu + theta) s_lo + 2 theta (m - eps) - Psi,  lx_+ = A0 + B', lx_- = -(A0 - B'),
+  K0 = (sig = +1: -(A0 + B') e*; sig = -1: (A0 - B') e*) + beta b_m m - mu d0 e* - mu qL t_lo t_hi + 2 (mu + theta) z s_lo,
+  t_* = t_lo if dlt = +1, t_hi if dlt = -1.
+Weak LP duality: if y0 in Q and y1, ..., y6 >= 0 satisfy, for every x in [0,1],
+  Phi(x) := y0 + (y1 - y2) x + (y3 - y4) phi(x) - y5 h(x) - y6 dlt (qL phi(x) - omega(x)) - psi(x) >= 0,
+then E Phi(X) >= 0 for every law, and for every law in the box with e >= z and dlt Dm >= 0:
+  E psi(X) <= y0 + (y1 - y2) s + (y3 - y4) t - y5 e - y6 dlt Dm <= y0 + y1 s_hi - y2 s_lo + y3 t_hi - y4 t_lo - y5 z.
+Expanded (R written out), Phi = a0 + a1 x + a2 h(x) + a3 phi(x) + a4 omega(x) + a5 x h(x) + a6 h(r x) with a0 = y0;
+a1 = y1 - y2 + 2 (mu + theta) z + beta C h_r/(qL); a2 = -y5 - c_h + beta (C r/(qL) + D - m);
+a3 = y3 - y4 - y6 dlt qL - mu qL (t_lo + t_hi) + (mu + theta) t_* qL - beta C; a4 = y6 dlt - (mu + theta) t_*; a5 = beta;
+a6 = -beta C/(qL). (Program A uses this expansion; Program B evaluates zeta as one function through R.)
+Consequence: N8 (Sec. 7) implies (P_G). Given a law with s >= m - eps and e >= z, (s, t) lies in a box of the cover; choose sig = +1 if
+x >= 0 (else -1), beta = 1 if E zeta + b_m m >= 0 (else 0), dlt = +1 if Dm >= 0 (else -1); then
+l_G - theta beta(X) - Psi e <= N(X) - Psi e <= K0 + E psi(X) <= K0 + y0 + y1 s_hi - y2 s_lo + y3 t_hi - y4 t_lo - y5 z <= 0.
+
 ## 7. The finite inequalities (ours) and the analytic small-e part
 N1: R <= R_max = 431/2000 on [0,1]. N2: sqrt(x h(x)) >= a_k phi(x) + b_k h(x) + c_k x + d_k on [0,1], k = 1..8.
 N3: Lambda_G - Psi e <= 0 on D_G^cut (Lemma 6.4). N4: Lambda_T - Psi e <= 0 on D_T. N5: (M).
@@ -267,17 +353,46 @@ N6: alpha_k . g(x) > 0 on [0,1] for each of the 5 cuts alpha_k of `params_e285.j
 R(x) = [h(r x) + qL phi(x) - x h_r - r h(x)]/(qL), which is F(r, x)/(qL) since phi(r) = 1).
 N7: alpha_k . g6(x) > 0 on [0,1] for each of the 23 6-cuts of `params_r15_e300.json` (key 'cuts6'; v(x)^2 = (h(x) - h_r phi(x))^2).
 In the 3.0e-4 set, N3 uses EF_lo with w_lo (Lemma 6.5) in place of v-bar^2.
-Small e in N4 (analytic): put P_m = mu(2(m - eps) - 1) - m - Gamma0 + Psi. Using sig_lo^2 >= 0, U0 >= 2se - qLt^2, and
+N8 (the 3.6e-4 set; Lemma 6.7): the boxes of the certificate file cover [m - eps, 1] x [0, 1]; every box carries all 8 branches
+(sig, beta, dlt); in each branch y1, ..., y6 >= 0, Phi >= 0 on [0,1], and K0 + y0 + y1 s_hi - y2 s_lo + y3 t_hi - y4 t_lo - y5 z <= 0.
+(The certificate file `../r16/cert_r16_e360.json` carries only the boxes, the branches and the rational y; the checkers recompute
+psi, K0 and Phi from the parameter file.) The 3.6e-4 set uses N2, N4, N5 and N8 only: N1, N3, N6, N7 and (I9) are not used.
+Small e in N4 (analytic), every set: put P_m = mu(2(m - eps) - 1) - m - Gamma0 + Psi. Using sig_lo^2 >= 0, U0 >= 2se - qLt^2, and
 L t^2 <= (98/25) e^2 + (25/2) g_lo (from g_lo >= (4/25)((sqrt(L) t - 7e/5)_+)^2), with s = m - eps + delta:
 Lambda_T - Psi e <= e [-P_m - 2(mu + theta) delta + (98/25) mu q e] + g_lo [(25/2) mu q - theta] <= 0 if theta >= (25/2) mu q
-(8.198 <= 30.5) and e <= P_m/((98/25) mu q) (P_m = 0.0186894710321, bound 0.0072696 >= 1/200); N4 is then checked by bisection on
-e in [1/200, z]. N5 margin: Gamma0 - Psi - 2 eps theta = 0.0000583331206310 (N5 would fail just above eps = 3.00956e-4).
+and e <= P_m/((98/25) mu q); N4 is then checked by bisection on e in [1/200, z]. For the 3.6e-4 set: theta = 23 >= 8.198,
+P_m = 0.0198934710321, bound 0.0077379 >= 1/200; N5 margin Gamma0 - Psi - 2 eps theta = 0.000258333120631 (with theta = 23 and
+Psi = 39/2500, N5 would fail just above eps = 3.65616e-4).
+(For the 3.0e-4 set: theta = 30.5 >= 8.198, P_m = 0.0186894710321, bound 0.0072696 >= 1/200, N5 margin 0.0000583331206310; N5 would
+fail just above eps = 3.00956e-4.)
 (For the 2.9e-4 set: theta = 31, P_m = 0.0190282551214, bound 0.0074014, N5 margin 0.0000955490313377.)
 (For the 2.85e-4 set: P_m = 0.0190562551214, bound 0.0074123, N5 margin 0.000405549031338.)
 (For the 2.7e-4 set of v3: theta = 35, P_m = 0.0178632, bound 0.0069482, N5 margin 0.00045258737569.)
-Proof of the Theorem: (P_G) from Lemmas 6.2, 6.4 and 6.5 and N3 (with N1, N6 and N7); (P_T) from Lemma 6.3, N4 and N2; (M) is N5; Theorem JB.
+Proof of the Theorem (v6, the 3.6e-4 set): (P_G) from Lemma 6.7 and N8 (with Lemma 6.6); (P_T) from Lemma 6.3, N4 and N2; (M) is
+N5; Theorem JB. (v5, the 3.0e-4 set: (P_G) from Lemmas 6.2, 6.4 and 6.5 and N3, with N1, N6 and N7; (P_T) and (M) as before.)
 
-## 8. Certificates for N1-N7
+## 8. Certificates for N1-N8
+**The 3.6e-4 set (v6).** `../r16/params_r16_e360.json` with `../r16/cert_r16_e360.json`: 682 boxes x 8 branches = 5,456
+certificates from the untrusted floating-point generator `../r16/gen_cert.py` (a dual LP per branch on a grid, with an exchange step
+against a 404,001-point check grid and a margin of 2e-5 in Phi; rational y). Program A `../r16/certA_r16.py` (python-flint/Arb, 160
+bits): coverage by exact total area plus pairwise-disjoint interiors; Phi >= 0 by depth-first bisection with monotone enclosures of
+h, phi, h(r x), x h(x), and of omega by Lemma 6.6(v)/(vi) on the end intervals and num/phi inside, num enclosed termwise. Program B
+`../r16/certB_r16.py`, written separately (binary64 with one-ulp outward rounding after every operation; mpmath.iv for constants,
+point values and scalar bounds): coverage strip by strip (t-intervals chain from 0 to 1 in every elementary s-strip); breadth-first
+bisection; zeta enclosed as one function through R; omega from endpoint values of num and the derivative bound Lemma 6.6(vii)
+inside. Both recompute psi, K0 and Phi from the parameter file, and both stop with a LOCATED failure when the rigorous value of Phi at
+the midpoint of a failing interval is negative. N2, N4, N5 as `certA_v2.py` / `certB_v2.py`.
+Program A (`../r16/certA_r16_e360.log`, 22 Nov 00:01-00:44 +04): N5 0.000258333120631, N8 PASS (682 boxes, 5,456 branches,
+35,327,314 intervals, worst scalar bound -3.85186e-5), N2 38,814, N4 6,055,039: all PASS. Program B (`../r16/certB_r16_e360.log`,
+00:45-01:44): N5 0.0002583331206310347, N8 PASS (682 boxes in 17 strips, 5,456 branches, 67,588,994 intervals, worst scalar bound
+-3.851857e-5), N2 38,814, N4 6,052,229: all PASS. Program A's run used its file at the lab commit 0ff6dcc8b, which differs from the
+final file only in four comment lines (lemma labels); hashes in `../r16/hashes_r16_e360.txt`.
+Red controls at 3.6e-4 (`../r16/run_red_r16.sh`, inputs from `../r16/make_red.py`, log `../r16/red_r16_e360.log`, final files of
+both programs), each refused by both programs: y0 of the hardest certificate lowered by 1e-4 (Phi(0.6484375) <= -7.72541e-5,
+located, in both); the hardest box given the multipliers of a neighbouring box (Phi(0.6484375) <= -1.10844e-4 in both); one box
+removed (coverage fails in both); one branch removed (fails in both); Psi = 3/200, below the floating-point per-law supremum 0.015325 (Phi(0.65625)
+<= -9.30581e-5 in both; the point control at mu* = (1 - pi) delta_0 + pi delta_y, y = 0.650936409890, pi just above (m - eps)/y,
+gives N - Psi e = +1.99094e-4 in both programs, so no certificate can pass N8 there); eps = 19/50000 (N5 = -6.6167e-4 in both).
 **The 3.0e-4 set (v5).** `params_r15_e300.json`. Program A `certA_v2.py` and Program B `certB_v2.py` are `certA_cut.py` /
 `certB_cut.py` plus N7 and the w_lo rule in N3 (and larger N3 box caps: A 300M, B 1,000M). Program A: N5 0.0000583331206310,
 N1 757, N2 38,814, N6 232,393, N7 272,367, N4 3,734,909 (`certA_r15_e300_cap30M.log`, whose N3 stopped at the old 30M cap), N3
@@ -349,6 +464,7 @@ cap) and a raised minorant fails N2 (A located; B by a point control). Logs `cer
 | (I9) joint kernel | ours (App. A.9) | two programs (edge reduction, RB, contact Hessian, bisection), red controls (27/1000; a = 1 breaks the edge reduction; contact perturbation fails RB), fresh clone; short fresh referee of the 2.7e-4 change (19 Nov 00:0x): VALID |
 | Lemma 6.1, Theorem JB, Lemmas 6.2, 6.3 | ours (NOTEBOOK 13) | JB referee 18 Nov 20:1x: VALID; full referee 18 Nov 22:0x: valid |
 | Lemma 6.5, N7 (Jensen-free kernels) | ours (round 15) | two programs (N7 and N3 with w_lo), red controls (Sec. 8), fresh clone; short fresh referee: 19 Nov 22:1x: VALID WITH FIXES, all applied |
+| Lemmas 6.6, 6.7, N8 (exact form of EF, omega bound, LP-dual G side) | ours (round 16) | two programs (N8 with N2, N4, N5), red controls in both (Sec. 8); fresh referee given only the round-16 statement, v5 and the code (22 Nov 00:2x): VALID WITH FIXES (Program B now encloses zeta through R, lemma labels, wording, a box-swap red control), all applied |
 | Lemma 6.4, N6 (cuts) | ours (round 14) | two programs (N6 and N3 with the cuts), red controls (Sec. 8), fresh clone; short fresh referee of the change (19 Nov 13:5x): VALID WITH FIXES (wording, one red control; all applied); short referee of the 2.9e-4 delta (16:5x): VALID WITH FIXES (wording; applied) |
 | N1-N5 | ours | two programs, red controls (stated exactly in Sec. 8), fresh clones (2e-4, 2.3e-4, 2.7e-4, 2.85e-4 and 2.9e-4 sets); short referee of the 2.7e-4 set (19 Nov 00:0x): VALID WITH FIXES (documentation only, applied); referee read both programs; short referee of the 2.25e-4 and 2.3e-4 sets |
 NOT checked by our lab, or checked only partly: (1) The parts new in v2 (Section 2's citations, Appendix A's marked parts, Appendix B,
@@ -359,8 +475,13 @@ argued in the text, not checked by a program. (4) Red controls for N1 and N2 exi
 on the parameter set), and several Program B red controls are point controls (Sec. 8). For the Appendix A groups the red controls are
 lane 1's 16 Nov runs (coarse, on the unpatched code), the code-audit referee's fine controls (18 Nov, on its patched copies; all
 bite) and our contact-only and SCX controls on the final copies. SU's own programs are not used anywhere.
+(5) The 3.6e-4 runs of both programs (Sec. 8) used the committed files in our working tree, not a fresh clone; a full rerun of
+both programs and the red controls from a fresh clone of the public copy (`check.sh`) is the reproduction step (status in the
+repository's README). Lemma 6.6 and Lemma 6.7 were read by one fresh referee, not yet by a second.
 Unused parts of SU: Section 4 (t_min, the E-bound, A2, Prop. 4.1), Lemma 5.2 (Gamma, S5), Section 7 (S6) and the paper's final
-margin. So the trust base is S1-S4 (Appendix A), (I6) (Appendix B), (I9) (A.9) and N1-N7.
+margin. So the trust base of the 3.6e-4 set is the inputs (I1)-(I8) as used in Lemmas 3.1-3.2, 6.3 and Theorem JB (Appendix A; Appendix B
+for (I6)), Lemma 6.6, and N2, N4, N5, N8; (I9), N1, N3, N6 and N7 are used only by the 3.0e-4 and earlier sets (whose trust base is
+S1-S4, (I6), (I9) and N1-N7).
 
 ## Appendix A. Reductions of the certified inputs I1-I5, I7, I8 to finite checks
 Source: lane 1's EDGE_LEMMAS.md (16 Nov 2026), folded in verbatim in substance; the checks are run by lane 1's two programs

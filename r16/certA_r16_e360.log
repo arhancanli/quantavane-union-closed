@@ -1,0 +1,21 @@
+START Sun Nov 22 00:01:55 +04 2026
+Program A r16 (Arb, prec 160); params params_r16_e360.json; certificates cert_r16_e360.json
+  eps=9/25000 z=77/200 a0=9/50 mu=14/5 theta=23 Psi=39/2500
+r in [0.69090773872540778, 0.69090773872540778], m = [0.61711474003320220344 +/- 1.80e-21], c* + eps = [0.38324525996679779656 +/- 1.80e-21]
+eta = [0.449986952230 +/- 4.62e-13] W = [0.281033923979 +/- 2.97e-13] A0 = [0.140516961990 +/- 3.52e-13] B' = [0.108836662284 +/- 5.14e-14] Gamma0 = [0.0324183331206 +/- 3.11e-14]
+N5: PASS ([0.000258333120631 +/- 3.48e-17]) [0.0s]
+  N8 progress: 0/5456 certificates, 1181 intervals, 0s
+  N8 progress: 500/5456 certificates, 2853589 intervals, 171s
+  N8 progress: 1000/5456 certificates, 5716031 intervals, 335s
+  N8 progress: 1500/5456 certificates, 8773483 intervals, 516s
+  N8 progress: 2000/5456 certificates, 11850743 intervals, 685s
+  N8 progress: 2500/5456 certificates, 14867927 intervals, 844s
+  N8 progress: 3000/5456 certificates, 18100285 intervals, 1016s
+  N8 progress: 3500/5456 certificates, 21260635 intervals, 1211s
+  N8 progress: 4000/5456 certificates, 24912243 intervals, 1454s
+  N8 progress: 4500/5456 certificates, 28251485 intervals, 1668s
+  N8 progress: 5000/5456 certificates, 32150793 intervals, 1932s
+N8: PASS (certificates [0, 5456) step 1 of 5456: 682 boxes, 5456 branches, 35327314 intervals; s from 0.61675474003220221; worst scalar bound [-3.85186e-5 +/- 3.02e-11]) [2111.3s]
+N2: PASS (38814) [0.9s]
+N4: PASS (6055039) [451.9s]
+END Sun Nov 22 00:44:40 +04 2026
