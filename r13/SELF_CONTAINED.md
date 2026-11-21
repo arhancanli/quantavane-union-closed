@@ -386,7 +386,9 @@ Program A (`../r16/certA_r16_e360.log`, 22 Nov 00:01-00:44 +04): N5 0.0002583331
 35,327,314 intervals, worst scalar bound -3.85186e-5), N2 38,814, N4 6,055,039: all PASS. Program B (`../r16/certB_r16_e360.log`,
 00:45-01:44): N5 0.0002583331206310347, N8 PASS (682 boxes in 17 strips, 5,456 branches, 67,588,994 intervals, worst scalar bound
 -3.851857e-5), N2 38,814, N4 6,052,229: all PASS. Program A's run used its file at the lab commit 0ff6dcc8b, which differs from the
-final file only in four comment lines (lemma labels); hashes in `../r16/hashes_r16_e360.txt`.
+final file only in four comment lines (lemma labels); hashes in `../r16/hashes_r16_e360.txt`. From a fresh clone of the public copy at its commit cebb34f, `check.sh`
+(22 Nov 02:06-03:30 +04) reproduced every count of both programs (N8 35,327,314 / 67,588,994 intervals, N4 6,055,039 / 6,052,229)
+and refused every red control below (`../r16/fresh_clone_check_cebb34f.log`).
 Red controls at 3.6e-4 (`../r16/run_red_r16.sh`, inputs from `../r16/make_red.py`, log `../r16/red_r16_e360.log`, final files of
 both programs), each refused by both programs: y0 of the hardest certificate lowered by 1e-4 (Phi(0.6484375) <= -7.72541e-5,
 located, in both); the hardest box given the multipliers of a neighbouring box (Phi(0.6484375) <= -1.10844e-4 in both); one box
@@ -475,9 +477,9 @@ argued in the text, not checked by a program. (4) Red controls for N1 and N2 exi
 on the parameter set), and several Program B red controls are point controls (Sec. 8). For the Appendix A groups the red controls are
 lane 1's 16 Nov runs (coarse, on the unpatched code), the code-audit referee's fine controls (18 Nov, on its patched copies; all
 bite) and our contact-only and SCX controls on the final copies. SU's own programs are not used anywhere.
-(5) The 3.6e-4 runs of both programs (Sec. 8) used the committed files in our working tree, not a fresh clone; a full rerun of
-both programs and the red controls from a fresh clone of the public copy (`check.sh`) is the reproduction step (status in the
-repository's README). Lemma 6.6 and Lemma 6.7 were read by one fresh referee, not yet by a second.
+(5) The 3.6e-4 runs of Sec. 8 used the committed files in our working tree; the reproduction from a fresh clone of the public copy
+(commit cebb34f, `check.sh`, 22 Nov 02:06-03:30) reproduced every count of both programs and refused every red control
+(`../r16/fresh_clone_check_cebb34f.log`). Lemma 6.6 and Lemma 6.7 were read by one fresh referee, not yet by a second.
 Unused parts of SU: Section 4 (t_min, the E-bound, A2, Prop. 4.1), Lemma 5.2 (Gamma, S5), Section 7 (S6) and the paper's final
 margin. So the trust base of the 3.6e-4 set is the inputs (I1)-(I8) as used in Lemmas 3.1-3.2, 6.3 and Theorem JB (Appendix A; Appendix B
 for (I6)), Lemma 6.6, and N2, N4, N5, N8; (I9), N1, N3, N6 and N7 are used only by the 3.0e-4 and earlier sets (whose trust base is

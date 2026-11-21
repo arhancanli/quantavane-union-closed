@@ -24,10 +24,11 @@ release; local absolute paths in the scripts listed below were made relative to 
 Added 22 November 2026 (round 16, c* + 9/25000): the folder `r16/` (new files, copied unchanged from our working
 repository except the first line of `r16/ROUND16.md`, whose status sentences were rewritten for the public copy), and
 proof v6 as `r13/SELF_CONTAINED.md` (only its status sentence differs from our working copy). `r16/hashes_r16_e360.txt`
-refers to the lab versions; `r16/certA_r16.py`, `r16/certB_r16.py`, `r16/params_r16_e360.json` and
+refers to the lab versions (and `r16/fresh_clone_check_cebb34f.log` is the output of `sh check.sh` from a fresh clone of this
+repository at cebb34f); `r16/certA_r16.py`, `r16/certB_r16.py`, `r16/params_r16_e360.json` and
 `r16/cert_r16_e360.json` are byte-identical to them.
 
 | file | SHA-256 of the lab version | SHA-256 here |
 |---|---|---|
 | `r16/ROUND16.md` | 294f287aa1b480dca061818de1d2ac3eeb8650326324c07f39a67c717dc45340 | 5109490f41a1b82c7dfe6532f021005cbad0b8d5b4da4d95eaa46d067bc5ea7d |
-| `r13/SELF_CONTAINED.md` (v6) | 638046ab71fe05190d8962e1b0e43728719d17b3e7fe78967ece2f154a9ec02c | 3138be787b5a73a017b9df93eae15d19d17cb6a02b95b577f00e667e04b80592 |
+| `r13/SELF_CONTAINED.md` (v6) | 68d921f6f97666cdbf61c5386ab015845bbe1d33af836436402ea167c388b484 | b9f51351ea6aa4cda199075edbc48c8ad1b463adab82f1da7f23b2e22152aa85 |

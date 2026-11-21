@@ -60,8 +60,8 @@ version (c* + 3.0·10⁻⁴, proof v5, without Lemmas 6.6 and 6.7) is commit 283
   certificate file. Recorded counts (22 November 2026): N5 margin 2.5833·10⁻⁴; N8 PASS with worst scalar bound
   −3.85·10⁻⁵ (35,327,314 intervals in A, 67,588,994 in B); N2 38,814; N4 6,055,039 (A), 6,052,229 (B); all PASS
   (`r16/certA_r16_e360.log`, `r16/certB_r16_e360.log`; hashes `r16/hashes_r16_e360.txt`, which refer to the lab
-  copies). These runs used the committed files in our working tree; a full run of `check.sh` from a fresh clone of this
-  repository is the reproduction step, and its log will be added here.
+  copies). A full run of `sh check.sh` from a fresh clone of this repository at commit cebb34f (22 November 2026,
+  1 h 24 min) reproduced every count of both programs and refused every red control (`r16/fresh_clone_check_cebb34f.log`).
 - **Red controls** (each must be refused by both programs), run by `check.sh` in about 10 seconds or on their own with
   `sh r16/run_red_r16.sh /path/to/python params_r16_e360.json cert_r16_e360.json` (inputs built by `r16/make_red.py`):
   the hardest certificate's y0 lowered by 10⁻⁴; the hardest box given a neighbouring box's multipliers; one box
