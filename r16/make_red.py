@@ -19,7 +19,15 @@ bx = certs[k]['box']; dump('red_nobox', [c for c in certs if c['box'] != bx])
 dump('red_nobranch', [c for i, c in enumerate(certs) if i != k])
 # swap: find the box sharing the t-range and touching the hardest box in s; give the hardest box's branches its multipliers (listed first)
 hb = certs[k]['box']
-nb = next(c['box'] for c in certs if c['box'] != hb and c['box'][2] == hb[2] and c['box'][3] == hb[3] and (c['box'][0] == hb[1] or c['box'][1] == hb[0]))
+# (22 Nov 05:0x: if no box has the same t-range and touches in s, as for the e365 certificates, whose hardest box lies on the edge
+#  s = m - eps, take the box that touches it in s with an overlapping t-range, else one that touches it in t with the same s-range;
+#  the first rule, used for the e360 certificates, is unchanged)
+_touch_s = lambda b: b[0] == hb[1] or b[1] == hb[0]
+_tov = lambda b: Fr(b[2]) < Fr(hb[3]) and Fr(b[3]) > Fr(hb[2])
+nb = next((c['box'] for c in certs if c['box'] != hb and c['box'][2] == hb[2] and c['box'][3] == hb[3] and _touch_s(c['box'])), None)
+if nb is None: nb = next((c['box'] for c in certs if c['box'] != hb and _touch_s(c['box']) and _tov(c['box'])), None)
+if nb is None: nb = next(c['box'] for c in certs if c['box'] != hb and c['box'][0] == hb[0] and c['box'][1] == hb[1] and (c['box'][2] == hb[3] or c['box'][3] == hb[2]))
+print("swap neighbour box", nb)
 ymap = {(c['sig'], c['beta'], c['dlt']): c['y'] for c in certs if c['box'] == nb}
 sw = [dict(c, y=ymap[(c['sig'], c['beta'], c['dlt'])]) for c in certs if c['box'] == hb]
 dump('red_swap', sw + [c for c in certs if c['box'] != hb])

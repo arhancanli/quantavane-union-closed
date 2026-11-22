@@ -4,6 +4,7 @@
 #                        Program A and Program B, written separately, on every finite inequality it uses (N5, N8, N2, N4) for
 #                        r16/params_r16_e360.json and r16/cert_r16_e360.json; the round-16 red controls in both programs;
 #                        then Proposition P, the translate computations (small groups) and the Lemma F checks
+#   sh check.sh r16e365  the same with c_UC >= c* + 73/200000 = c* + 3.65e-4 (r16/params_r16_e365.json, r16/cert_r16_e365.json, 684 boxes, 5,472 certificates)
 #   sh check.sh r15      the previous value c* + 3.0e-4 (round 15) instead of round 16: Program A on N1-N7 (about 1.5-2 hours),
 #                        Program B on N5, N1, N2, N6, N7, the red control for N5; then the same last three steps
 #   sh check.sh r15full  as r15, plus Program B on N4 and N3 (about 16-18 hours; N3 has 226 million boxes)
@@ -18,19 +19,20 @@ fail() { echo "CHECK FAILED: $*"; exit 1; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 
 [ "$MODE" = full ] && MODE=r15full   # the name used before 22 Nov 2026
-case "$MODE" in standard|r15|r15full) ;; *) fail "unknown mode $MODE (use: standard, r15, r15full)";; esac
-if [ "$MODE" = standard ]; then
-echo "1. Program A (python-flint, Arb balls), round 16: r16/params_r16_e360.json (eps = 9/25000), r16/cert_r16_e360.json: N5 N8 N2 N4"
-"$PY" -I r16/certA_r16.py r16/params_r16_e360.json r16/cert_r16_e360.json N5 N8 N2 N4 | tee "$T/A.txt" | grep -E "^N[0-9]:"
+case "$MODE" in standard|r16e365|r15|r15full) ;; *) fail "unknown mode $MODE (use: standard, r16e365, r15, r15full)";; esac
+if [ "$MODE" = standard ] || [ "$MODE" = r16e365 ]; then
+TAG=e360; [ "$MODE" = r16e365 ] && TAG=e365
+echo "1. Program A (python-flint, Arb balls), round 16: r16/params_r16_$TAG.json, r16/cert_r16_$TAG.json: N5 N8 N2 N4"
+"$PY" -I r16/certA_r16.py r16/params_r16_$TAG.json r16/cert_r16_$TAG.json N5 N8 N2 N4 | tee "$T/A.txt" | grep -E "^N[0-9]:"
 for g in N5 N8 N2 N4; do grep -q "^$g: PASS" "$T/A.txt" || fail "Program A, $g"; done
 
 echo "2. Program B (binary64 outward intervals + mpmath.iv), written separately: N5 N8 N2 N4"
-"$PY" -I r16/certB_r16.py r16/params_r16_e360.json r16/cert_r16_e360.json N5 N8 N2 N4 | tee "$T/B.txt" | grep -E "^N[0-9]:"
+"$PY" -I r16/certB_r16.py r16/params_r16_$TAG.json r16/cert_r16_$TAG.json N5 N8 N2 N4 | tee "$T/B.txt" | grep -E "^N[0-9]:"
 for g in N5 N8 N2 N4; do grep -q "^$g: PASS" "$T/B.txt" || fail "Program B, $g"; done
 
 echo "3. Red controls (each must be refused by both programs): y0 lowered, box swap, box removed, branch removed, Psi = 3/200"
 echo "   (with the point control at the binding two-atom law), eps = 19/50000"
-sh r16/run_red_r16.sh "$PY" params_r16_e360.json cert_r16_e360.json || fail "a round-16 red control was not refused"
+sh r16/run_red_r16.sh "$PY" params_r16_$TAG.json cert_r16_$TAG.json || fail "a round-16 red control was not refused"
 else
 echo "1. Program A (python-flint, Arb balls), parameters r13/params_r15_e300.json (eps = 3/10000): N5 N1 N2 N6 N7 N4 N3"
 "$PY" -I r13/certA_v2.py r13/params_r15_e300.json N5 N1 N2 N6 N7 N4 N3 | tee "$T/A.txt" | grep -E "^N[0-9]:"
@@ -73,5 +75,5 @@ if "$PY" -I -c 'import numpy' 2>/dev/null; then
 else
   echo "   ok (check B; check A skipped: numpy not installed)"
 fi
-if [ "$MODE" = standard ]; then V="c_UC >= c* + 9/25000 = 0.38324525996679779..."; else V="c_UC >= c* + 3/10000 = 0.38318525996679779..."; fi
+if [ "$MODE" = standard ]; then V="c_UC >= c* + 9/25000 = 0.38324525996679779..."; elif [ "$MODE" = r16e365 ]; then V="c_UC >= c* + 73/200000 = 0.38325025996679779..."; else V="c_UC >= c* + 3/10000 = 0.38318525996679779..."; fi
 echo "ALL CHECKS PASSED ($MODE): $V; Proposition P; translate computations; Lemma F."

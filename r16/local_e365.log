@@ -1,0 +1,48 @@
+START Sun Nov 22 03:33:41 +04 2026 local e365 run (Kaggle 5/5 busy since 00:44; lane's single heavy job; load 76.76)
+== Program A
+Program A r16 (Arb, prec 160); params params_r16_e365.json; certificates cert_r16_e365.json
+  eps=73/200000 z=77/200 a0=9/50 mu=14/5 theta=23 Psi=387/25000
+r in [0.69090773872540778, 0.69090773872540778], m = [0.61711474003320220344 +/- 1.80e-21], c* + eps = [0.38325025996679779656 +/- 1.80e-21]
+eta = [0.449986952230 +/- 4.62e-13] W = [0.281033923979 +/- 2.97e-13] A0 = [0.140516961990 +/- 3.52e-13] B' = [0.108836662284 +/- 5.14e-14] Gamma0 = [0.0324183331206 +/- 3.11e-14]
+N5: PASS ([0.000148333120631 +/- 3.48e-17]) [0.0s]
+  N8 progress: 0/5472 certificates, 1181 intervals, 0s
+  N8 progress: 500/5472 certificates, 2853539 intervals, 129s
+  N8 progress: 1000/5472 certificates, 5715973 intervals, 235s
+  N8 progress: 1500/5472 certificates, 8773439 intervals, 347s
+  N8 progress: 2000/5472 certificates, 11850687 intervals, 460s
+  N8 progress: 2500/5472 certificates, 14867857 intervals, 574s
+  N8 progress: 3000/5472 certificates, 18100937 intervals, 689s
+  N8 progress: 3500/5472 certificates, 21262605 intervals, 804s
+  N8 progress: 4000/5472 certificates, 24917679 intervals, 942s
+  N8 progress: 4500/5472 certificates, 28262765 intervals, 1070s
+  N8 progress: 5000/5472 certificates, 32168611 intervals, 1218s
+N8: PASS (certificates [0, 5472) step 1 of 5472: 684 boxes, 5472 branches, 35549904 intervals; s from 0.61674974003220229; worst scalar bound [-2.40990e-5 +/- 2.39e-11]) [1344.4s]
+N2: PASS (38814) [0.6s]
+N4: PASS (6113017) [314.0s]
+== Program B
+Program B r16 (binary64 outward + mpmath.iv); params params_r16_e365.json; certificates cert_r16_e365.json
+m in [0.617114740033202, 0.6171147400332022], Gamma0 in [0.03241833312063103, 0.03241833312063104], A0+B' in [0.2493536242735969, 0.24935362427359695], A0-B' in [0.03168029970569962, 0.03168029970569963], SMIN = 0.6167497400332019
+N5: PASS (0.00014833312063103468) [0.0s]
+  N8 progress 0/5472: 977 intervals, 0s
+  N8 progress 500/5472: 2605403 intervals, 110s
+  N8 progress 1000/5472: 7209045 intervals, 277s
+  N8 progress 1500/5472: 13342883 intervals, 484s
+  N8 progress 2000/5472: 18577579 intervals, 713s
+  N8 progress 2500/5472: 24869237 intervals, 986s
+  N8 progress 3000/5472: 30370063 intervals, 1212s
+  N8 progress 3500/5472: 36983341 intervals, 1474s
+  N8 progress 4000/5472: 44189099 intervals, 1744s
+  N8 progress 4500/5472: 51110061 intervals, 2061s
+  N8 progress 5000/5472: 60541015 intervals, 2441s
+N8: PASS (certificates [0, 5472) step 1 of 5472: 684 boxes in 17 strips, 5472 branches, 68965956 intervals; worst scalar bound -2.409902e-05) [2808.6s]
+N2: PASS (38814) [0.8s]
+N4: PASS (6110249) [358.6s]
+== red controls
+Traceback (most recent call last):
+  File "/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/make_red.py", line 22, in <module>
+    nb = next(c['box'] for c in certs if c['box'] != hb and c['box'][2] == hb[2] and c['box'][3] == hb[3] and (c['box'][0] == hb[1] or c['box'][1] == hb[0]))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+make_red.py failed
+red exit 1
+END Sun Nov 22 04:54:11 +04 2026
