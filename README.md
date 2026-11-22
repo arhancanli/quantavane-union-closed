@@ -1,6 +1,8 @@
-# Union-closed families: c_UC ≥ c* + 3.6·10⁻⁴, a barrier for the method, and unions of translates
+# Union-closed families: c_UC ≥ c* + 3.65·10⁻⁴, a barrier for the method, and unions of translates
 
 **Status: verified by two independent programs and an internal referee; not yet peer reviewed.**
+
+**22 November 2026 (later):** the bound moved on to c* + 73/200000 = c* + 3.65·10⁻⁴ = 0.38325025996679779… (same method, new parameters and 5,472 certificates in `r16/params_r16_e365.json`, `r16/cert_r16_e365.json`). Both programs, all red controls and a full fresh-clone run of `sh check.sh r16e365` (commit a4750ec, `r16/fresh_clone_check_a4750ec.log`) agree with the lab and Kaggle counts. The text below describes the 9/25000 step; run `sh check.sh r16e365` for the current value.
 
 **22 November 2026:** the bound moved from c* + 3.0·10⁻⁴ (20 November) to c* + 9/25000 = c* + 3.6·10⁻⁴. The new step is an
 exact identity for the function F of the method, which turns one side of the proof into a linear program over laws

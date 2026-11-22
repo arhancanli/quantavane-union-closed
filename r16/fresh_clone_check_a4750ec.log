@@ -1,0 +1,40 @@
+START Sun Nov 22 05:23:39 +04 2026 fresh clone of the local public copy at a4750ec; sh check.sh r16e365 (paused by the lab governor 05:23-about 06:40 under load 100-200; END 08:07:46)
+Sun Nov 22 05:23:39 +04 2026
+1. Program A (python-flint, Arb balls), round 16: r16/params_r16_e365.json, r16/cert_r16_e365.json: N5 N8 N2 N4
+N5: PASS ([0.000148333120631 +/- 3.48e-17]) [0.0s]
+N8: PASS (certificates [0, 5472) step 1 of 5472: 684 boxes, 5472 branches, 35549904 intervals; s from 0.61674974003220229; worst scalar bound [-2.40990e-5 +/- 2.39e-11]) [5856.1s]
+N2: PASS (38814) [0.7s]
+N4: PASS (6113017) [355.6s]
+2. Program B (binary64 outward intervals + mpmath.iv), written separately: N5 N8 N2 N4
+N5: PASS (0.00014833312063103468) [0.0s]
+N8: PASS (certificates [0, 5472) step 1 of 5472: 684 boxes in 17 strips, 5472 branches, 68965956 intervals; worst scalar bound -2.409902e-05) [2581.9s]
+N2: PASS (38814) [0.5s]
+N4: PASS (6110249) [311.9s]
+3. Red controls (each must be refused by both programs): y0 lowered, box swap, box removed, branch removed, Psi = 3/200
+   (with the point control at the binding two-atom law), eps = 19/50000
+swap neighbour box ['1388805956894193/2251799813685248', '2777647942585405/4503599627370496', '15/16', '8556839292003943/9007199254740992']
+hardest certificate index 5154 ['5555187798779753/9007199254740992', '1388805956894193/2251799813685248', '4236198399495373/4503599627370496', '2125136074165453/2251799813685248'] 1 1 1 -2.409902382893847e-05
+  y0 of the hardest certificate lowered by 1e-4, Program A: refused (N8: FAIL: N8[0]: Phi(0.6484375) <= [-3.82259e-5 +/- 3.04e-11] < 0 (located) [0.4s])
+  hardest box given a neighbouring box's multipliers, Program A: refused (N8: FAIL: N8 (c): scalar bound [0.001245860157 +/- 2.22e-13] > 0 in cert 2 box [0.6167497400322023, 0.6167537400322023, 0.940625, 0.9437500000000001] )
+  one box removed (coverage), Program A: refused (N8: FAIL: N8 (a): area 0.38325024746779773 != 0.3832502599677977 [0.1s])
+  one branch removed, Program A: refused (N8: FAIL: N8 (b): some box lacks a branch [0.1s])
+  Psi = 3/200 (below the per-law sup), Program A: refused (N8: FAIL: N8[0]: Phi(0.65625) <= [-0.000151698 +/- 1.40e-10] < 0 (located) [0.2s])
+  eps = 19/50000 (N5), Program A: refused (N5: FAIL: N5 FAIL [-0.000541666879368965294160969026603302249 +/- 3.54e-40] [0.0s])
+  y0 of the hardest certificate lowered by 1e-4, Program B: refused (N8: FAIL: N8[0]: Phi(0.6484375) <= -3.822593034569221e-05 < 0 (located) [0.1s])
+  hardest box given a neighbouring box's multipliers, Program B: refused (N8: FAIL: N8 (c): scalar bound [0.0012458601567789017880099226430823208641547806877714467895255846914, 0.001245860156778901788009922643082320864154780)
+  one box removed (coverage), Program B: refused (N8: FAIL: N8 (a): gap or overlap in strip [0.6167497400322023, 0.6167537400322023] at t = 0.940625 [0.1s])
+  one branch removed, Program B: refused (N8: FAIL: N8 (b) [0.1s])
+  Psi = 3/200 (below the per-law sup), Program B: refused (N8: FAIL: N8[0]: Phi(0.65625) <= -0.00015169786012400596 < 0 (located) [0.1s])
+  eps = 19/50000 (N5), Program B: refused (N5: FAIL: N5 FAIL [-0.00054166687936896529416096902660330224914670586364073964026011586586, -0.0005416668793689652941609690266033022491467058626501948)
+  point control at mu* with Psi = 3/200, Program A: A point control: Psi = 3/200, s - (m - eps) = [6.5094e-13 +/- 3.60e-18], e = [0.61289219 +/- 2.11e-9], N - Psi e = [0.0002137290810 +/- 2.04e-14] -> POSITIVE: no certific
+  point control at mu* with Psi = 3/200, Program B: B point control: Psi = 3/200, N - Psi e in [0.00021372908102, 0.00021372908102] -> POSITIVE: no certificate can pass N8 (red control FAILS as required)
+RED CONTROLS: every control refused by both programs
+4. Proposition P (barrier): PASS at eps = 1205/10^6, FAIL just below eps_P (12044/10^7), in both programs
+   ok
+5. Translates: exhaustive check of the reciprocity and of Frankl's condition in Z6, S3, D4, Q8, D5
+   ok
+6. Lemma F: identity and inequality on random union-closed families (check B, exact rationals + mpmath), red controls
+   ok (checks A and B)
+ALL CHECKS PASSED (r16e365): c_UC >= c* + 73/200000 = 0.38325025996679779...; Proposition P; translate computations; Lemma F.
+exit 0
+Sun Nov 22 08:07:41 +04 2026
