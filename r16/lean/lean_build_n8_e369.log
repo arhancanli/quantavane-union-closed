@@ -1,0 +1,5 @@
+2026-12-12 01:31:51 START build_lean_n8 e369
+2026-12-12 01:47:45 RESULT UCN8Data_e369 rc=0 secs=954 maxrss=5340987392 errors=0 noaxioms=0 stdaxioms=1 sorry=1 native=1 firsterr=
+2026-12-12 02:20:35 RESULT UCN8Data_e369_red rc=1 secs=1970 maxrss=1915764736 errors=1 noaxioms=0 stdaxioms=0 sorry=1 native=1 firsterr=:6258:47: error: Tactic `decide` failed to reduce
+2026-12-12 02:42:36 RESULT UCN8_e369 rc=0 secs=1321 maxrss=1549631488 errors=0 noaxioms=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 02:42:36 RESULT done build_lean_n8 e369
