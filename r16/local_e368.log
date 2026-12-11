@@ -1,0 +1,39 @@
+# local run 12 Dec 2026 01:04 +0400: Program A (python-flint) and Program B (mpmath) at e368, c* + 46/125000
+== Program A
+Program A r16 (Arb, prec 160); params params_r16_e368.json; certificates cert_r16_e368.json
+  eps=46/125000 z=77/200 a0=9/50 mu=14/5 theta=23 Psi=1549/100000
+r in [0.69090773872540778, 0.69090773872540778], m = [0.61711474003320220344 +/- 1.80e-21], c* + eps = [0.38325325996679779656 +/- 1.80e-21]
+eta = [0.449986952230 +/- 4.62e-13] W = [0.281033923979 +/- 2.97e-13] A0 = [0.140516961990 +/- 3.52e-13] B' = [0.108836662284 +/- 5.14e-14] Gamma0 = [0.0324183331206 +/- 3.11e-14]
+N5: PASS ([3.33120631035e-7 +/- 2.95e-19]) [0.0s]
+  N8 progress: 0/5472 certificates, 1181 intervals, 0s
+  N8 progress: 500/5472 certificates, 2853509 intervals, 103s
+  N8 progress: 1000/5472 certificates, 5715943 intervals, 217s
+  N8 progress: 1500/5472 certificates, 8773411 intervals, 349s
+  N8 progress: 2000/5472 certificates, 11850661 intervals, 488s
+  N8 progress: 2500/5472 certificates, 14867825 intervals, 640s
+  N8 progress: 3000/5472 certificates, 18100891 intervals, 773s
+  N8 progress: 3500/5472 certificates, 21262599 intervals, 952s
+  N8 progress: 4000/5472 certificates, 24917779 intervals, 1176s
+  N8 progress: 4500/5472 certificates, 28263025 intervals, 1380s
+  N8 progress: 5000/5472 certificates, 32168961 intervals, 1599s
+N8: PASS (certificates [0, 5472) step 1 of 5472: 684 boxes, 5472 branches, 35550268 intervals; s from 0.6167467400322022; worst scalar bound [-2.14333e-5 +/- 3.07e-11]) [1749.9s]
+N2: PASS (38814) [0.6s]
+N4: PASS (6115669) [349.3s]
+== Program B
+Program B r16 (binary64 outward + mpmath.iv); params params_r16_e368.json; certificates cert_r16_e368.json
+m in [0.617114740033202, 0.6171147400332022], Gamma0 in [0.03241833312063103, 0.03241833312063104], A0+B' in [0.2493536242735969, 0.24935362427359695], A0-B' in [0.03168029970569962, 0.03168029970569963], SMIN = 0.6167467400332018
+N5: PASS (3.331206310347058e-07) [0.0s]
+  N8 progress 0/5472: 977 intervals, 0s
+  N8 progress 500/5472: 2605409 intervals, 102s
+  N8 progress 1000/5472: 7209051 intervals, 276s
+  N8 progress 1500/5472: 13342889 intervals, 491s
+  N8 progress 2000/5472: 18577585 intervals, 681s
+  N8 progress 2500/5472: 24869239 intervals, 939s
+  N8 progress 3000/5472: 30370121 intervals, 1185s
+  N8 progress 3500/5472: 36983431 intervals, 1552s
+  N8 progress 4000/5472: 44189325 intervals, 1900s
+  N8 progress 4500/5472: 51110751 intervals, 2218s
+  N8 progress 5000/5472: 60541913 intervals, 2566s
+N8: PASS (certificates [0, 5472) step 1 of 5472: 684 boxes in 17 strips, 5472 branches, 68967148 intervals; worst scalar bound -2.143327e-05) [2947.4s]
+N2: PASS (38814) [0.5s]
+N4: PASS (6112815) [348.8s]

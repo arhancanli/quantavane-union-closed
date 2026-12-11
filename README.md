@@ -2,6 +2,8 @@
 
 **Status: verified by two independent programs and an internal referee; not yet peer reviewed.**
 
+**12 December 2026:** the bound moves on to c* + 46/125000 = c* + 3.68·10⁻⁴ = 0.38325325996679779… (same method and mathematics as round 16; only eps and Psi change: `r16/params_r16_e368.json`, `r16/cert_r16_e368.json`, 684 boxes, 5,472 certificates). Program A and Program B each pass N5, N8, N2 and N4 (`r16/local_e368.log`), every red control is refused by both (`r16/red_r16_e368.log`), and the scalar layer (N5 and the analytic part of N4, in exact rationals, with the Gamma0 and m enclosures of Program A as hypotheses) is also checked in Lean 4 with the standard axioms only, while a planted red file fails (`r16/lean/`, `lean_build_e368.log`). The box certificates N8, N2, N4 are checked by the two programs, not in Lean. Re-run: `sh check.sh r16e368`. Not yet peer reviewed.
+
 **22 November 2026 (later):** the bound moved on to c* + 73/200000 = c* + 3.65·10⁻⁴ = 0.38325025996679779… (same method, new parameters and 5,472 certificates in `r16/params_r16_e365.json`, `r16/cert_r16_e365.json`). Both programs, all red controls and a full fresh-clone run of `sh check.sh r16e365` (commit a4750ec, `r16/fresh_clone_check_a4750ec.log`) agree with the lab and Kaggle counts. The text below describes the 9/25000 step; run `sh check.sh r16e365` for the current value.
 
 **22 November 2026:** the bound moved from c* + 3.0·10⁻⁴ (20 November) to c* + 9/25000 = c* + 3.6·10⁻⁴. The new step is an

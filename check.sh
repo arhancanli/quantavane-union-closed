@@ -5,6 +5,7 @@
 #                        r16/params_r16_e360.json and r16/cert_r16_e360.json; the round-16 red controls in both programs;
 #                        then Proposition P, the translate computations (small groups) and the Lemma F checks
 #   sh check.sh r16e365  the same with c_UC >= c* + 73/200000 = c* + 3.65e-4 (r16/params_r16_e365.json, r16/cert_r16_e365.json, 684 boxes, 5,472 certificates)
+#   sh check.sh r16e368  the same with c_UC >= c* + 46/125000 (r16/params_r16_e368.json, r16/cert_r16_e368.json); scalar layer also in Lean (r16/lean)
 #   sh check.sh r15      the previous value c* + 3.0e-4 (round 15) instead of round 16: Program A on N1-N7 (about 1.5-2 hours),
 #                        Program B on N5, N1, N2, N6, N7, the red control for N5; then the same last three steps
 #   sh check.sh r15full  as r15, plus Program B on N4 and N3 (about 16-18 hours; N3 has 226 million boxes)
@@ -19,9 +20,9 @@ fail() { echo "CHECK FAILED: $*"; exit 1; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 
 [ "$MODE" = full ] && MODE=r15full   # the name used before 22 Nov 2026
-case "$MODE" in standard|r16e365|r15|r15full) ;; *) fail "unknown mode $MODE (use: standard, r16e365, r15, r15full)";; esac
-if [ "$MODE" = standard ] || [ "$MODE" = r16e365 ]; then
-TAG=e360; [ "$MODE" = r16e365 ] && TAG=e365
+case "$MODE" in standard|r16e365|r16e368|r15|r15full) ;; *) fail "unknown mode $MODE (use: standard, r16e365, r16e368, r15, r15full)";; esac
+if [ "$MODE" = standard ] || [ "$MODE" = r16e365 ] || [ "$MODE" = r16e368 ]; then
+TAG=e360; [ "$MODE" = r16e365 ] && TAG=e365; [ "$MODE" = r16e368 ] && TAG=e368
 echo "1. Program A (python-flint, Arb balls), round 16: r16/params_r16_$TAG.json, r16/cert_r16_$TAG.json: N5 N8 N2 N4"
 "$PY" -I r16/certA_r16.py r16/params_r16_$TAG.json r16/cert_r16_$TAG.json N5 N8 N2 N4 | tee "$T/A.txt" | grep -E "^N[0-9]:"
 for g in N5 N8 N2 N4; do grep -q "^$g: PASS" "$T/A.txt" || fail "Program A, $g"; done
@@ -75,5 +76,5 @@ if "$PY" -I -c 'import numpy' 2>/dev/null; then
 else
   echo "   ok (check B; check A skipped: numpy not installed)"
 fi
-if [ "$MODE" = standard ]; then V="c_UC >= c* + 9/25000 = 0.38324525996679779..."; elif [ "$MODE" = r16e365 ]; then V="c_UC >= c* + 73/200000 = 0.38325025996679779..."; else V="c_UC >= c* + 3/10000 = 0.38318525996679779..."; fi
+if [ "$MODE" = standard ]; then V="c_UC >= c* + 9/25000 = 0.38324525996679779..."; elif [ "$MODE" = r16e368 ]; then V="c_UC >= c* + 46/125000 = 0.38325325996679779..."; elif [ "$MODE" = r16e365 ]; then V="c_UC >= c* + 73/200000 = 0.38325025996679779..."; else V="c_UC >= c* + 3/10000 = 0.38318525996679779..."; fi
 echo "ALL CHECKS PASSED ($MODE): $V; Proposition P; translate computations; Lemma F."

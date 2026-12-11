@@ -1,0 +1,3 @@
+2026-12-12 00:16:49 START build_lean_scalar pid 78531 files=UCScalar_e368 UCScalar_e368_red UCScalar_e365
+2026-12-12 00:22:55 RESULT UCScalar_e368 rc=0 secs=366 maxrss=1527185408 errors=0 axlines=1 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 00:25:01 RESULT UCScalar_e368_red rc=1 secs=126 maxrss=1527037952 errors=1 axlines=1 stdaxioms=0 sorry=0 native=0 firsterr=:16:2: error: linarith failed to find a contradiction

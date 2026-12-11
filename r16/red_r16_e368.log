@@ -1,0 +1,17 @@
+swap neighbour box ['5555196805979007/9007199254740992', '5555268863573045/9007199254740992', '15/16', '8556839292003943/9007199254740992']
+hardest certificate index 5154 ['1388790194295497/2251799813685248', '5555196805979007/9007199254740992', '4236198399495373/4503599627370496', '2125136074165453/2251799813685248'] 1 1 1 -2.1433269381532227e-05
+  y0 of the hardest certificate lowered by 1e-4, Program A: refused (N8: FAIL: N8[0]: Phi(0.6484375) <= [-4.53904e-5 +/- 2.60e-11] < 0 (located) [0.4s])
+  hardest box given a neighbouring box's multipliers, Program A: refused (N8: FAIL: N8 (c): scalar bound [0.001248479294 +/- 3.64e-13] > 0 in cert 2 box [0.6167467400322022, 0.6167507400322022, 0.940625, 0.9437500000000001] )
+  one box removed (coverage), Program A: refused (N8: FAIL: N8 (a): area 0.3832532474677978 != 0.3832532599677978 [0.1s])
+  one branch removed, Program A: refused (N8: FAIL: N8 (b): some box lacks a branch [0.1s])
+  Psi = 3/200 (below the per-law sup), Program A: refused (N8: FAIL: N8[0]: Phi(0.65625) <= [-0.000144103 +/- 3.07e-10] < 0 (located) [0.2s])
+  eps = 19/50000 (N5), Program A: refused (N5: FAIL: N5 FAIL [-0.000551666879368965294160969026603302249 +/- 3.54e-40] [0.0s])
+  y0 of the hardest certificate lowered by 1e-4, Program B: refused (N8: FAIL: N8[0]: Phi(0.6484375) <= -4.539037404666101e-05 < 0 (located) [0.2s])
+  hardest box given a neighbouring box's multipliers, Program B: refused (N8: FAIL: N8 (c): scalar bound [0.0012484792936366513186351079094521077713160356034723683589807393762, 0.001248479293636651318635107909452107771316035)
+  one box removed (coverage), Program B: refused (N8: FAIL: N8 (a): gap or overlap in strip [0.6167467400322022, 0.6167507400322022] at t = 0.940625 [0.1s])
+  one branch removed, Program B: refused (N8: FAIL: N8 (b) [0.1s])
+  Psi = 3/200 (below the per-law sup), Program B: refused (N8: FAIL: N8[0]: Phi(0.65625) <= -0.0001441033060339547 < 0 (located) [0.1s])
+  eps = 19/50000 (N5), Program B: refused (N5: FAIL: N5 FAIL [-0.00055166687936896529416096902660330224914670586364073964026011702645, -0.0005516668793689652941609690266033022491467058626501948)
+  point control at mu* with Psi = 3/200, Program A: A point control: Psi = 3/200, s - (m - eps) = [6.5094e-13 +/- 3.60e-18], e = [0.61288921 +/- 8.70e-10], N - Psi e = [0.0002225100605 +/- 9.18e-15] -> POSITIVE: no certifi
+  point control at mu* with Psi = 3/200, Program B: B point control: Psi = 3/200, N - Psi e in [0.000222510060491, 0.000222510060491] -> POSITIVE: no certificate can pass N8 (red control FAILS as required)
+RED CONTROLS: every control refused by both programs
