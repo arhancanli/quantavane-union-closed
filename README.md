@@ -116,8 +116,11 @@ The few files edited for this public copy (status sentences, local paths) are li
 - Outside review: none yet. A paper is in preparation.
 - Lemmas 6.6 and 6.7 (22 November) have been read by one internal referee (VALID WITH FIXES, all applied), not yet by a
   second.
-- Lean 4: not started. The plan is a Lean check of the finite certificate layer; the analytic reduction stays a written
-  proof.
+- Lean 4 (12 December 2026): the scalar layer only (N5 and the analytic part of N4 in exact rationals; Gamma0 and m enter
+  as hypotheses with rational enclosures from Program A), files `r16/lean/UCScalar_e368.lean` and `UCScalar_e369.lean`.
+  Not in Lean: the N8, N2 and N4 box certificates, the enclosures of the transcendental constants, and the analytic
+  reduction (a written proof). A Lean check of N8 parts (a) coverage, (b) all eight branches and (c) the scalar bound per
+  branch is being built; part (d) (Phi >= 0 on [0,1]), N2 and N4 stay with the two programs for now.
 
 ## Authorship and the role of AI
 
