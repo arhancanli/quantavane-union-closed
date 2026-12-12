@@ -1,0 +1,21 @@
+2026-12-12 03:29:04 RESULT UCBoxCore_e369 rc=0 secs=657 maxrss=438992896 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 03:48:28 RESULT UCBoxTab_e369_0000 rc=0 secs=1164 maxrss=777748480 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:08:11 RESULT UCBoxTab_e369_0001 rc=0 secs=1183 maxrss=609779712 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:22:23 RESULT UCBoxTab_e369_0010 rc=0 secs=852 maxrss=584548352 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:26:25 RESULT UCBoxSound_e369 rc=0 secs=376 maxrss=1641676800 errors=0 noaxioms=0 stdaxioms=3 sorry=0 native=0 firsterr=
+2026-12-12 04:28:59 RESULT UCBoxTab_e369_0011 rc=0 secs=396 maxrss=577437696 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:39:03 RESULT UCBoxTab_e369_0100 rc=0 secs=604 maxrss=570769408 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:45:38 RESULT UCBoxTab_e369_0101 rc=0 secs=395 maxrss=526024704 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:50:22 RESULT UCBoxTab_e369_0110 rc=0 secs=284 maxrss=497942528 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 04:55:46 RESULT UCBoxTab_e369_0111 rc=0 secs=324 maxrss=493846528 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:01:00 RESULT UCBoxTab_e369_1000 rc=0 secs=314 maxrss=496680960 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:06:29 RESULT UCBoxTab_e369_1001 rc=0 secs=329 maxrss=493125632 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:16:12 RESULT UCBoxTab_e369_1010 rc=0 secs=583 maxrss=580173824 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:26:29 RESULT UCBoxTab_e369_1011 rc=0 secs=617 maxrss=543424512 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:33:14 RESULT UCBoxTab_e369_1100 rc=0 secs=405 maxrss=518864896 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:42:27 RESULT UCBoxTab_e369_1101 rc=0 secs=553 maxrss=609091584 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:50:58 RESULT UCBoxTab_e369_1110 rc=0 secs=511 maxrss=469598208 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 05:59:50 RESULT UCBoxTab_e369_1111 rc=0 secs=532 maxrss=650657792 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 06:13:08 RESULT UCBoxTable_e369 rc=0 secs=798 maxrss=461324288 errors=0 noaxioms=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 06:40:08 RESULT UCBoxN2_e369 rc=0 secs=1620 maxrss=3326738432 errors=0 noaxioms=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 06:56:02 RESULT UCBoxN2_e369_red rc=1 secs=954 maxrss=462143488 errors=1 noaxioms=0 stdaxioms=1 sorry=1 native=0 firsterr=UCBoxN2_e369_red.lean:23:77: error: Tactic `decide` failed to reduce

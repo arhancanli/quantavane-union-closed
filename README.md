@@ -2,7 +2,7 @@
 
 **Status: verified by two independent programs and an internal referee; not yet peer reviewed.**
 
-**12 December 2026 (later):** c* + 369/1000000 = c* + 3.69·10⁻⁴ = 0.38325425996679779… (same method; `r16/params_r16_e369.json`, `r16/cert_r16_e369.json`, 685 boxes, 5,480 certificates). Both programs pass N5, N8, N2 and N4 (`r16/local_e369.log`), every red control is refused by both (`r16/red_r16_e369.log`), and the scalar layer is checked in Lean 4 (standard axioms only; the planted red file fails; `r16/lean/lean_build_e369.log`). The box certificates are checked by the two programs, not in Lean. Re-run: `sh check.sh r16e369`. At theta 23 this method stops between 3.69·10⁻⁴ and 3.70·10⁻⁴. Not yet peer reviewed.
+**12 December 2026 (later):** c* + 369/1000000 = c* + 3.69·10⁻⁴ = 0.38325425996679779… (same method; `r16/params_r16_e369.json`, `r16/cert_r16_e369.json`, 685 boxes, 5,480 certificates). Both programs pass N5, N8, N2 and N4 (`r16/local_e369.log`), every red control is refused by both (`r16/red_r16_e369.log`), and the scalar layer is checked in Lean 4 (standard axioms only; the planted red file fails; `r16/lean/lean_build_e369.log`). N8 parts (a)-(c) and the rational check of the N2 box certificates are also in Lean 4 (see 'Not yet done'); N8 part (d), the link of N2 to the real functions, and N4 are checked by the two programs. Re-run: `sh check.sh r16e369`. At theta 23 this method stops between 3.69·10⁻⁴ and 3.70·10⁻⁴. Not yet peer reviewed.
 
 **12 December 2026:** the bound moves on to c* + 46/125000 = c* + 3.68·10⁻⁴ = 0.38325325996679779… (same method and mathematics as round 16; only eps and Psi change: `r16/params_r16_e368.json`, `r16/cert_r16_e368.json`, 684 boxes, 5,472 certificates). Program A and Program B each pass N5, N8, N2 and N4 (`r16/local_e368.log`), every red control is refused by both (`r16/red_r16_e368.log`), and the scalar layer (N5 and the analytic part of N4, in exact rationals, with the Gamma0 and m enclosures of Program A as hypotheses) is also checked in Lean 4 with the standard axioms only, while a planted red file fails (`r16/lean/`, `lean_build_e368.log`). The box certificates N8, N2, N4 are checked by the two programs, not in Lean. Re-run: `sh check.sh r16e368`. Not yet peer reviewed.
 
@@ -123,8 +123,18 @@ The few files edited for this public copy (status sentences, local paths) are li
   `decide +kernel` in core Lean, `UCN8Data_e369.lean`; standard axioms only; the planted red copy fails; build lines in
   `r16/lean/lean_build_n8_e369.log`; generator `r16/lean/gen_lean_n8.py`). The real constants P, M, b_m m, d0 e*, q ln 2
   and m enter as hypotheses with Program A's rational enclosures.
-  Not in Lean: N8 part (d) (Phi >= 0 on [0,1]), the N2 and N4 box certificates, the enclosures of the transcendental
-  constants, and the analytic reduction (a written proof). These stay with the two programs.
+  N2 (12 December 2026, later): the eight minorants a phi + b h + c x + d <= sqrt(x h) are checked as linear forms over
+  one shared dyadic enclosure tree of (h, phi, omega, x h, h(rx), sqrt(x h)) on [0, 1] by the kernel (`decide +kernel`
+  on core-Lean data; theorem `UCBoxe369.n2_ok` in `r16/lean/box/UCBoxN2_e369.lean`, on `UCBoxCore_e369`, the 16 table
+  pieces `UCBoxTab_e369_*` and `UCBoxTable_e369`; standard axioms only; the planted red copy with d + 1/100 fails; build
+  lines in `r16/lean/box/lean_build_box_e369.log`; generator `r16/gen_lean_box.py`). The soundness of that checker over
+  the reals is also proved in Lean (`r16/lean/box/UCBoxSound_e369.lean`, Mathlib, standard axioms; generator
+  `r16/gen_lean_box_sound.py`): if the tree encloses the six functions correctly, every form that passes is >= 0 on its
+  interval. The theorem joining the two for N2 over the reals (`n2_real`) builds after the N8 (d) files.
+  Not in Lean: N8 part (d) (Phi >= 0 on [0,1]; its kernel files are generated and building), the validity of the
+  enclosure tree (rational enclosures of the six functions and their slopes on 3,271 dyadic intervals, computed with Arb),
+  the N4 box certificates, the enclosures of the transcendental constants, and the analytic reduction (a written proof).
+  These stay with the two programs.
 
 ## Authorship and the role of AI
 
