@@ -260,3 +260,7 @@
 2026-12-12 13:45:30 RESULT UCOrder rc=0 secs=153 maxrss=5748686848 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
 2026-12-12 13:45:45 START UCOrder_red
 2026-12-12 13:48:17 RESULT UCOrder_red rc=1 secs=152 maxrss=5602508800 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCOrder_red.lean:19:40: error: `simp` made no progress
+2026-12-12 14:16:15 START UCBracket
+2026-12-12 14:20:26 RESULT UCBracket rc=0 secs=251 maxrss=3984900096 errors=0 stdaxioms=4 sorry=0 native=0 firsterr=
+2026-12-12 14:20:50 START UCBracket_red
+2026-12-12 14:25:40 RESULT UCBracket_red rc=1 secs=290 maxrss=4155637760 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCBracket_red.lean:12:2: error: linarith failed to find a contradiction
