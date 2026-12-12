@@ -131,10 +131,20 @@ The few files edited for this public copy (status sentences, local paths) are li
   the reals is also proved in Lean (`r16/lean/box/UCBoxSound_e369.lean`, Mathlib, standard axioms; generator
   `r16/gen_lean_box_sound.py`): if the tree encloses the six functions correctly, every form that passes is >= 0 on its
   interval. The theorem joining the two for N2 over the reals (`n2_real`) builds after the N8 (d) files.
+  Constants (12 December 2026, later): every real constant that the Lean layers above take as a hypothesis is proved in
+  Lean to lie in its rational enclosure, written out as a formula in the root r (theorem `UCEnc.constants_root` in
+  `r16/lean/enc/UCEncAll.lean`, Mathlib, standard axioms only): K1, K2P, K2M, K3, K4, K5 (the hypothesis `KR.ok` of the box
+  layer), Gamma0 and m (scalar layer), and P, M, b_m m, d0 e*, q ln 2, m (N8 (a)-(c)). The root r of (1.1) in [RL, RH] is
+  enclosed to width 8.3e-42 by the intermediate value theorem and a proof that froot is strictly decreasing there
+  (`UCEncR.lean`); log comes from Mathlib's Taylor bound for log(1-x), exp from `Real.exp_bound` with squaring; a reflective
+  interval evaluator with one soundness theorem (`UCEncEval.lean`) turns one kernel `decide` per constant into a real
+  enclosure (`UCEncK.lean`, `UCEncK2.lean`, `UCEncK3.lean`, `UCEncKR.lean`). The planted red copies fail (build lines in
+  `r16/lean/enc/lean_enc.log`; generators `r16/lean/enc/gen_enc_*.py`, each with a second evaluation in python-flint).
+  Also in Lean: Lemma 6.1 of the written proof in finite form (`UCReduction.lemma61`, `r16/lean/enc/UCRedL61.lean`).
   Not in Lean: N8 part (d) (Phi >= 0 on [0,1]; its kernel files are generated and building), the validity of the
   enclosure tree (rational enclosures of the six functions and their slopes on 3,271 dyadic intervals, computed with Arb),
-  the N4 box certificates, the enclosures of the transcendental constants, and the analytic reduction (a written proof).
-  These stay with the two programs.
+  the N4 box certificates, and the analytic reduction apart from Lemma 6.1 (a written proof). These stay with the two
+  programs.
 
 ## Authorship and the role of AI
 
