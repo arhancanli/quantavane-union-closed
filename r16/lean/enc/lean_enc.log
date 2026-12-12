@@ -264,3 +264,11 @@
 2026-12-12 14:20:26 RESULT UCBracket rc=0 secs=251 maxrss=3984900096 errors=0 stdaxioms=4 sorry=0 native=0 firsterr=
 2026-12-12 14:20:50 START UCBracket_red
 2026-12-12 14:25:40 RESULT UCBracket_red rc=1 secs=290 maxrss=4155637760 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCBracket_red.lean:12:2: error: linarith failed to find a contradiction
+2026-12-12 14:40:38 START UCTheta
+2026-12-12 14:47:22 RESULT UCTheta rc=0 secs=404 maxrss=4483203072 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 14:47:49 START UCTside
+2026-12-12 14:49:09 RESULT UCTside rc=0 secs=80 maxrss=5818646528 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 14:50:07 START UCTside_red
+2026-12-12 14:53:43 RESULT UCTside_red rc=1 secs=216 maxrss=5521604608 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCTside_red.lean:126:2: error: linarith failed to find a contradiction
+2026-12-12 14:54:11 START UCTheta_red
+2026-12-12 14:54:24 RESULT UCTheta_red rc=1 secs=13 maxrss=5677662208 errors=2 stdaxioms=2 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCTheta_red.lean:18:42: error: unsolved goals

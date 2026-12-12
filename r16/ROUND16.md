@@ -1,6 +1,6 @@
 # Round 16 (21-22 Nov 2026): an exact form of E F and the LP-dual G side (NOTEBOOK 13.15 draft)
 
-Quantavane union-closed work. Public copy of 22 Nov 2026 (the only change from our working copy is in this line, up to "Builds on"): not yet peer reviewed; the complete proof, with these two lemmas as Lemmas 6.6 and 6.7, is `../r13/SELF_CONTAINED.md` (v6). Builds on Theorem JB (NOTEBOOK 13.3, SELF_CONTAINED.md v5 Sec. 5)
+Quantavane union-closed Tier 2 lane. Private (Quantavane HQ). Builds on Theorem JB (NOTEBOOK 13.3, SELF_CONTAINED.md v5 Sec. 5)
 and replaces its G-side relaxation (Lemma 13.2 / Lemma 6.2 with N1, N3, N6, N7 and the kernels (I3), S2-kappa_F, (I9)) by a
 relaxation that equals the ideal per-law bound at the binding laws. Everything on the T side (Lemma 13.3, N2, N4), the scalar
 condition N5 and Theorem JB itself are unchanged.
@@ -115,3 +115,75 @@ Red controls (each must FAIL in both programs): y0 of the hardest certificate lo
 the multipliers of the hardest box swapped with those of a neighbouring box; one box removed (coverage); one branch
 removed; Psi = 3/200 (below the per-law sup; the point control at mu* gives N - Psi e = +1.99094e-4 in both programs, so no certificate
 can pass); eps = 19/50000 (N5 fails).
+
+## D2 step 34 (12 Dec 2026 14:1x +04): Theorem 6.2 (d)-(e), the bracket average of the aT terms (paper proof; Lean UCBracket)
+Intuition. (13.1) per realisation carries, for each removed coordinate i in G\S, the term aT_i = E(Q_i-m)h(Q_i) - C E R(Q_i).
+The SU budget wants -D e_i + b_m m there. The difference is sigma'_i - C Rbar_i (sigma' = E(Q-m)h(Q) + D e - b_m m), which can have
+either sign; we only need it from below, and a negative part [C Rbar - sigma']_+ is always >= 0, so dropping the restriction
+"i in G\S" (to "i in G") only makes the charged sum bigger. No hypothesis on the law is used: it is bookkeeping, and the work
+is done by (i) the definition of sigma', (ii) nonnegativity of x_+, (iii) Q_i depends on the order pi only (S is a pi-prefix), so
+the bracket of i is the same for every N. Units: every term is in nats per coordinate; bm (Lean) = b_m m. Extremal case: all
+brackets 0 (sigma' >= C Rbar for every coordinate) gives back (13.1) with -D e_i + b_m m exactly.
+Statement (G = all n coordinates, order sigma, S = S(N,sigma) the N-prefix, law p' = law of the order-sigma vector).
+For k < n put Eqh_k = E(Q_k - m)h(Q_k), Rbar_k = E R(Q_k), e_k = H(A_k | A_<k) (all for p'), sig'_k = Eqh_k + D e_k - bm,
+brk_k(sigma) = max(0, C Rbar_k - sig'_k). Then
+ (R) sum_{k in [N,n)} aT_k + D (f(univ) - f(S)) - bm (n - |S|) >= - sum_{k<n} brk_k(sigma)      for every sigma and N <= n;
+ (A) for t in [0,1]: (bm n - D f univ) t + D delta(t) - kappa (delta(t) - t delta'(t)) <= (1/n!) sum_sigma sum_{k<n} brk_k(sigma),
+under the hypotheses of UCOrder.avg_order_13_1 (union-closed Fam, (I8), the F-kernel hypothesis hFb).
+Proof of (R). (1) aT_k = Eqh_k - C Rbar_k by definition, so aT_k + D e_k - bm = sig'_k - C Rbar_k >= -max(0, C Rbar_k - sig'_k)
+= -brk_k (since y <= max(0,y) with y = C Rbar_k - sig'_k). (2) Sum over k in [N,n): sum aT_k + D sum_{[N,n)} e_k - bm (n-N)
+>= -sum_{[N,n)} brk_k. (3) Chain rule (UCThm62c2.ent_pre_chain for p'): sum_{[N,n)} e_k = H(A'_<n) - H(A'_<N); by UCOrder.ent_pre
+H(A'_<g) = f(S(g,sigma)) and S(n,sigma) = univ, so this is f(univ) - f(S). (4) |S| = min(n,N) = N. (5) brk >= 0 and [N,n) is
+a subset of [0,n), so -sum_{[N,n)} brk >= -sum_{k<n} brk. Chain (2)-(5) gives (R). Every inequality: (1) is y <= y_+; (5) is
+x_+ >= 0; (2)-(4) are identities.
+Proof of (A). avg_order_13_1: sum_sigma sum_{N<=n} w(sigma,N) B(sigma,N) + lin(t) <= 0 with w = (1/n!) Bin(n,1-t)(N) >= 0 and B the
+left side of (R). By (R) and w >= 0, w B >= -w sum_k brk_k(sigma); sum_N Bin(n,1-t)(N) = 1 (UCProfile.bin_sum), so
+sum_sigma sum_N w B >= -(1/n!) sum_sigma sum_k brk_k(sigma); hence lin(t) <= -sum sum w B <= (1/n!) sum_sigma sum_k brk_k. QED.
+Check against NOTEBOOK 13.3 (e): there the bracket average is bounded by E_pi sum_{i in G} [C Rbar_i^pi - sigma'_i^pi]_+, exactly the
+right side of (A). The paper proof does not fail; no missing inequality. NOT covered here: the T coordinates (g < n; the T-side
+average needs orders that fix T, so that tT does not depend on sigma) and the Theta-integration of (A) (weights K t^(-beta-1) on
+[a0,1]; the right side of (A) is constant in t, so it integrates to itself times the mass of f_Theta = 1 after normalisation).
+
+## D2 step 35 (12 Dec 2026 14:4x +04): Theorem 6.2 (d)-(e), the T side (g < n) and the Theta-integration (paper proof; Lean UCTheta, UCTside)
+Intuition. Two pieces of bookkeeping close the averaging step of NOTEBOOK 13.3 (c)-(e). (1) T side: a compatible order puts G = [0,g)
+first in any order tau and then T = [g,n) in its fixed order. The T summands tT_k = (E sqrt(Q_k h(Q_k)))^2 - m e_k (k >= g) do not
+involve N at all, so averaging over N ~ Bin(g, 1-t) leaves them as they are; averaging over tau leaves their tau-average. We do NOT need
+that tT is tau-invariant (it is, but the proof does not use it): steps (f)-(g) apply (P_T) to the law X_k^pi order by order, so carrying
+(1/g!) sum_tau tT_k(tau) is exactly what (f)-(g) consume. (2) Theta: the fixed-t inequality lin_G(t) <= B has a right side B that does
+not depend on t, and the density f_Theta = K t^(-beta-1) on [a0,1] is >= 0 with mass 1, so integrating gives int lin_G f_Theta <= B,
+and the left side is (bm g - D f(G)) eta - W delta(a0) by Lemma 5.2 (ii) (UCThm62d4.avg_theta). Which hypothesis does the work:
+beta = 1 - D/kappa > 0 (kappa > D) for the mass computation and for K >= 0; a0 in (0,1). Units: nats per coordinate throughout; eta and W
+dimensionless. Limits: g = n (T empty) gives back UCBracket.avg_bracket integrated; g = 0 (G empty) gives 0 + avg tT <= 0, i.e. the
+fibre inequality restricted to T. Extremal case: brackets all 0 and no T: equality structure of SU Prop. 6.2.
+Toolbox: Perm.extendDomain (orders of G extended by the identity on T), prefix law (UCPrefixLaw), chain rule (UCThm62c2.ent_pre_chain),
+bracket bound (UCBracket.coord_bracket), interval-integral monotonicity, integral_rpow.
+Setup. hg : g <= n; for tau in Perm(Fin g), sigma = ext(tau) in Perm(Fin n) with sigma(j) = tau(j) for j < g, sigma(k) = k for k >= g.
+fG(T) = H(A_{T}) for T subset of G (T viewed inside Fin n); fG(empty) = H(const) = 0.
+(S) For N <= g: S(N, ext tau) = image of S(N, tau). Proof: i in S(N, sigma) iff sigma^{-1}(i) < N. If i >= g then sigma^{-1}(i) = i >= g >= N,
+  so i is in neither side. If i < g, i = e(j) and sigma^{-1}(e(j)) = e(tau^{-1}(j)) (extendDomain of tau^{-1}), whose value is tau^{-1}(j);
+  so i in S(N,sigma) iff j in S(N,tau). In particular S(g, sigma) = image of Fin g = G.
+(R_T) One realisation (tau, N <= g), S = S(N, tau):  Phi_G(S) + sum_{k in [g,n)} tT_k(sigma) <= sum_{k<g} brk_k(sigma).
+  (i) (13.1) for the order sigma (UCOrder.real13_1_tc_order, N <= g <= n): sum_{[N,g)} aT_k - kappa(sum_{i in G\S}(f(S+i) - f(S)) - (f(G) - f(S)))
+      + sum_{[g,n)} tT_k <= 0; by (S) and sum over an injective image (map_sdiff, sum_map, map_insert) the kappa bracket is
+      Phi's kappa bracket for fG on Fin g (identity, no inequality).
+  (ii) For k in [N,g): aT_k >= -D e_k + bm - brk_k (UCBracket.coord_bracket: y <= y_+). Sum: sum aT >= -D sum_{[N,g)} e_k + bm (g - N) - sum_{[N,g)} brk.
+  (iii) Chain rule: sum_{[N,g)} e_k = H(A'_<g) - H(A'_<N) = fG(G) - fG(S) (ent_pre and (S)); |S| = N (S_card).
+  (iv) brk >= 0 and [N,g) subset [0,g): sum_{[N,g)} brk <= sum_{k<g} brk.
+  With Phi_G(S) = -D(fG(G) - fG(S)) + bm(g - |S|) - kappa(...): Phi_G(S) + sum tT <= [sum aT + sum_{[N,g)} brk] - kappa(...) + sum tT
+      <= sum_{[N,g)} brk <= sum_{k<g} brk. Inequalities used: (ii) y <= y_+; (i) is (13.1); (iv) x_+ >= 0. All checked.
+(A_T) Fixed t in [0,1]: multiply (R_T) by w = (1/g!) Bin(g,1-t)(N) >= 0, sum over tau and N in [0,g]. sum_N Bin(g,1-t)(N) = 1 (bin_sum) turns the
+  N-constant terms into their (1/g!)-weighted tau-sums, and UCPrefixLaw.avg_fixed_orders (input (c), the prefix law) turns the Phi-average into
+  lin_G(t) = (bm g - D fG(G)) t + D delta_G(t) - kappa(delta_G(t) - t delta_G'(t)). Result:
+  lin_G(t) <= (1/g!) sum_tau sum_{k<g} brk_k(ext tau) - (1/g!) sum_tau sum_{k in [g,n)} tT_k(ext tau).
+(M) Mass: int_{a0}^{1} K t^(-beta-1) dt = K (1 - a0^(-beta))/(-beta) = (beta b0/(1-b0)) (1/b0 - 1)/beta = 1 (beta != 0, b0 != 0, 1; integral_rpow
+  with exponent -beta-1 != -1 and 0 not in [a0,1]).
+(Theta) If lin(t) <= B for all t in [a0,1] then (bm d - D f(univ)) eta - W delta(a0) <= B: K >= 0 (beta > 0, 0 < b0 = a0^beta < 1), so
+  lin(t) K t^(-beta-1) <= B K t^(-beta-1) on [a0,1]; both sides continuous (delta is a polynomial in t; t^(-beta-1) continuous on t > 0),
+  integral monotone, right side = B by (M); left side = avg_theta's value after rewriting the integrand by avg_fixed. Checked.
+(Thm 6.2 (d)-(e) with T side, Lean UCTside.thm62d_T) for g <= n:
+  (bm g - D fG(G)) eta - W delta_G(a0) + (1/g!) sum_tau sum_{[g,n)} tT_k(ext tau) <= (1/g!) sum_tau sum_{k<g} brk_k(ext tau),
+  W = (kappa - D)/(1 - b0), eta = int t K t^(-beta-1). Hypotheses: union-closed family, (I8) (hI8), F-kernel (hFb = N8 (d)), and the SU
+  parameter relations (kappa > 0, beta = 1 - D/kappa > 0, b0 = a0^beta, K = beta b0/(1 - b0), 0 < a0 < 1). The paper proof does not fail; no
+  missing inequality. Relation to NOTEBOOK 13.3 (e): lin_part (UCThm62d3) rewrites (bm g - D H_G) eta as eta t0 H_G - eta (t0 + D) Delta H.
+Remaining for Theorem 6.2/JB after this: (f) (U-budget with mu, the l_G/l_T collection), (g) (apply (P_G), (P_T) and the budget sum),
+and the delta(a0) <= (a0 - 1/2) Delta H + (1/2) E sum |x| bound from the proof of SU Lemma 6.1; inputs (I8) and N8 (d) as named hypotheses.
