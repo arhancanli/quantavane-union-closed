@@ -1,4 +1,4 @@
-# Union-closed families: c_UC ≥ c* + 3.65·10⁻⁴, a barrier for the method, and unions of translates
+# Union-closed families: c_UC ≥ c* + 3.69·10⁻⁴, a barrier for the method, and unions of translates
 
 **Status: verified by two independent programs and an internal referee; not yet peer reviewed.**
 
@@ -152,8 +152,13 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   expansion differentiated term by term) and C_H(t) = delta(t) - t delta'(t) (`UCSubset.lemma52_i`, insert/erase double counting).
 - Lemma 6.1 (Cauchy-Schwarz for removed coordinates): PROVED, finite form (`UCReduction.lemma61`, `UCRedL61.lean`).
 - Theorem 6.2 (shared budget): (a) PROVED in every order: H = sum_i e_i = log |F|, sum_i U_i <= H, sum_i V_i <= H and
-  sum_i beta_i <= 2 eps H (`UCCouple2.thm62a`); (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`), the
-  assembly of (d) PENDING; (c) PROVED per coordinate of G \ S given (I8) for the conditional laws (`UCThm62c.thm62c_coord`:
+  sum_i beta_i <= 2 eps H (`UCCouple2.thm62a`); (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`);
+  (d) the per-realisation inequality (13.1) PROVED for a prefix order S = [0, N), G \ S = [N, g), T = [g, n), every g <= n,
+  given (I8) and the fibre inequality: sum_{G\S} [E(Q_i - m) h(Q_i) - C Rbar_i] - kappa TC(A_{G\S} | A_S)
+  + sum_T [(E sqrt(Q_i h(Q_i)))^2 - m e_i] <= 0 (`UCThm62d.real13_1`, `UCThm62d2.real13_1_tc`, with
+  `UCThm62d2.tc_identity_g` for the block [N, g)); for the uniform law on a union-closed family the fibre inequality is
+  discharged by `UCFibre.lemma51_fibre` (`real13_1_uc`, `real13_1_tc_uc`; F >= 0 on the square enters as hypothesis; the planted red copies `UCThm62d_red`, `UCThm62d2_red` fail, build lines in `r16/lean/enc/lean_enc.log`);
+  the average of (13.1) over (pi, Theta, N) PENDING; (c) PROVED per coordinate of G \ S given (I8) for the conditional laws (`UCThm62c.thm62c_coord`:
   E[(p_i - m) h(Q_i)] >= E[(Q_i - m) h(Q_i)] - kappa (E h(p_i) - e_i) - C Rbar_i, with p_i = E[Q_i | A_S], `xbar_eq`, `cov_agg`);
   (c) summed over G \ S PROVED: E h(p_i) = H(A_i | A_S) (`UCThm62c2.Eh_pN`), the prefix chain rule (`ent_pre_chain`), the identity
   sum_{G\S} (E h(p_i) - e_i) = TC(A_{G\S} | A_S) (`tc_identity`; TC = sum_{G\S} H(A_i | A_S) - (H(A) - H(A_S))) and the summed
