@@ -244,3 +244,11 @@
 2026-12-12 12:21:54 RESULT UCThm62d4 rc=0 secs=209 maxrss=5651808256 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 12:22:06 START UCThm62d4_red
 2026-12-12 12:22:47 RESULT UCThm62d4_red rc=1 secs=41 maxrss=5790613504 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62d4_red.lean:13:110: error: unsolved goals
+2026-12-12 12:28:53 START UCPrefixLaw
+2026-12-12 12:34:33 RESULT UCPrefixLaw rc=1 secs=340 maxrss=4811177984 errors=10 stdaxioms=5 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPrefixLaw.lean:38:30: error: Application type mismatch: The argument
+2026-12-12 12:38:23 START UCPrefixLaw
+2026-12-12 12:43:43 RESULT UCPrefixLaw rc=1 secs=320 maxrss=4686725120 errors=7 stdaxioms=5 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPrefixLaw.lean:96:54: error: don't know how to synthesize implicit argument `ι`
+2026-12-12 12:44:18 START UCPrefixLaw
+2026-12-12 12:50:47 RESULT UCPrefixLaw rc=0 secs=389 maxrss=3654303744 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 12:50:57 START UCPrefixLaw_red
+2026-12-12 12:55:02 RESULT UCPrefixLaw_red rc=1 secs=245 maxrss=3548676096 errors=3 stdaxioms=5 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPrefixLaw_red.lean:29:32: error: Application type mismatch: The argument
