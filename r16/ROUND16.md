@@ -219,3 +219,37 @@ Consequence (Lean UCTside.thm62d_T_pw): Theorem 6.2 (d)-(e), T side, Theta-integ
   Lean: UCDelta.delta_core (one order) and delta_core_avg (weights over orders) PROVED; red (1/4 in place of 1/2) fails.
   PENDING Lean glue: delta(d, f, t) = (1/d!) sum_pi sum_j u_j^pi (P_j - (1 - t)) from UCPrefixLaw.avg_prefix + telescoping + tail swap,
   and sum_{j<d} P(Bin(d, 1-t) > j) = d(1 - t) (UCProfile.bin_mean / tail_swap may already give it).
+
+## Step 37 (D2, 12 Dec 2026 15:5x +04): PW for a in [2/3, 1) (checks C3/C4) in Lean; Theorem JB (f)-(g) (paper proof + Lean algebra)
+Intuition. For a >= 2/3 the supporting line of slope kappa h'(a) + h(a) turns PW(a) into (x - a)(h(x) - h(a)) <= kappa KL(x||a)
+(C R >= 0 dropped). For x >= 1 - a the left side is <= 0 (h is unimodal and symmetric) and KL >= 0 (Gibbs), so only x <= 1 - a <= 1/3
+matters, where everything is monotone: h increases in x on [0, 1/2] and decreases in a on [1/2, 1], and
+KL(x||a) = -x log a - (1 - x) log(1 - a) - h(x) is affine-decreasing in x minus an increasing h. Extremal point: a = 2/3, x = 0, where
+a h(a) = 0.4243 against -kappa log(1 - a) = 0.4285 (margin 1%); kappa = 39/100 does the work (38/100 fails there). Units: nats.
+Toolbox: monotone box enclosures (no derivatives), Gibbs via log y <= y - 1, kernel-evaluated Taylor log enclosures (UCEnc.logPt).
+(C3) a in [2/3, 9/10], x in [0, 1 - a]. On a box [a0, a1] x [x0, x1] with x1 <= 1/2 <= a0:
+  left = (a - x)(h(a) - h(x)) <= (a1 - x0) max(0, h(a0) - h(x0));  KL(x||a) >= -x1 log a1 - (1 - x1) log(1 - a0) - h(x1)
+  (move x up to x1: the affine part changes by (x1 - x)(log a - log(1 - a)) >= 0 and h(x) <= h(x1); then log a <= log a1,
+  log(1 - a) <= log(1 - a0)). Certificate: 10 a-strips (widths 2^-8 .. 2^-5 from 2/3 to 0.91276), 105 boxes, x-cover from 0 past
+  1 - a0 in each strip; minimum slack 6.76e-4; enclosures padded 2e-9 outward on the 2^-40 grid. Program A (pw/gen_pw34.py, mpmath
+  50 digits + exact fractions): bad=0. Program B: Lean kernel, `UCPW34.c3_ok` (decide +kernel; enclosures recomputed, Taylor n = 32).
+(C4) a in [9/10, 1), x <= 1 - a: left <= h(a) <= h(9/10) <= 0.325084; KL(x||a) >= KL(1 - a||a) = (2a - 1)(log a - log(1 - a)) >= (4/5) log 9
+  and kappa (4/5) log 9 >= 0.6855 (`c4_ok`). Checked.
+Lean: UCPW34.kl_c34 (G a x for a in [2/3, 1), x in [0, 1]) rc=0 std axioms; red (first strip's h(a0) bound lowered by 1/1000) rc=1 at c3_ok.
+UCPW34b.pw_c34 / pw_c34_Rr: PW(a) of UCI8 for a in [2/3, 1) with R = Rr (C R >= 0 from N8 (d)); rc=0; red (a >= 1/2) rc=1.
+REMAINING for PW: C2 (1/12 <= a <= 2/3; slope kappa h(a)/a - delta0, needs R > 0 near the contact x = a, i.e. enclosures of phi from the
+N8 (d) layer) and C1 (a <= 1/12). Both are the KL-type form with a contact on the diagonal; plan: divide g'(x) by (x - a), bound the two
+difference quotients by monotonicity of h' and of 1/(x(1-x)) (no contact left), then integrate the sign of g' (monotoneOn_of_deriv).
+
+(f) (collection; one order pi, then average). From (d)-(e) and the delta(a0) bound, with Delta H = sum_G x_i for every pi and
+  B' = eta (t0 + D) + W (a0 - 1/2) - mu d0:  0 >= A := eta t0 H_G - sum_G [(B' + mu d0) x_i + (W/2)|x_i| + br_i] + sum_T [sq_i - m e_i]
+  (averaged over pi), br = [C R-bar - sigma']_+, sq = (E sqrt(Q h(Q)))^2. Add mu (sum_i U_i - H) <= 0 (step (a)). Using
+  U_i - e_i = -(1 - a*) e_i + d0 x_i - (a* e_i + d0 x_i - U_i) on G, H_G = sum_G e_i, H = H_G + sum_T e_i (chain rule) and
+  (W/2)|x| + B' x = (A0 + B') x_+ + (A0 - B') x_- (A0 = W/2; case x >= 0 / x <= 0), one gets the identity
+  Gamma0 H - sum_G l_G(X_i) - sum_T l_T(X_i) = A + mu (sum_i U_i - H),  Gamma0 = eta t0 - mu (1 - a*),
+  so 0 >= E_pi [Gamma0 H - sum_G l_G - sum_T l_T]. (g) (P_G), (P_T): l <= Psi e_i + theta beta_i, summed: <= Psi H + theta sum beta_i
+  <= (Psi + 2 eps theta) H (step (a), theta >= 0). Hence (Gamma0 - Psi - 2 eps theta) H <= E_pi A <= 0, contradicting N5
+  (Gamma0 - Psi - 2 eps theta = 2.583e-4 > 0 for e369) and H > 0. Checked.
+Lean: UCJBfg.collect_f (identity), fg_one (one order), jb_g_avg (finite weighted average of orders => False) rc=0 std axioms;
+red (N5 weakened to > -1) rc=1 (fails at the N5 use). Inputs (P_G), (P_T), step (a), the averaged (d)-(e) output are named hypotheses;
+PENDING glue: instantiate hE from UCTside.thm62d_T_pw + UCDelta2.delta_bound and the prefix-order weights of UCPrefixLaw.
