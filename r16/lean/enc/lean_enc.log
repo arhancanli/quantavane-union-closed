@@ -306,3 +306,13 @@
 2026-12-12 15:46:41 RESULT UCJBfg rc=0 secs=24 maxrss=2337013760 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 15:47:03 START UCJBfg_red
 2026-12-12 15:47:13 RESULT UCJBfg_red rc=1 secs=10 maxrss=2474278912 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJBfg_red.lean:79:21: error: Application type mismatch: The argument
+2026-12-12 16:01:01 START UCPW1
+2026-12-12 16:02:41 RESULT UCPW1 rc=1 secs=100 maxrss=6122389504 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPW1.lean:46:56: error: linarith failed to find a contradiction
+2026-12-12 16:03:26 START UCPW1
+2026-12-12 16:04:40 RESULT UCPW1 rc=0 secs=74 maxrss=6309527552 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 16:04:53 START UCPW1_red
+2026-12-12 16:05:03 RESULT UCPW1_red rc=1 secs=10 maxrss=5995855872 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPW1_red.lean:203:50: error: Tactic `decide` failed to reduce
+2026-12-12 16:05:50 START UCPW1_red
+2026-12-12 16:06:22 RESULT UCPW1_red rc=1 secs=32 maxrss=5981732864 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPW1_red.lean:205:50: error: Tactic `decide` failed to reduce
+2026-12-12 16:07:19 START UCJBfg_red2
+2026-12-12 16:07:25 RESULT UCJBfg_red2 rc=1 secs=6 maxrss=2481242112 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJBfg_red2.lean:79:2: error: linarith failed to find a contradiction

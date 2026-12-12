@@ -171,12 +171,16 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   `pw_of_KL`); R = F(r, .)/(qL) >= 0 follows from N8 (d) (`Rr_nonneg`); Theorem 6.2 (d)-(e) with (I8) replaced by the pointwise form
   builds (`UCTside.thm62d_T_pw`), so 6.2 (d) assumes exactly N8 (d) and the pointwise inequality. Checks C3/C4 (means a in [2/3, 1)) PROVED (`UCPW34.kl_c34`:
   a 105-box certificate checked by the kernel with Taylor log enclosures, `c3_ok`, plus the analytic C4 and x >= 1 - a parts; `UCPW34b.pw_c34_Rr` gives PW(a));
-  red copies fail. PENDING: checks C1 (a <= 1/12) and C2 (1/12 <= a <= 2/3) in Lean (certified by two programs). Red copy (kappa/2 in the conclusion) fails.
+  red copies fail. Check C1 (means a in (0, 1/12]) PROVED (`UCPW1.kl_c1`: tangent line of the concave x -> (x - a + kappa) h(x); concavity from
+  k(x) = 2x(1-x)(log(1-x) - log x) - x <= 23/75, `kx_bound`, a 53-box kernel certificate on [1/64, 1/2] plus analytic ends; `UCPW1.pw_c134_Rr`
+  gives PW(a) for a in (0, 1/12] or [2/3, 1)); red copy (bound 3/10 < max k) fails at the check, which the kernel evaluates to false.
+  PENDING: check C2 (1/12 < a < 2/3) in Lean (certified by two programs; needs enclosures of R = F(r, .)/(qL)). Red copy (kappa/2 in the conclusion) fails.
 - Theorem JB (e), the delta(a0) bound: PROVED (`UCDelta2.delta_bound`: delta(t) <= (t - 1/2)(f(G) - d e*) + (1/2) E_pi sum_j |x_j^pi|
   for every t in [0, 1] and every e*, with x_j^pi the prefix increment of the order pi minus e*; `delta_eq`, `UCDelta.delta_core`);
   red copies (1/4 in place of 1/2) fail. Paper proof: `r16/ROUND16.md`, step 36.
 - Theorem JB (f)-(g), the collection and the contradiction: PROVED as finite algebra (`UCJBfg.collect_f`, `fg_one`,
-  `jb_g_avg`) with (P_G), (P_T), the U-budget, sum beta <= 2 eps H and N5 as named hypotheses; red copy (N5 weakened) fails.
+  `jb_g_avg`) with (P_G), (P_T), the U-budget, sum beta <= 2 eps H and N5 as named hypotheses; red copy (N5 margin made
+  non-strict, `UCJBfg_red2`) fails at the final arithmetic step.
   PENDING: the glue from the Lean output of (d)-(e) to its averaged hypothesis. Paper proof: `r16/ROUND16.md`, step 37.
 - Lemma 7.1 (removed side): PROVED in part (`lemT_Lt2`, `entropy_jensen`, `n4_small`); the rest PENDING.
 - Lemma 7.2 (exact form of F): (i) PROVED on [0, 1] including u = 1 (`lam_series`, `cc_sum`); (ii) PROVED (`hdiff_series`,

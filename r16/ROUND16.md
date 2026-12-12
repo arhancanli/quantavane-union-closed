@@ -253,3 +253,31 @@ difference quotients by monotonicity of h' and of 1/(x(1-x)) (no contact left), 
 Lean: UCJBfg.collect_f (identity), fg_one (one order), jb_g_avg (finite weighted average of orders => False) rc=0 std axioms;
 red (N5 weakened to > -1) rc=1 (fails at the N5 use). Inputs (P_G), (P_T), step (a), the averaged (d)-(e) output are named hypotheses;
 PENDING glue: instantiate hE from UCTside.thm62d_T_pw + UCDelta2.delta_bound and the prefix-order weights of UCPrefixLaw.
+
+## Step 38 (D2, 12 Dec 2026 16:10 +0400): check C1 of (I8) (PW for means a in (0, 1/12]) in Lean; C2 design numbers; UCJBfg red redone
+Intuition. For small means the supporting line can be the tangent of psi_a(x) = (x - a + kappa) h(x) at x = a (slope h(a) + kappa h'(a)),
+because psi_a is concave on (0, 1) when a <= 1/12: psi_a'' = 2 h'(x) + (x - a + kappa) h''(x) <= 0 iff
+k(x) := 2x(1 - x)(log(1 - x) - log x) - x <= kappa - a, and max k = 0.30082 (at x = 0.1213) < kappa - 1/12 = 23/75 = 0.30667.
+The tangent form is exactly the KL form (x - a)(h(x) - h(a)) <= kappa KL(x||a) of C3/C4 (C R >= 0 dropped). The contact at x = a is
+second order and exact, so it is handled by calculus, not boxes. Extremal point: x = 0.121, where k comes within 0.006 of 23/75; kappa = 39/100
+does the work (C1 holds up to a = kappa - max k = 0.089). Units: nats. Limits: x -> 0 (k -> 0, log singularity tamed by x log(1/x) -> 0);
+x >= 1/2 (k <= -x).
+Toolbox: Mathlib monotoneOn_of_deriv_nonneg / antitoneOn_of_deriv_nonpos, hasDerivAt_binEntropy, log t <= t - 1, kernel Taylor log enclosures.
+Proof. f(x) = kappa KL(x||a) - (x - a)(h(x) - h(a)); f(a) = 0; f'(x) = F1(x) = kappa(h'(a) - h'(x)) - (h(x) - h(a)) - (x - a) h'(x), F1(a) = 0;
+F1'(x) = (kappa + x - a)(1/x + 1/(1 - x)) - 2 h'(x) = [kappa + x - a - 2x(1 - x) h'(x)]/(x(1 - x)) >= 0 by k <= 23/75 and a <= 1/12.
+So F1 is nondecreasing on (0, 1), F1 <= 0 on (0, a], >= 0 on [a, 1); f is antitone on [0, a] and monotone on [a, 1] (f continuous on
+[0, 1]), f >= f(a) = 0. k <= 23/75: x >= 1/2 the log factor is <= 0; x <= 1/64: log(1/(8x)) <= 1/(8x) - 1 gives
+k <= 2x(3 log 2 - 1) + 1/4 - x <= 0.2681; [1/64, 1/2]: 53 boxes, on [x0, x1]: k <= 2 x1(1 - x1)(la - lb) - x0 with la >= log(1 - x0),
+lb <= log x0 (x(1 - x) increasing on [0, 1/2], h' decreasing). Checked.
+Lean: UCPW1 (kx_bound, F1_mono, kl_c1, pw_c1, pw_c134_Rr = PW(a) for a in (0, 1/12] or [2/3, 1) with R = F(r,.)/(qL)) rc=0 std axioms;
+red UCPW1_red (bound 23/75 -> 3/10 everywhere, false since max k = 0.30082) rc=1 at k_ok, and in the same red file k_false
+(the check evaluates to false) builds: the red fails on the false conclusion. Program A: pw/gen_pw1.py (exact fractions + mpmath 50 digits):
+boxes=53 bad=0 min_margin=2.3e-5; float grid: max k = 0.30082, min f over a in (0, 1/12], x in [0, 1] = 4e-17 (contact at x = a).
+UCJBfg red redone (UCJBfg_red2): N5 made non-strict (0 <= Gamma0 - Psi - 2 eps theta), the same last step with mul_nonneg; rc=1 with
+"linarith failed" at the final step (at margin 0 nothing contradicts H > 0), not a type mismatch.
+C2 (a in (1/12, 2/3)) design probe (pw/explore_c2b.py, floats, NOT a certificate): with the best slope per a, the PW margin
+min_x [kappa h(a) + lam (x - a) - psi_a(x)] is 2.1e-2 at a = 1/12, 7.5e-3 at a = 0.26, 1.45e-3 at 0.38, minimum 1.14e-4 at a = 0.476,
+3.6e-4 at a = 2/3; C R(a) ranges 5.2e-2 .. 4.8e-4. The manuscript slope kappa h(a)/a - 8/10000 has its x = 0 contact margin only
+delta0 a (6.7e-5 at a = 1/12); a per-strip rational slope (lam* = 1.089 at a = 1/12 .. 0.424 at a = 0.61) removes that and leaves one
+bottleneck (a ~ 0.44 .. 0.52, x ~ 0.6, margin ~1e-4). Plan: per-strip slopes, boxes in x with enclosures of h(rx), phi(x) = sqrt(h(I(x,x))/L)
+for r in its interval, an analytic small-x lemma like k_small, fine strips only in [0.40, 0.56].
