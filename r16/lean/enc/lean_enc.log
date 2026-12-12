@@ -232,3 +232,15 @@
 2026-12-12 12:08:02 RESULT UCThm62d2_red rc=142 secs=600 maxrss=3115352064 errors=0 stdaxioms=0 sorry=0 native=0 firsterr=
 2026-12-12 12:09:23 START UCThm62d2_red
 2026-12-12 12:14:36 RESULT UCThm62d2_red rc=1 secs=313 maxrss=5747081216 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62d2_red.lean:16:2: error: linarith failed to find a contradiction
+2026-12-12 12:15:20 START UCThm62d3
+2026-12-12 12:15:29 RESULT UCThm62d3 rc=0 secs=9 maxrss=5787975680 errors=0 stdaxioms=4 sorry=0 native=0 firsterr=
+2026-12-12 12:15:38 START UCThm62d3_red
+2026-12-12 12:15:46 RESULT UCThm62d3_red rc=1 secs=8 maxrss=5840027648 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62d3_red.lean:12:94: error: unsolved goals
+2026-12-12 12:15:46 START UCThm62d4
+2026-12-12 12:15:53 RESULT UCThm62d4 rc=1 secs=7 maxrss=5842763776 errors=3 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62d4.lean:20:20: error(lean.synthInstanceFailed): failed to synthesize instance of
+2026-12-12 12:16:14 START UCThm62d4
+2026-12-12 12:18:14 RESULT UCThm62d4 rc=1 secs=120 maxrss=5760876544 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62d4.lean:43:10: error: Ambiguous term
+2026-12-12 12:18:25 START UCThm62d4
+2026-12-12 12:21:54 RESULT UCThm62d4 rc=0 secs=209 maxrss=5651808256 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 12:22:06 START UCThm62d4_red
+2026-12-12 12:22:47 RESULT UCThm62d4_red rc=1 secs=41 maxrss=5790613504 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62d4_red.lean:13:110: error: unsolved goals
