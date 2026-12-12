@@ -116,3 +116,37 @@
 2026-12-12 08:19:01 RESULT UCConcave_red rc=1 secs=5 maxrss=2441920512 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCConcave_red.lean:5:24: error: Application type mismatch: The argument
 2026-12-12 08:19:01 RESULT UCEntropy2 rc=0 secs=5 maxrss=2485010432 errors=0 stdaxioms=6 sorry=0 native=0 firsterr=
 2026-12-12 08:19:08 RESULT UCConcave2 rc=0 secs=12 maxrss=2479915008 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 08:27:33 START UCProto
+2026-12-12 08:27:46 RESULT UCProto rc=1 secs=13 maxrss=2510897152 errors=4 stdaxioms=6 sorry=1 native=0 firsterr=r16/lean/enc/UCProto.lean:146:10: error: (deterministic) timeout at `whnf`, maximum number of heartb
+2026-12-12 08:28:15 START UCProto
+2026-12-12 08:28:17 RESULT UCProto rc=0 secs=2 maxrss=2503016448 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
+2026-12-12 08:31:00 START UCProfile
+2026-12-12 08:31:06 RESULT UCProfile rc=1 secs=6 maxrss=2510651392 errors=2 stdaxioms=5 sorry=0 native=0 firsterr=r16/lean/enc/UCProfile.lean:69:32: error: unexpected token 'Π'; expected '_' or identifier
+2026-12-12 08:31:15 START UCProfile
+2026-12-12 08:31:19 RESULT UCProfile rc=1 secs=4 maxrss=2514796544 errors=4 stdaxioms=6 sorry=1 native=0 firsterr=r16/lean/enc/UCProfile.lean:70:58: error: Invalid pattern variable: Variable name must be atomic, bu
+2026-12-12 08:31:28 START UCProfile
+2026-12-12 08:31:34 RESULT UCProfile rc=0 secs=6 maxrss=2523054080 errors=0 stdaxioms=6 sorry=0 native=0 firsterr=
+2026-12-12 08:33:50 START UCProto2
+2026-12-12 08:33:54 RESULT UCProto2 rc=0 secs=4 maxrss=2459533312 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 08:33:54 START UCSeries
+2026-12-12 08:33:56 RESULT UCSeries rc=1 secs=2 maxrss=2491121664 errors=2 stdaxioms=5 sorry=4 native=0 firsterr=r16/lean/enc/UCSeries.lean:39:58: error: Type mismatch
+2026-12-12 08:34:05 START UCSeries
+2026-12-12 08:34:07 RESULT UCSeries rc=0 secs=2 maxrss=2503229440 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 08:35:25 START UCSeries2
+2026-12-12 08:35:30 RESULT UCSeries2 rc=0 secs=5 maxrss=2489237504 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
+2026-12-12 08:35:51 START UCProto_red
+2026-12-12 08:35:53 RESULT UCProto_red rc=1 secs=2 maxrss=2445737984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProto_red.lean:7:47: error: Type mismatch
+2026-12-12 08:35:53 START UCProfile_red
+2026-12-12 08:35:56 RESULT UCProfile_red rc=1 secs=3 maxrss=2470854656 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProfile_red.lean:8:2: error: Type mismatch
+2026-12-12 08:35:56 START UCSeries_red
+2026-12-12 08:35:58 RESULT UCSeries_red rc=1 secs=2 maxrss=2443624448 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCSeries_red.lean:4:90: error: Type mismatch
+2026-12-12 08:37:32 START UCBeta
+2026-12-12 08:37:39 RESULT UCBeta rc=1 secs=7 maxrss=2778480640 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCBeta.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pat
+2026-12-12 08:37:51 START UCBeta
+2026-12-12 08:37:55 RESULT UCBeta rc=1 secs=4 maxrss=2777677824 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCBeta.lean:47:43: error: No goals to be solved
+2026-12-12 08:38:03 START UCBeta
+2026-12-12 08:38:05 RESULT UCBeta rc=0 secs=3 maxrss=2789294080 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 08:38:24 START UCBeta_red
+2026-12-12 08:38:34 RESULT UCBeta_red rc=1 secs=10 maxrss=2756591616 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCBeta_red.lean:9:43: error: Type mismatch
+2026-12-12 08:38:34 START UCProto2_red
+2026-12-12 08:38:37 RESULT UCProto2_red rc=1 secs=3 maxrss=2443689984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProto2_red.lean:10:2: error: Type mismatch

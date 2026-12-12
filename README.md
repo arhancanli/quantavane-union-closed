@@ -111,6 +111,43 @@ version (c* + 3.0·10⁻⁴, proof v5, without Lemmas 6.6 and 6.7) is commit 283
 The few files edited for this public copy (status sentences, local paths) are listed with their hashes in
 `PUBLIC_COPY_CHANGES.md`.
 
+## Lean status, lemma by lemma
+
+One line per lemma of the manuscript (v7 numbering), so that readers see exactly how far the formal proof goes.
+PROVED = a Lean 4 theorem builds (Mathlib, standard axioms only, the planted red copy fails; build lines in
+`r16/lean/enc/lean_enc.log`); ASSUMED = enters the Lean statements as a hypothesis (certified by our two programs);
+PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite family produces. Updated 12 December 2026.
+
+- Lemma 4.1 (J >= 0): PENDING.
+- Lemma 4.2 (local lemmas): PROVED given (I2)-(I4): (a) `local_a`, `ekj_eq`; (b), (c) `kernel_int`, `jensen_sq`;
+  (d) `local_d`, `cov_cs`; (e) `local_e` (`UCRedAlg.lean`, `UCRedLocal.lean`).
+- Lemma 4.3 (signed moment): PROVED given (I1) (`signed`).
+- Lemma 4.4 (product reduction): PROVED (`Gfun_concave`, `prod_sqrt_ineq`, `prodred`; `UCConcave.lean`, `UCConcave2.lean`).
+  The one-variable inequality h(t^2) >= (809/500) t h(t) of the appendix: PENDING.
+- Lemma 5.1 (budgets): first inequality sum_i U_i <= H PROVED for every product-closed family and every order
+  (`UCProto.lemma51_i`, `sumU_le_log_card` in `UCProto.lean`; `UCProfile.sumU_le_any_order`), with H = sum_i e_i
+  (`ent_chain_coords`). The counting step shared with sum_i V_i <= H PROVED in abstract form (`sumCond_le_log_card`,
+  `condEnt_eq_of_prob`, `UCProto2.lean`). PENDING: the construction of the sign coupling (each copy has the law of A, the
+  product bit has probability I(Q1, Q2), the pair is a CIID coupling), hence the second inequality and the fibre inequality.
+- Lemma 5.2 (subset profile): (ii) PROVED (`UCBeta.lemma52_ii`, integration by parts with the density t^(-beta-1));
+  (iii) PROVED with N ~ Bin(d, 1 - a0) and the average over orders (`UCProfile.lemma52_iii`, `avg_orders`, `tail_swap`,
+  `bin_mean`); (i) C_H = delta - t delta': PENDING.
+- Lemma 6.1 (Cauchy-Schwarz for removed coordinates): PROVED, finite form (`UCReduction.lemma61`, `UCRedL61.lean`).
+- Theorem 6.2 (shared budget): (a) first half PROVED (above), second half PENDING (needs Lemma 5.1, second inequality);
+  (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`), the assembly of (d) PENDING; (c) PENDING (fibre
+  inequality; (I8) assumed); (e), (f) PROVED per coordinate (`jb_collect_G`, `jb_collect_T`, `jb_close`).
+- Lemma 7.1 (removed side): PROVED in part (`lemT_Lt2`, `entropy_jensen`, `n4_small`); the rest PENDING.
+- Lemma 7.2 (exact form of F): (i) PROVED on [0, 1] including u = 1 (`lam_series`, `cc_sum`); (ii) PROVED (`hdiff_series`,
+  `F_series`); (iii) PROVED (`EF_series`); (iv) the inequality PROVED for finite laws (`EF_lower`, with `nu_series` and a
+  weighted Cauchy-Schwarz `cs_weighted`; `UCSeries.lean`, `UCSeries2.lean`), its equality case not needed; (v)-(vii)
+  PENDING.
+- Lemma 7.3 (linear program): PROVED given its data (`lp_bound`), with the box and certificate steps (`n8_branch` etc.).
+- Lemmas 7.4-7.6 (earlier relaxation, moment cuts, no Jensen step): PENDING.
+- Inputs (I1)-(I9): ASSUMED (two programs; Appendix A reductions not in Lean).
+- Finite inequalities: constants PROVED (`UCEnc.constants_root`); N5 and N4 for e <= 1/200 PROVED; N2 checked by the kernel,
+  soundness PROVED, validity of the enclosure tree PENDING; N8 (a)-(c) PROVED, (d) PENDING; N4 box certificates PENDING.
+- Assembly into one theorem: PENDING.
+
 ## Not yet done
 
 - Outside review: none yet. A paper is in preparation.
@@ -163,13 +200,10 @@ The few files edited for this public copy (status sentences, local paths) are li
   the binary form H(Y|X) = E h(P(Y = 1 | X)), invariance under relabelling, data processing, the n-step chain rule over
   prefixes, and H = log |Omega| for the uniform law. Standard axioms only; the planted red copies `UCEntropy_red` and
   `UCConcave_red` fail.
-  Not in Lean: N8 part (d) (Phi >= 0 on [0,1]; its kernel files are generated and building), the validity of the
-  enclosure tree (rational enclosures of the six functions and their slopes on 3,271 dyadic intervals, computed with Arb),
-  the N4 box certificates, the inputs (I1)-(I9), and the steps of the analytic reduction that need more than finite
-  algebra: Lemma 4.1 (J >= 0), Lemma 7.2 (the power series of F and the bound
-  through omega), Lemmas 5.1 and 5.2 themselves and the averaging over orders in Theorem 6.2 (the product and sign couplings
-  built on the entropy library above, the fibre inequality, the subset profile), and the assembly of all pieces into one theorem. These
-  stay with the two programs and the written proof.
+  Also in Lean (12 December 2026, later): Lemma 5.1 (first inequality, every order), Lemma 5.2 (ii) and (iii), the
+  averaging over orders, and Lemma 7.2 (i)-(iv) (`UCProto.lean`, `UCProto2.lean`, `UCProfile.lean`, `UCBeta.lean`,
+  `UCSeries.lean`, `UCSeries2.lean`; red copies fail). What is and is not in Lean, lemma by lemma: section
+  "Lean status, lemma by lemma" above.
 
 ## Authorship and the role of AI
 
