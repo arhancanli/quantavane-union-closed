@@ -124,18 +124,24 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
 - Lemma 4.3 (signed moment): PROVED given (I1) (`signed`).
 - Lemma 4.4 (product reduction): PROVED (`Gfun_concave`, `prod_sqrt_ineq`, `prodred`; `UCConcave.lean`, `UCConcave2.lean`).
   The one-variable inequality h(t^2) >= (809/500) t h(t) of the appendix: PENDING.
-- Lemma 5.1 (budgets): first inequality sum_i U_i <= H PROVED for every product-closed family and every order
-  (`UCProto.lemma51_i`, `sumU_le_log_card` in `UCProto.lean`; `UCProfile.sumU_le_any_order`), with H = sum_i e_i
-  (`ent_chain_coords`). The counting step shared with sum_i V_i <= H PROVED in abstract form (`sumCond_le_log_card`,
-  `condEnt_eq_of_prob`, `UCProto2.lean`). PENDING: the construction of the sign coupling (each copy has the law of A, the
-  product bit has probability I(Q1, Q2), the pair is a CIID coupling), hence the second inequality and the fibre inequality.
+- Lemma 5.1 (budgets): PROVED for every product-closed family and every coordinate order. sum_i U_i <= H
+  (`UCProto.lemma51_i`, `sumU_le_log_card`, `UCProfile.sumU_le_any_order`) and sum_i V_i <= H under the sign coupling
+  (`UCCouple.sumV_le_log_card`, `lemma51_ii`, `UCCouple2.sumV_le_any_order`). The coupling is built coordinate by coordinate
+  (`UCCouple.lean`): each copy has the law of A (`copy_law`); averaging the sign, the product bit is 1 with probability
+  I(Q1, Q2) (`stepC_and`); given the earlier signs the pair weight factors into two equal single-copy weights, the CIID
+  structure (`Wc_ciid`). With H = sum_i e_i (`ent_chain_coords`): sum_i g_i + 2 sum_i (s_i - m) e_i <= 0 (`budget41`). The
+  fibre inequality, fibre form: for each prefix value a the conditioned family is product-closed, and if its gaps g_i are
+  >= 0 (Lemma 4.2 (a)), sum over the later coordinates of (s_i - m) e_i <= 0; also its weighted average over the fibres
+  (`fibre_ineq`, `fibre_avg`, `UCCouple2.lean`). PENDING: identifying the fibre quantities with E[(p_i - m) h(Q_i)] for the
+  whole law.
 - Lemma 5.2 (subset profile): (ii) PROVED (`UCBeta.lemma52_ii`, integration by parts with the density t^(-beta-1));
   (iii) PROVED with N ~ Bin(d, 1 - a0) and the average over orders (`UCProfile.lemma52_iii`, `avg_orders`, `tail_swap`,
   `bin_mean`); (i) C_H = delta - t delta': PENDING.
 - Lemma 6.1 (Cauchy-Schwarz for removed coordinates): PROVED, finite form (`UCReduction.lemma61`, `UCRedL61.lean`).
-- Theorem 6.2 (shared budget): (a) first half PROVED (above), second half PENDING (needs Lemma 5.1, second inequality);
-  (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`), the assembly of (d) PENDING; (c) PENDING (fibre
-  inequality; (I8) assumed); (e), (f) PROVED per coordinate (`jb_collect_G`, `jb_collect_T`, `jb_close`).
+- Theorem 6.2 (shared budget): (a) PROVED in every order: H = sum_i e_i = log |F|, sum_i U_i <= H, sum_i V_i <= H and
+  sum_i beta_i <= 2 eps H (`UCCouple2.thm62a`); (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`), the
+  assembly of (d) PENDING; (c) PENDING (needs the fibre identification above; (I8) assumed); (e), (f) PROVED per coordinate
+  (`jb_collect_G`, `jb_collect_T`, `jb_close`).
 - Lemma 7.1 (removed side): PROVED in part (`lemT_Lt2`, `entropy_jensen`, `n4_small`); the rest PENDING.
 - Lemma 7.2 (exact form of F): (i) PROVED on [0, 1] including u = 1 (`lam_series`, `cc_sum`); (ii) PROVED (`hdiff_series`,
   `F_series`); (iii) PROVED (`EF_series`); (iv) the inequality PROVED for finite laws (`EF_lower`, with `nu_series` and a

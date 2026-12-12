@@ -150,3 +150,15 @@
 2026-12-12 08:38:34 RESULT UCBeta_red rc=1 secs=10 maxrss=2756591616 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCBeta_red.lean:9:43: error: Type mismatch
 2026-12-12 08:38:34 START UCProto2_red
 2026-12-12 08:38:37 RESULT UCProto2_red rc=1 secs=3 maxrss=2443689984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProto2_red.lean:10:2: error: Type mismatch
+2026-12-12 08:49:47 START UCCouple
+2026-12-12 08:49:54 RESULT UCCouple rc=1 secs=8 maxrss=2556313600 errors=8 stdaxioms=7 sorry=5 native=0 firsterr=r16/lean/enc/UCCouple.lean:112:17: error: Tactic `rewrite` failed: motive is not type correct:
+2026-12-12 08:50:50 START UCCouple
+2026-12-12 08:50:57 RESULT UCCouple rc=1 secs=7 maxrss=2563489792 errors=1 stdaxioms=7 sorry=1 native=0 firsterr=r16/lean/enc/UCCouple.lean:379:16: error: unsolved goals
+2026-12-12 08:51:16 START UCCouple
+2026-12-12 08:51:19 RESULT UCCouple rc=0 secs=3 maxrss=2580365312 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
+2026-12-12 08:54:10 START UCCouple2
+2026-12-12 08:54:17 RESULT UCCouple2 rc=0 secs=7 maxrss=2535964672 errors=0 stdaxioms=4 sorry=0 native=0 firsterr=
+2026-12-12 08:54:34 START UCCouple_red
+2026-12-12 08:54:39 RESULT UCCouple_red rc=1 secs=5 maxrss=2444443648 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCCouple_red.lean:8:2: error: Type mismatch
+2026-12-12 08:54:39 START UCCouple2_red
+2026-12-12 08:54:41 RESULT UCCouple2_red rc=1 secs=2 maxrss=2471149568 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCCouple2_red.lean:12:2: error: Type mismatch
