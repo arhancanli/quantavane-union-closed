@@ -316,3 +316,12 @@
 2026-12-12 16:06:22 RESULT UCPW1_red rc=1 secs=32 maxrss=5981732864 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPW1_red.lean:205:50: error: Tactic `decide` failed to reduce
 2026-12-12 16:07:19 START UCJBfg_red2
 2026-12-12 16:07:25 RESULT UCJBfg_red2 rc=1 secs=6 maxrss=2481242112 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJBfg_red2.lean:79:2: error: linarith failed to find a contradiction
+2026-12-12 22:26:23 START N:UCHypSCb
+2026-12-12 22:28:04 RESULT N:UCHypSCb rc=0 secs=101 user=11.00 maxrss=2691334144 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 22:28:04 START N:UCHypSC
+2026-12-12 22:29:24 RESULT N:UCHypSC rc=0 secs=80 user=2.11 maxrss=2524020736 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 22:29:24 START N:UCHypSC_sc
+2026-12-12 22:29:30 RESULT N:UCHypSC_sc rc=0 secs=6 user=1.11 maxrss=2780413952 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 22:29:30 START N:UCHypSC_red
+2026-12-12 22:29:36 RESULT N:UCHypSC_red rc=1 secs=6 user=1.33 maxrss=2748481536 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/narrow/UCHypSC_red.lean:11:2: error: linarith failed to find a contradiction
+2026-12-12 22:29:36 RESULT CHAIN CHAIN_GREEN chain_rc=0 red_rc=1 red_vacuous=0

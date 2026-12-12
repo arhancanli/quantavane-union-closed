@@ -174,7 +174,12 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   red copies fail. Check C1 (means a in (0, 1/12]) PROVED (`UCPW1.kl_c1`: tangent line of the concave x -> (x - a + kappa) h(x); concavity from
   k(x) = 2x(1-x)(log(1-x) - log x) - x <= 23/75, `kx_bound`, a 53-box kernel certificate on [1/64, 1/2] plus analytic ends; `UCPW1.pw_c134_Rr`
   gives PW(a) for a in (0, 1/12] or [2/3, 1)); red copy (bound 3/10 < max k) fails at the check, which the kernel evaluates to false.
-  PENDING: check C2 (1/12 < a < 2/3) in Lean (certified by two programs; needs enclosures of R = F(r, .)/(qL)). Red copy (kappa/2 in the conclusion) fails.
+  The scalar side of check C2 PROVED (`UCHypSC.e369_hypSC`, r16/lean/enc/narrow: the e369 root r of fr exists in
+  [6909077387254067/10^16, 863634673406761/(1.25 10^15)] (sign change from kernel-checked Taylor log enclosures, then the
+  intermediate value theorem, `root_exists`), and for every scalar record S passing the kernel check `brOk`, Hyp S holds at r
+  (bounds on r, delta^2, L = log 2 and qL), with phi(delta^2, log 2, r) = 1, |delta| <= 1, delta^2 <= 1/2 and q log 2 = (1 - r) log(1 + r));
+  red copy (fr(b) > 0 by the fr(a) proof; a record whose interval excludes the root) fails, 2 errors.
+  PENDING: check C2 (1/12 < a < 2/3) in Lean: the 100 box files of its certificate (certified by two programs). Red copy (kappa/2 in the conclusion) fails.
 - Theorem JB (e), the delta(a0) bound: PROVED (`UCDelta2.delta_bound`: delta(t) <= (t - 1/2)(f(G) - d e*) + (1/2) E_pi sum_j |x_j^pi|
   for every t in [0, 1] and every e*, with x_j^pi the prefix increment of the order pi minus e*; `delta_eq`, `UCDelta.delta_core`);
   red copies (1/4 in place of 1/2) fail. Paper proof: `r16/ROUND16.md`, step 36.
