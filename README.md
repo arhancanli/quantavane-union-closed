@@ -152,12 +152,23 @@ The few files edited for this public copy (status sentences, local paths) are li
   `branch_bound`, `cert_expect`, `cert_corner`, `n8_branch`); in Lemma 7.1 the bound L t^2 <= 98/25 e^2 + 25/2 g_lo and
   e <= h(s) (`lemT_Lt2`, `entropy_jensen`); the analytic part of (N4) for e <= 1/200 (`n4_small`, `n4_small_neg`); and
   steps (e) and (f) of Theorem 6.2 per coordinate (`jb_collect_G`, `jb_collect_T`, `jb_close`).
+  Also in Lean (12 December 2026, later): Lemma 4.4, the concavity of G(u) = e^u h(e^-u) on [0, inf)
+  (`UCReduction.Gfun_concave`, from G'(u) = -e^u log(1 - e^-u) and Mathlib's `AntitoneOn.concaveOn_of_deriv`), its midpoint
+  form (`Gfun_midpoint`), the inequality y h(x) + x h(y) <= 2 sqrt(xy) h(sqrt(xy)) on (0,1]^2 (`prod_sqrt_ineq`) and the step
+  from h(t^2) >= c t h(t) on [0,1] to h(xy) >= (c/2)(y h(x) + x h(y)) (`prodred`) (`r16/lean/enc/UCConcave.lean`,
+  `UCConcave2.lean`); and a reusable finite Shannon entropy library for the entropy steps (`r16/lean/enc/UCEntropy.lean`,
+  `UCEntropy2.lean`; natural logarithms via `Real.negMulLog`): entropy and conditional entropy of random variables on a
+  finite probability space, nonnegativity, the chain rule H(X,Y) = H(X) + H(Y|X), conditioning on a coarser variable can
+  only raise conditional entropy (hence H(Y|X,Z) <= H(Y|X) <= H(Y)), subadditivity, the support bound H(X) <= log |S|,
+  the binary form H(Y|X) = E h(P(Y = 1 | X)), invariance under relabelling, data processing, the n-step chain rule over
+  prefixes, and H = log |Omega| for the uniform law. Standard axioms only; the planted red copies `UCEntropy_red` and
+  `UCConcave_red` fail.
   Not in Lean: N8 part (d) (Phi >= 0 on [0,1]; its kernel files are generated and building), the validity of the
   enclosure tree (rational enclosures of the six functions and their slopes on 3,271 dyadic intervals, computed with Arb),
   the N4 box certificates, the inputs (I1)-(I9), and the steps of the analytic reduction that need more than finite
-  algebra: Lemma 4.1 (J >= 0), Lemma 4.4 (concavity of e^u h(e^-u)), Lemma 7.2 (the power series of F and the bound
-  through omega), Lemmas 5.1 and 5.2 and the averaging over orders in Theorem 6.2 (entropy of finite random vectors, chain
-  rule, subset profile), and the assembly of all pieces into one theorem. These
+  algebra: Lemma 4.1 (J >= 0), Lemma 7.2 (the power series of F and the bound
+  through omega), Lemmas 5.1 and 5.2 themselves and the averaging over orders in Theorem 6.2 (the product and sign couplings
+  built on the entropy library above, the fibre inequality, the subset profile), and the assembly of all pieces into one theorem. These
   stay with the two programs and the written proof.
 
 ## Authorship and the role of AI

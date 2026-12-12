@@ -98,3 +98,21 @@
 2026-12-12 08:05:07 RESULT UCRedLocal_red rc=1 secs=1 maxrss=2354888704 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
 2026-12-12 08:05:07 START UCRedJensen_red
 2026-12-12 08:05:10 RESULT UCRedJensen_red rc=1 secs=3 maxrss=2447491072 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term
+2026-12-12 08:14:54 START UCConcave
+2026-12-12 08:14:54 START UCEntropy
+2026-12-12 08:15:12 RESULT UCConcave rc=1 secs=18 maxrss=2486779904 errors=1 stdaxioms=3 sorry=2 native=0 firsterr=r16/lean/enc/UCConcave.lean:26:4: error: Type mismatch
+2026-12-12 08:15:13 RESULT UCEntropy rc=1 secs=19 maxrss=2503901184 errors=4 stdaxioms=9 sorry=5 native=0 firsterr=r16/lean/enc/UCEntropy.lean:95:8: error(lean.unknownIdentifier): Unknown constant `Finset.sum_div`
+2026-12-12 08:16:07 START UCEntropy
+2026-12-12 08:16:07 START UCConcave
+2026-12-12 08:16:13 RESULT UCConcave rc=1 secs=6 maxrss=2484862976 errors=1 stdaxioms=3 sorry=2 native=0 firsterr=r16/lean/enc/UCConcave.lean:30:2: error: `simp` made no progress
+2026-12-12 08:16:13 RESULT UCEntropy rc=0 secs=6 maxrss=2515927040 errors=0 stdaxioms=9 sorry=0 native=0 firsterr=
+2026-12-12 08:16:28 START UCConcave
+2026-12-12 08:16:31 RESULT UCConcave rc=0 secs=3 maxrss=2493693952 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
+2026-12-12 08:18:56 START UCEntropy_red
+2026-12-12 08:18:56 START UCConcave_red
+2026-12-12 08:18:56 START UCEntropy2
+2026-12-12 08:18:56 START UCConcave2
+2026-12-12 08:19:01 RESULT UCEntropy_red rc=1 secs=5 maxrss=2444967936 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEntropy_red.lean:6:2: error: Type mismatch
+2026-12-12 08:19:01 RESULT UCConcave_red rc=1 secs=5 maxrss=2441920512 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCConcave_red.lean:5:24: error: Application type mismatch: The argument
+2026-12-12 08:19:01 RESULT UCEntropy2 rc=0 secs=5 maxrss=2485010432 errors=0 stdaxioms=6 sorry=0 native=0 firsterr=
+2026-12-12 08:19:08 RESULT UCConcave2 rc=0 secs=12 maxrss=2479915008 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
