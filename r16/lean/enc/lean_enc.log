@@ -252,3 +252,11 @@
 2026-12-12 12:50:47 RESULT UCPrefixLaw rc=0 secs=389 maxrss=3654303744 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
 2026-12-12 12:50:57 START UCPrefixLaw_red
 2026-12-12 12:55:02 RESULT UCPrefixLaw_red rc=1 secs=245 maxrss=3548676096 errors=3 stdaxioms=5 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCPrefixLaw_red.lean:29:32: error: Application type mismatch: The argument
+2026-12-12 13:27:42 START UCOrder
+2026-12-12 13:34:43 RESULT UCOrder rc=142 secs=421 maxrss=4743626752 errors=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 13:35:26 START UCOrder
+2026-12-12 13:42:14 RESULT UCOrder rc=1 secs=408 maxrss=4265541632 errors=3 stdaxioms=7 sorry=7 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCOrder.lean:50:65: error: Tactic `rewrite` failed: motive is not type correct:
+2026-12-12 13:42:57 START UCOrder
+2026-12-12 13:45:30 RESULT UCOrder rc=0 secs=153 maxrss=5748686848 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
+2026-12-12 13:45:45 START UCOrder_red
+2026-12-12 13:48:17 RESULT UCOrder_red rc=1 secs=152 maxrss=5602508800 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCOrder_red.lean:19:40: error: `simp` made no progress
