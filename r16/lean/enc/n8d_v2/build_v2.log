@@ -1,0 +1,30 @@
+2026-12-12 10:13:35 START UCN8dv2_c0_red load=21.18
+2026-12-12 10:13:36 RESULT UCN8dv2_c0_red rc=1 secs=1 maxrss=445956096 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/n8d_v2/UCN8dv2_c0_red.lean:12:80: error: Tactic `decide` failed to reduce
+2026-12-12 10:14:09 START UCN8dv2_c0_p0 load=239.57
+2026-12-12 10:15:11 RESULT UCN8dv2_c0_p0 rc=0 secs=62 maxrss=760512512 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:15:21 START UCN8dv2_c0_p1 load=244.86
+2026-12-12 10:16:18 RESULT UCN8dv2_c0_p1 rc=0 secs=57 maxrss=1137672192 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:16:18 START UCN8dv2_c0_p2 load=149.85
+2026-12-12 10:17:38 RESULT UCN8dv2_c0_p2 rc=0 secs=80 maxrss=1122189312 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:17:38 START UCN8dv2_c0_p3 load=90.00
+2026-12-12 10:18:51 RESULT UCN8dv2_c0_p3 rc=0 secs=73 maxrss=944291840 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:18:52 START UCN8dv2_c0_p4 load=45.62
+2026-12-12 10:19:58 RESULT UCN8dv2_c0_p4 rc=0 secs=66 maxrss=981811200 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:19:58 START UCN8dv2_c0_p5 load=34.35
+2026-12-12 10:20:57 RESULT UCN8dv2_c0_p5 rc=0 secs=59 maxrss=982777856 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:20:57 START UCBoxN8d_e369_c0 load=81.56
+2026-12-12 10:20:58 RESULT UCBoxN8d_e369_c0 rc=0 secs=1 maxrss=463110144 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 10:43:44 START UCN8dv2_c1_p0 load=32.86
+2026-12-12 10:44:39 RESULT UCN8dv2_c1_p0 rc=0 secs=55 maxrss=994492416 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:44:39 START UCN8dv2_c1_p1 load=69.75
+2026-12-12 10:45:39 RESULT UCN8dv2_c1_p1 rc=0 secs=60 maxrss=987152384 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:45:39 START UCN8dv2_c1_p2 load=44.61
+2026-12-12 10:46:34 RESULT UCN8dv2_c1_p2 rc=0 secs=55 maxrss=948240384 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:46:34 START UCN8dv2_c1_p3 load=51.74
+2026-12-12 10:47:33 RESULT UCN8dv2_c1_p3 rc=0 secs=59 maxrss=919322624 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:47:33 START UCN8dv2_c1_p4 load=34.15
+2026-12-12 10:48:44 RESULT UCN8dv2_c1_p4 rc=0 secs=71 maxrss=970833920 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:48:44 START UCN8dv2_c1_p5 load=25.23
+2026-12-12 10:50:18 RESULT UCN8dv2_c1_p5 rc=0 secs=94 maxrss=1114062848 errors=0 stdaxioms=25 sorry=0 native=0 firsterr=
+2026-12-12 10:50:18 START UCBoxN8d_e369_c1 load=26.79
+2026-12-12 10:50:18 RESULT UCBoxN8d_e369_c1 rc=0 secs=0 maxrss=463110144 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=

@@ -155,7 +155,10 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   sum_i beta_i <= 2 eps H (`UCCouple2.thm62a`); (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`), the
   assembly of (d) PENDING; (c) PROVED per coordinate of G \ S given (I8) for the conditional laws (`UCThm62c.thm62c_coord`:
   E[(p_i - m) h(Q_i)] >= E[(Q_i - m) h(Q_i)] - kappa (E h(p_i) - e_i) - C Rbar_i, with p_i = E[Q_i | A_S], `xbar_eq`, `cov_agg`);
-  still PENDING in (c): the sum of E h(p_i) - e_i over G \ S as TC(A_{G\S} | A_S) and the T coordinates via Lemma 6.1; (e), (f) PROVED per coordinate
+  (c) summed over G \ S PROVED: E h(p_i) = H(A_i | A_S) (`UCThm62c2.Eh_pN`), the prefix chain rule (`ent_pre_chain`), the identity
+  sum_{G\S} (E h(p_i) - e_i) = TC(A_{G\S} | A_S) (`tc_identity`; TC = sum_{G\S} H(A_i | A_S) - (H(A) - H(A_S))) and the summed
+  bound with kappa TC (`thm62c_sum`); the T coordinates via Lemma 6.1 PROVED: E[(p_i - m) h(Q_i)] >= (E sqrt(Q_i h(Q_i)))^2 - m e_i
+  (`UCThm62c3.t_coord`; S = a prefix, the fibres of A_S as the blocks of Lemma 6.1); (e), (f) PROVED per coordinate
   (`jb_collect_G`, `jb_collect_T`, `jb_close`).
 - Lemma 7.1 (removed side): PROVED in part (`lemT_Lt2`, `entropy_jensen`, `n4_small`); the rest PENDING.
 - Lemma 7.2 (exact form of F): (i) PROVED on [0, 1] including u = 1 (`lam_series`, `cc_sum`); (ii) PROVED (`hdiff_series`,
@@ -166,7 +169,7 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
 - Lemmas 7.4-7.6 (earlier relaxation, moment cuts, no Jensen step): PENDING.
 - Inputs (I1)-(I9): ASSUMED (two programs; Appendix A reductions not in Lean).
 - Finite inequalities: constants PROVED (`UCEnc.constants_root`); N5 and N4 for e <= 1/200 PROVED; N2 checked by the kernel,
-  soundness PROVED, validity of the enclosure tree PENDING; N8 (a)-(c) PROVED, (d) PENDING; N4 box certificates PENDING.
+  soundness PROVED, validity of the enclosure tree PENDING; N8 (a)-(c) PROVED, (d) PENDING (one declaration per branch; chunks 0-1 of 37 checked by the kernel, 300 of 5,480 branches); N4 box certificates PENDING.
 - Assembly into one theorem: PENDING.
 
 ## Not yet done

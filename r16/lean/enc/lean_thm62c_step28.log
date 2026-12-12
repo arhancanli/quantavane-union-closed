@@ -1,0 +1,5 @@
+2026-12-12 10:32:08 RESULT UCThm62c3 rc=1 secs=6 maxrss=1428111360 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62c3.lean:1:0: error: unknown module prefix 'UCRedL61'
+2026-12-12 10:32:39 RESULT UCRedL61 rc=0 secs=17 maxrss=2355200000 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 10:36:35 RESULT UCThm62c3 rc=0 secs=236 maxrss=5638324224 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 10:40:59 RESULT UCThm62c2_red rc=1 secs=246 maxrss=4541382656 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62c2_red.lean:13:24: error: unsolved goals
+2026-12-12 10:43:44 RESULT UCThm62c3_red rc=1 secs=165 maxrss=4841635840 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62c3_red.lean:62:11: error: linarith failed to find a contradiction
