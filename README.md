@@ -126,8 +126,10 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   (`UCJ2.tau_bounds`), and E_K J >= 0 for every finite CIID coupling (`UCJ2.EKJ_nonneg`).
 - Lemma 4.2 (local lemmas): PROVED given (I2)-(I4): (a) `local_a`, `ekj_eq`; (b), (c) `kernel_int`, `jensen_sq`;
   (d) `local_d`, `cov_cs`; (e) `local_e` (`UCRedAlg.lean`, `UCRedLocal.lean`); the sign of (a): g >= 0 once EF >= 0, from Lemma 4.1
-  (`UCJ2.gap_nonneg`). PENDING: EF >= 0 per coordinate law from (I1), (I2), and the link of the coordinate gaps of
-  Lemma 5.1 to these local quantities (then the fibre inequality holds without the gap hypothesis).
+  (`UCJ2.gap_nonneg`). For the law of Q_i with the sign coupling of Lemma 5.1: EF = U + qL t^2 - 2se >= 0 from F >= 0 on the square ((I1) R >= 0
+  with (I2); `UCGap.EF_nonneg`, `F_nonneg_I12`); the coupling is a CIID coupling of that law (`copy_marg`, `V_ciid`), so
+  E_K J = V - L E[t_Z^2] >= 0 (`EKJ_coord`) and t^2 <= E[t_Z^2] (Jensen): every coordinate gap of Lemma 5.1 is >= 0
+  (`UCGap.coord_gap`, `r16/lean/enc/UCGap.lean`).
 - Lemma 4.3 (signed moment): PROVED given (I1) (`signed`).
 - Lemma 4.4 (product reduction): PROVED (`Gfun_concave`, `prod_sqrt_ineq`, `prodred`; `UCConcave.lean`, `UCConcave2.lean`).
   The one-variable inequality h(t^2) >= (809/500) t h(t) of the appendix: PENDING.
@@ -139,15 +141,21 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   structure (`Wc_ciid`). With H = sum_i e_i (`ent_chain_coords`): sum_i g_i + 2 sum_i (s_i - m) e_i <= 0 (`budget41`). The
   fibre inequality, fibre form: for each prefix value a the conditioned family is product-closed, and if its gaps g_i are
   >= 0 (Lemma 4.2 (a)), sum over the later coordinates of (s_i - m) e_i <= 0; also its weighted average over the fibres
-  (`fibre_ineq`, `fibre_avg`, `UCCouple2.lean`). PENDING: identifying the fibre quantities with E[(p_i - m) h(Q_i)] for the
-  whole law.
+  (`fibre_ineq`, `fibre_avg`, `UCCouple2.lean`). The gap hypothesis is removed (`UCGap.fibre_ineq_uncond`, `fibre_ineq_I12`; s_i = P(A_i = 1)
+  in the fibre, `sQ_eq`). Fibre identification (`UCFibre.lean`): the law given A_S = a is uniform on the fibre (`cond_unif`),
+  its Q_i are those of A (`Q_cond`), its abundance is p_i(a) (`sQ_cond`), and sum_a P(a)(s_i(a) - m) e_i(a) =
+  E[(p_i - m) h(Q_i)] (`fibre_whole`); hence the sum over the coordinates after S of E[(p_i - m) h(Q_i)] is <= 0 for every
+  union-closed family (`UCFibre.lemma51_fibre`, S = the first coordinates of the order).
 - Lemma 5.2 (subset profile): (ii) PROVED (`UCBeta.lemma52_ii`, integration by parts with the density t^(-beta-1));
   (iii) PROVED with N ~ Bin(d, 1 - a0) and the average over orders (`UCProfile.lemma52_iii`, `avg_orders`, `tail_swap`,
-  `bin_mean`); (i) C_H = delta - t delta': PENDING.
+  `bin_mean`); (i) PROVED for every set function (f(T) = H(A_T)): delta has derivative delta' (`UCSubset.hasDerivAt_delta`, the subset
+  expansion differentiated term by term) and C_H(t) = delta(t) - t delta'(t) (`UCSubset.lemma52_i`, insert/erase double counting).
 - Lemma 6.1 (Cauchy-Schwarz for removed coordinates): PROVED, finite form (`UCReduction.lemma61`, `UCRedL61.lean`).
 - Theorem 6.2 (shared budget): (a) PROVED in every order: H = sum_i e_i = log |F|, sum_i U_i <= H, sum_i V_i <= H and
   sum_i beta_i <= 2 eps H (`UCCouple2.thm62a`); (b), (d) the averaging identities PROVED (`avg_orders`, `tail_swap`), the
-  assembly of (d) PENDING; (c) PENDING (needs the fibre identification above; (I8) assumed); (e), (f) PROVED per coordinate
+  assembly of (d) PENDING; (c) PROVED per coordinate of G \ S given (I8) for the conditional laws (`UCThm62c.thm62c_coord`:
+  E[(p_i - m) h(Q_i)] >= E[(Q_i - m) h(Q_i)] - kappa (E h(p_i) - e_i) - C Rbar_i, with p_i = E[Q_i | A_S], `xbar_eq`, `cov_agg`);
+  still PENDING in (c): the sum of E h(p_i) - e_i over G \ S as TC(A_{G\S} | A_S) and the T coordinates via Lemma 6.1; (e), (f) PROVED per coordinate
   (`jb_collect_G`, `jb_collect_T`, `jb_close`).
 - Lemma 7.1 (removed side): PROVED in part (`lemT_Lt2`, `entropy_jensen`, `n4_small`); the rest PENDING.
 - Lemma 7.2 (exact form of F): (i) PROVED on [0, 1] including u = 1 (`lam_series`, `cc_sum`); (ii) PROVED (`hdiff_series`,

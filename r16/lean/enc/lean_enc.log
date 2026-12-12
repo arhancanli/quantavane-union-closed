@@ -172,3 +172,33 @@
 2026-12-12 09:16:19 RESULT UCJ2 rc=0 secs=102 maxrss=5737906176 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
 2026-12-12 09:16:19 START UCJ2_red
 2026-12-12 09:17:05 RESULT UCJ2_red rc=1 secs=46 maxrss=5402411008 errors=1 stdaxioms=3 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJ2_red.lean:18:39: error: linarith failed to find a contradiction
+2026-12-12 09:25:08 START UCGap
+2026-12-12 09:25:08 RESULT UCGap rc=1 secs=0 maxrss=50069504 errors=0 stdaxioms=0 sorry=0 native=0 firsterr=
+2026-12-12 09:26:32 START UCGap
+2026-12-12 09:31:40 RESULT UCGap rc=1 secs=308 maxrss=5333843968 errors=2 stdaxioms=7 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCGap.lean:38:54: error: ambiguous term, use fully qualified name, possible interpretat
+2026-12-12 09:32:49 START UCGap
+2026-12-12 09:34:00 RESULT UCGap rc=0 secs=71 maxrss=5889933312 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
+2026-12-12 09:35:25 START UCFibre
+2026-12-12 09:36:30 RESULT UCFibre rc=1 secs=65 maxrss=5863915520 errors=7 stdaxioms=6 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCFibre.lean:19:63: error: unexpected token 'π'; expected '_' or identifier
+2026-12-12 09:36:30 START UCSubset
+2026-12-12 09:36:35 RESULT UCSubset rc=1 secs=5 maxrss=5881118720 errors=2 stdaxioms=2 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCSubset.lean:28:4: error: Type mismatch: After simplification, term
+2026-12-12 09:37:18 START UCSubset
+2026-12-12 09:38:25 RESULT UCSubset rc=0 secs=67 maxrss=5890506752 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 09:38:25 START UCFibre
+2026-12-12 09:38:31 RESULT UCFibre rc=1 secs=6 maxrss=5884985344 errors=2 stdaxioms=6 sorry=4 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCFibre.lean:25:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pa
+2026-12-12 09:38:44 START UCFibre
+2026-12-12 09:39:52 RESULT UCFibre rc=0 secs=69 maxrss=5823561728 errors=0 stdaxioms=6 sorry=0 native=0 firsterr=
+2026-12-12 09:40:52 START UCGap_red
+2026-12-12 09:41:58 RESULT UCGap_red rc=1 secs=66 maxrss=5834932224 errors=1 stdaxioms=7 sorry=4 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCGap_red.lean:155:39: error: Application type mismatch: The argument
+2026-12-12 09:41:58 START UCFibre_red
+2026-12-12 09:42:03 RESULT UCFibre_red rc=1 secs=5 maxrss=5884755968 errors=1 stdaxioms=6 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCFibre_red.lean:170:68: error: Application type mismatch: The argument
+2026-12-12 09:42:03 START UCSubset_red
+2026-12-12 09:42:07 RESULT UCSubset_red rc=1 secs=4 maxrss=5882888192 errors=1 stdaxioms=2 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCSubset_red.lean:94:106: error: unsolved goals
+2026-12-12 09:42:36 START UCThm62c
+2026-12-12 09:43:39 RESULT UCThm62c rc=1 secs=63 maxrss=5785026560 errors=3 stdaxioms=4 sorry=3 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62c.lean:63:12: error: Tactic `rewrite` failed: Did not find an occurrence of the 
+2026-12-12 09:44:37 START UCThm62c
+2026-12-12 09:45:30 RESULT UCThm62c rc=1 secs=53 maxrss=5859803136 errors=1 stdaxioms=4 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62c.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the p
+2026-12-12 09:45:47 START UCThm62c
+2026-12-12 09:49:22 RESULT UCThm62c rc=0 secs=215 maxrss=5538512896 errors=0 stdaxioms=4 sorry=0 native=0 firsterr=
+2026-12-12 09:49:58 START UCThm62c_red
+2026-12-12 09:53:40 RESULT UCThm62c_red rc=1 secs=222 maxrss=5700501504 errors=1 stdaxioms=4 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCThm62c_red.lean:150:11: error: linarith failed to find a contradiction
