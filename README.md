@@ -165,6 +165,15 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   bound with kappa TC (`thm62c_sum`); the T coordinates via Lemma 6.1 PROVED: E[(p_i - m) h(Q_i)] >= (E sqrt(Q_i h(Q_i)))^2 - m e_i
   (`UCThm62c3.t_coord`; S = a prefix, the fibres of A_S as the blocks of Lemma 6.1); (e), (f) PROVED per coordinate
   (`jb_collect_G`, `jb_collect_T`, `jb_close`).
+- Input (I8) (covariance input, Sadhu-Ursin S4): the step from every finite law to the pointwise two-variable form PROVED
+  (`UCI8.I8_of_pw`: if for every a in (0, 1) some slope lam gives (x - a + kappa) h(x) - C R(x) <= kappa h(a) + lam (x - a) on [0, 1],
+  then (I8) holds for every finite law; means 0 and 1 are point masses); the C2 and C3/C4 certificate forms reduce to it (`pw_of_Gcov`,
+  `pw_of_KL`); R = F(r, .)/(qL) >= 0 follows from N8 (d) (`Rr_nonneg`); Theorem 6.2 (d)-(e) with (I8) replaced by the pointwise form
+  builds (`UCTside.thm62d_T_pw`), so 6.2 (d) assumes exactly N8 (d) and the pointwise inequality. PENDING: the pointwise inequality
+  itself in Lean (checks C1-C4, certified by two programs). Red copy (kappa/2 in the conclusion) fails.
+- Theorem JB (e), the delta(a0) bound: PROVED (`UCDelta2.delta_bound`: delta(t) <= (t - 1/2)(f(G) - d e*) + (1/2) E_pi sum_j |x_j^pi|
+  for every t in [0, 1] and every e*, with x_j^pi the prefix increment of the order pi minus e*; `delta_eq`, `UCDelta.delta_core`);
+  red copies (1/4 in place of 1/2) fail. Paper proof: `r16/ROUND16.md`, step 36.
 - Lemma 7.1 (removed side): PROVED in part (`lemT_Lt2`, `entropy_jensen`, `n4_small`); the rest PENDING.
 - Lemma 7.2 (exact form of F): (i) PROVED on [0, 1] including u = 1 (`lam_series`, `cc_sum`); (ii) PROVED (`hdiff_series`,
   `F_series`); (iii) PROVED (`EF_series`); (iv) the inequality PROVED for finite laws (`EF_lower`, with `nu_series` and a

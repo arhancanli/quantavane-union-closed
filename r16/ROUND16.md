@@ -187,3 +187,35 @@ fG(T) = H(A_{T}) for T subset of G (T viewed inside Fin n); fG(empty) = H(const)
   missing inequality. Relation to NOTEBOOK 13.3 (e): lin_part (UCThm62d3) rewrites (bm g - D H_G) eta as eta t0 H_G - eta (t0 + D) Delta H.
 Remaining for Theorem 6.2/JB after this: (f) (U-budget with mu, the l_G/l_T collection), (g) (apply (P_G), (P_T) and the budget sum),
 and the delta(a0) <= (a0 - 1/2) Delta H + (1/2) E sum |x| bound from the proof of SU Lemma 6.1; inputs (I8) and N8 (d) as named hypotheses.
+
+## Step 36 (D2, 12 Dec 2026 15:0x-15:3x): (I8) reduced to its pointwise form in Lean; the delta(a0) bound (paper proof + Lean core)
+Intuition. (I8) is a statement about every law of Y in [0,1]; Appendix A.7 proves it by a supporting line: if, at the mean a, the
+function psi_a(x) = (x - a + kappa) h(x) - C R(x) lies below the line kappa h(a) + lam (x - a), taking expectations kills the slope
+term (E Y = a) and leaves Cov(Y, h(Y)) = E[(Y - a) h(Y)] <= kappa (h(a) - E h(Y)) + C E R(Y). Extremal case: two-point laws; the line
+must touch psi_a at x = a up to C R(a), which is why the C2 check has a contact on the diagonal. At a = 0 or 1 no finite slope works
+(h has infinite slope at the ends), but then the law is a point mass and (I8) reads 0 <= C E R, true because R = F(r, .)/(qL) >= 0 is
+N8 (d) at y = r (phi(r) = 1). Units: all terms are nats; kappa = 39/100, C = 13/25 enter only as kappa, C >= 0.
+Toolbox: Jensen-by-supporting-line; Finset sums (mul_sum, sum_add_distrib); point-mass degeneration via sum_eq_zero_iff_of_nonneg.
+(I8-red) Lean UCI8.I8_of_pw: (kappa >= 0, C >= 0, R >= 0 on [0,1], PW(a) for all a in (0,1)) => (I8) for every finite law. Proof as
+  above; a = 0: nu_i Y_i = 0 for all i, so nu_i h(Y_i) = 0 and nu_i Y_i h(Y_i) = 0; a = 1: nu_i (1 - Y_i) = 0, h(1) = 0; both give
+  LHS = 0 <= kappa h(a) + C E R. Interior: sum_i nu_i [PW at Y_i] and sum nu = 1, sum nu Y = a. Checked.
+(C2 form) slope lam = kappa h(a)/a - delta0: kappa h(a) + lam (x - a) = kappa h(a) x/a + delta0 (a - x), so Gcov(a, x) >= 0 is PW(a).
+(C3/C4 form) slope lam = kappa h'(a) + h(a), h'(a) = log((1-a)/a): with KL(x||a) = h(a) + h'(a)(x - a) - h(x), PW(a) is
+  (x - a)(h(x) - h(a)) <= kappa KL(x||a) + C R(x), so the A.7 test with C R >= 0 dropped implies it. Both pure algebra; Lean pw_of_Gcov, pw_of_KL.
+(R >= 0) R(x) = [h(r x) + qL phi(x) - x h(r) - r h(x)]/(qL) = F(r, x)/(qL) >= 0 by N8 (d) at (r, x) with phi(r) = 1 (Lean Rr_nonneg).
+Consequence (Lean UCTside.thm62d_T_pw): Theorem 6.2 (d)-(e), T side, Theta-integrated, assumes N8 (d) and PW(a) for a in (0,1) (plus the
+  scalar facts kappa > 0, C >= 0, q > 0, r in [0,1], phi(r) = 1). PW is a finite interval certificate (checks C1-C4, two programs);
+  it is NOT yet in Lean (needs Lean enclosures of h on boxes in a and x, and a contact argument near x = a in C2).
+(delta(a0) bound, Theorem JB (e)) Claim: for t in [0,1] and every real e*,
+  delta(t) <= (t - 1/2)(f(G) - d e*) + (1/2) E_pi sum_{j<d} |x_j^pi|, x_j^pi = f(S(j+1, pi)) - f(S(j, pi)) - e*,
+  with delta(t) = E f(S_t) - (1 - t) f(G) (S_t keeps each index with prob. 1 - t), f(empty) = 0, pi a uniform order.
+  Proof. S_t has the law of the first N elements of pi, N ~ Bin(d, 1 - t) independent (UCPrefixLaw). For one pi let u_j = x_j^pi + e*;
+  f(S(N, pi)) = sum_{j<N} u_j (telescoping, f(empty) = 0), f(G) = sum_{j<d} u_j. Hence, with P_j = P(N > j),
+  E_N f(S(N, pi)) - (1 - t) f(G) = sum_j u_j (P_j - (1 - t)). Since sum_{j<d} P_j = E N = d(1 - t), the e* part vanishes:
+  = sum_j (u_j - e*)(P_j - (1 - t)) = (t - 1/2) sum_j (u_j - e*) + sum_j (u_j - e*)(P_j - 1/2)
+  <= (t - 1/2) sum_j (u_j - e*) + (1/2) sum_j |u_j - e*|    (|P_j - 1/2| <= 1/2 as 0 <= P_j <= 1).
+  Average over pi; sum_j (u_j - e*) = f(G) - d e* = Delta H for every pi. At t = a0 this is the bound used in (e). No monotonicity of
+  a_j and no submodularity needed; the triangle-inequality step of NOTEBOOK 13.3 (e) is absorbed by bounding per order. Checked.
+  Lean: UCDelta.delta_core (one order) and delta_core_avg (weights over orders) PROVED; red (1/4 in place of 1/2) fails.
+  PENDING Lean glue: delta(d, f, t) = (1/d!) sum_pi sum_j u_j^pi (P_j - (1 - t)) from UCPrefixLaw.avg_prefix + telescoping + tail swap,
+  and sum_{j<d} P(Bin(d, 1-t) > j) = d(1 - t) (UCProfile.bin_mean / tail_swap may already give it).

@@ -272,3 +272,21 @@
 2026-12-12 14:53:43 RESULT UCTside_red rc=1 secs=216 maxrss=5521604608 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCTside_red.lean:126:2: error: linarith failed to find a contradiction
 2026-12-12 14:54:11 START UCTheta_red
 2026-12-12 14:54:24 RESULT UCTheta_red rc=1 secs=13 maxrss=5677662208 errors=2 stdaxioms=2 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCTheta_red.lean:18:42: error: unsolved goals
+2026-12-12 15:06:36 START UCI8
+2026-12-12 15:08:00 RESULT UCI8 rc=1 secs=84 maxrss=5870878720 errors=1 stdaxioms=5 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCI8.lean:89:74: error: unsolved goals
+2026-12-12 15:08:56 START UCI8
+2026-12-12 15:10:02 RESULT UCI8 rc=0 secs=66 maxrss=5823102976 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 15:10:27 START UCI8_red
+2026-12-12 15:11:39 RESULT UCI8_red rc=1 secs=72 maxrss=5849284608 errors=3 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCI8_red.lean:56:4: error: Tactic `apply` failed: could not unify the conclusion of `I8
+2026-12-12 15:13:33 START UCDelta
+2026-12-12 15:14:37 RESULT UCDelta rc=1 secs=64 maxrss=5841174528 errors=1 stdaxioms=2 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCDelta.lean:27:56: error: unsolved goals
+2026-12-12 15:15:08 START UCDelta
+2026-12-12 15:15:22 RESULT UCDelta rc=0 secs=14 maxrss=5749702656 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 15:15:31 START UCDelta_red
+2026-12-12 15:15:40 RESULT UCDelta_red rc=1 secs=9 maxrss=5767135232 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCDelta_red.lean:32:2: error: Type mismatch
+2026-12-12 15:18:58 START UCDelta2
+2026-12-12 15:19:39 RESULT UCDelta2 rc=1 secs=41 maxrss=5856493568 errors=1 stdaxioms=2 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCDelta2.lean:51:2: error: `simp` made no progress
+2026-12-12 15:20:00 START UCDelta2
+2026-12-12 15:21:12 RESULT UCDelta2 rc=0 secs=72 maxrss=5865979904 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
+2026-12-12 15:21:21 START UCDelta2_red
+2026-12-12 15:21:29 RESULT UCDelta2_red rc=1 secs=8 maxrss=5806899200 errors=1 stdaxioms=2 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCDelta2_red.lean:100:16: error: Type mismatch
