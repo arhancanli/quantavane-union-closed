@@ -62,3 +62,39 @@
 2026-12-12 07:45:24 RESULT UCRedL61 rc=1 secs=21 maxrss=2346434560 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCRedL61.lean:25:2: error: `simp` made no progress
 2026-12-12 07:45:31 START UCRedL61
 2026-12-12 07:45:35 RESULT UCRedL61 rc=0 secs=4 maxrss=2345680896 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 07:56:57 START UCRedAlg
+2026-12-12 07:57:03 RESULT UCRedAlg rc=1 secs=6 maxrss=2457845760 errors=2 stdaxioms=12 sorry=2 native=0 firsterr=r16/lean/enc/UCRedAlg.lean:48:106: error: No goals to be solved
+2026-12-12 07:57:21 START UCRedAlg
+2026-12-12 07:57:26 RESULT UCRedAlg rc=1 secs=5 maxrss=2455207936 errors=1 stdaxioms=12 sorry=1 native=0 firsterr=r16/lean/enc/UCRedAlg.lean:48:106: error: No goals to be solved
+2026-12-12 07:57:41 START UCRedAlg
+2026-12-12 07:57:50 RESULT UCRedAlg rc=0 secs=9 maxrss=2458779648 errors=0 stdaxioms=12 sorry=0 native=0 firsterr=
+2026-12-12 07:59:19 START UCRedLocal
+2026-12-12 07:59:24 RESULT UCRedLocal rc=1 secs=5 maxrss=2400419840 errors=2 stdaxioms=5 sorry=2 native=0 firsterr=r16/lean/enc/UCRedLocal.lean:25:41: error: unsolved goals
+2026-12-12 08:00:08 START UCRedLocal
+2026-12-12 08:00:15 RESULT UCRedLocal rc=0 secs=7 maxrss=2395275264 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 08:00:35 START UCRedAlg_red
+2026-12-12 08:00:42 RESULT UCRedAlg_red rc=1 secs=7 maxrss=2322038784 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedAlg_red.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of t
+2026-12-12 08:00:42 START UCRedLocal_red
+2026-12-12 08:00:45 RESULT UCRedLocal_red rc=1 secs=4 maxrss=2354970624 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
+2026-12-12 08:01:06 START UCRedJensen
+2026-12-12 08:01:12 RESULT UCRedJensen rc=1 secs=6 maxrss=2443788288 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCRedJensen.lean:12:12: error(lean.unknownIdentifier): Unknown constant `Real.strictCon
+2026-12-12 08:01:37 START UCRedJensen
+2026-12-12 08:01:39 RESULT UCRedJensen rc=0 secs=2 maxrss=2447130624 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 08:01:50 START UCRedJensen_red
+2026-12-12 08:01:52 RESULT UCRedJensen_red rc=1 secs=2 maxrss=2448687104 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term
+2026-12-12 08:04:11 START UCRedAlg
+2026-12-12 08:04:17 RESULT UCRedAlg rc=0 secs=6 maxrss=2460712960 errors=0 stdaxioms=12 sorry=0 native=0 firsterr=
+2026-12-12 08:04:17 START UCRedLocal
+2026-12-12 08:04:20 RESULT UCRedLocal rc=0 secs=3 maxrss=2396733440 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 08:04:20 START UCRedJensen
+2026-12-12 08:04:22 RESULT UCRedJensen rc=0 secs=2 maxrss=2446426112 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
+2026-12-12 08:04:55 START UCRedAlg
+2026-12-12 08:05:01 RESULT UCRedAlg rc=0 secs=6 maxrss=2457796608 errors=0 stdaxioms=12 sorry=0 native=0 firsterr=
+2026-12-12 08:05:01 START UCRedAlg_red
+2026-12-12 08:05:03 RESULT UCRedAlg_red rc=1 secs=2 maxrss=2373582848 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedAlg_red.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of t
+2026-12-12 08:05:03 START UCRedLocal
+2026-12-12 08:05:05 RESULT UCRedLocal rc=0 secs=2 maxrss=2395684864 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
+2026-12-12 08:05:06 START UCRedLocal_red
+2026-12-12 08:05:07 RESULT UCRedLocal_red rc=1 secs=1 maxrss=2354888704 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
+2026-12-12 08:05:07 START UCRedJensen_red
+2026-12-12 08:05:10 RESULT UCRedJensen_red rc=1 secs=3 maxrss=2447491072 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term

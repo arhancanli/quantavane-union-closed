@@ -140,11 +140,25 @@ The few files edited for this public copy (status sentences, local paths) are li
   interval evaluator with one soundness theorem (`UCEncEval.lean`) turns one kernel `decide` per constant into a real
   enclosure (`UCEncK.lean`, `UCEncK2.lean`, `UCEncK3.lean`, `UCEncKR.lean`). The planted red copies fail (build lines in
   `r16/lean/enc/lean_enc.log`; generators `r16/lean/enc/gen_enc_*.py`, each with a second evaluation in python-flint).
-  Also in Lean: Lemma 6.1 of the written proof in finite form (`UCReduction.lemma61`, `r16/lean/enc/UCRedL61.lean`).
+  Also in Lean (12 December 2026, later): the algebra and finite-inequality steps of the analytic reduction, each a
+  named theorem whose hypotheses are exactly the facts the written proof uses at that step (the inputs (I1)-(I9) and
+  Lemma 7.2 enter as hypotheses; `r16/lean/enc/UCRedL61.lean`, `UCRedAlg.lean`, `UCRedLocal.lean`, `UCRedJensen.lean`;
+  Mathlib, standard axioms only; the planted red copies `UCRedAlg_red`, `UCRedLocal_red`, `UCRedJensen_red` fail; build
+  lines in `r16/lean/enc/lean_enc.log`): Lemma 6.1 in finite form (`UCReduction.lemma61`); the identities of Section 2
+  (`const_ids`); Lemma 4.3 (`signed`); Lemma 4.2 (a) (`local_a`, and `ekj_eq` for a finite coupling), the integration
+  of the kernel inequalities against a finite law used in (b) and (c) (`kernel_int`, `jensen_sq`), (d) (`local_d`, with
+  the covariance step `cov_cs`) and (e) (`local_e`); Lemma 7.3 (`lp_bound`); the box, branch and dual-certificate steps
+  that turn (N8) into (P1) (`branch_xpos`, `branch_xneg`, `bracket_on`, `bracket_off`, `dm_pos`, `dm_neg`,
+  `branch_bound`, `cert_expect`, `cert_corner`, `n8_branch`); in Lemma 7.1 the bound L t^2 <= 98/25 e^2 + 25/2 g_lo and
+  e <= h(s) (`lemT_Lt2`, `entropy_jensen`); the analytic part of (N4) for e <= 1/200 (`n4_small`, `n4_small_neg`); and
+  steps (e) and (f) of Theorem 6.2 per coordinate (`jb_collect_G`, `jb_collect_T`, `jb_close`).
   Not in Lean: N8 part (d) (Phi >= 0 on [0,1]; its kernel files are generated and building), the validity of the
   enclosure tree (rational enclosures of the six functions and their slopes on 3,271 dyadic intervals, computed with Arb),
-  the N4 box certificates, and the analytic reduction apart from Lemma 6.1 (a written proof). These stay with the two
-  programs.
+  the N4 box certificates, the inputs (I1)-(I9), and the steps of the analytic reduction that need more than finite
+  algebra: Lemma 4.1 (J >= 0), Lemma 4.4 (concavity of e^u h(e^-u)), Lemma 7.2 (the power series of F and the bound
+  through omega), Lemmas 5.1 and 5.2 and the averaging over orders in Theorem 6.2 (entropy of finite random vectors, chain
+  rule, subset profile), and the assembly of all pieces into one theorem. These
+  stay with the two programs and the written proof.
 
 ## Authorship and the role of AI
 
