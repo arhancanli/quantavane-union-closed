@@ -118,9 +118,16 @@ PROVED = a Lean 4 theorem builds (Mathlib, standard axioms only, the planted red
 `r16/lean/enc/lean_enc.log`); ASSUMED = enters the Lean statements as a hypothesis (certified by our two programs);
 PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite family produces. Updated 12 December 2026.
 
-- Lemma 4.1 (J >= 0): PENDING.
+- Lemma 4.1 (J >= 0): PROVED for every 0 <= tau <= 1/2 and L > 0 (`UCJ.lemma41`, `r16/lean/enc/UCJ.lean`). The mixed
+  partial of log h(I(x,w)) is <= 0 on (0,1)^2 (`Q_nonpos`), from the one-variable bound -u a'' >= (1+u) a' for a = log h on
+  (0,1/2) (`Nlem`, with u log^2(1/u) <= 4/e^2 and w e^-w <= 1/e) and the factor inequality ABC >= tau (`ABC_ge`, `zc_le`);
+  the two interval integrals are replaced by two mean-value monotonicity steps (`P_anti`, `logdiff_anti`), which give
+  h(I(x,y))^2 >= h(I(x,x)) h(I(y,y)) (`logconc`). The manuscript's tau lies in (0, 1/2] for r in [0.6909, 0.691]
+  (`UCJ2.tau_bounds`), and E_K J >= 0 for every finite CIID coupling (`UCJ2.EKJ_nonneg`).
 - Lemma 4.2 (local lemmas): PROVED given (I2)-(I4): (a) `local_a`, `ekj_eq`; (b), (c) `kernel_int`, `jensen_sq`;
-  (d) `local_d`, `cov_cs`; (e) `local_e` (`UCRedAlg.lean`, `UCRedLocal.lean`).
+  (d) `local_d`, `cov_cs`; (e) `local_e` (`UCRedAlg.lean`, `UCRedLocal.lean`); the sign of (a): g >= 0 once EF >= 0, from Lemma 4.1
+  (`UCJ2.gap_nonneg`). PENDING: EF >= 0 per coordinate law from (I1), (I2), and the link of the coordinate gaps of
+  Lemma 5.1 to these local quantities (then the fibre inequality holds without the gap hypothesis).
 - Lemma 4.3 (signed moment): PROVED given (I1) (`signed`).
 - Lemma 4.4 (product reduction): PROVED (`Gfun_concave`, `prod_sqrt_ineq`, `prodred`; `UCConcave.lean`, `UCConcave2.lean`).
   The one-variable inequality h(t^2) >= (809/500) t h(t) of the appendix: PENDING.
@@ -199,13 +206,15 @@ PENDING = not yet in Lean. All laws are finite in Lean, which is all a finite fa
   (`UCReduction.Gfun_concave`, from G'(u) = -e^u log(1 - e^-u) and Mathlib's `AntitoneOn.concaveOn_of_deriv`), its midpoint
   form (`Gfun_midpoint`), the inequality y h(x) + x h(y) <= 2 sqrt(xy) h(sqrt(xy)) on (0,1]^2 (`prod_sqrt_ineq`) and the step
   from h(t^2) >= c t h(t) on [0,1] to h(xy) >= (c/2)(y h(x) + x h(y)) (`prodred`) (`r16/lean/enc/UCConcave.lean`,
-  `UCConcave2.lean`); and a reusable finite Shannon entropy library for the entropy steps (`r16/lean/enc/UCEntropy.lean`,
+  `UCConcave2.lean`); and a small self-contained finite Shannon entropy library written for the entropy steps of this proof (`r16/lean/enc/UCEntropy.lean`,
   `UCEntropy2.lean`; natural logarithms via `Real.negMulLog`): entropy and conditional entropy of random variables on a
   finite probability space, nonnegativity, the chain rule H(X,Y) = H(X) + H(Y|X), conditioning on a coarser variable can
   only raise conditional entropy (hence H(Y|X,Z) <= H(Y|X) <= H(Y)), subadditivity, the support bound H(X) <= log |S|,
   the binary form H(Y|X) = E h(P(Y = 1 | X)), invariance under relabelling, data processing, the n-step chain rule over
   prefixes, and H = log |Omega| for the uniform law. Standard axioms only; the planted red copies `UCEntropy_red` and
-  `UCConcave_red` fail.
+  `UCConcave_red` fail. These files are not the first Lean entropy library: the PFR formalisation project
+  (github.com/teorth/pfr) already has a much fuller development of Shannon entropy in Lean 4 (chain rule, conditional
+  entropy, submodularity and more); we did not import it, to keep the build small, and our files cover only what this proof uses.
   Also in Lean (12 December 2026, later): Lemma 5.1 (first inequality, every order), Lemma 5.2 (ii) and (iii), the
   averaging over orders, and Lemma 7.2 (i)-(iv) (`UCProto.lean`, `UCProto2.lean`, `UCProfile.lean`, `UCBeta.lean`,
   `UCSeries.lean`, `UCSeries2.lean`; red copies fail). What is and is not in Lean, lemma by lemma: section

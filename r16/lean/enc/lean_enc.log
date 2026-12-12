@@ -1,7 +1,7 @@
 2026-12-12 06:54:04 START UCEncLog
 2026-12-12 06:54:11 RESULT UCEncLog rc=0 secs=7 maxrss=2458435584 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
 2026-12-12 06:54:19 START UCEncLog_red
-2026-12-12 06:54:24 RESULT UCEncLog_red rc=1 secs=5 maxrss=2471133184 errors=1 stdaxioms=2 sorry=2 native=0 firsterr=r16/lean/enc/UCEncLog_red.lean:59:48: error: Tactic `decide` failed to reduce
+2026-12-12 06:54:24 RESULT UCEncLog_red rc=1 secs=5 maxrss=2471133184 errors=1 stdaxioms=2 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncLog_red.lean:59:48: error: Tactic `decide` failed to reduce
 2026-12-12 06:56:02 START UCEncLog
 2026-12-12 06:56:09 RESULT UCEncLog rc=0 secs=7 maxrss=2470445056 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
 2026-12-12 06:56:09 START UCEncH
@@ -9,79 +9,79 @@
 2026-12-12 06:56:21 START UCEncH
 2026-12-12 06:56:26 RESULT UCEncH rc=0 secs=5 maxrss=2479685632 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 06:56:46 START UCEncH_red
-2026-12-12 06:56:55 RESULT UCEncH_red rc=1 secs=9 maxrss=2449670144 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCEncH_red.lean:39:8: error: Tactic `decide` failed to reduce
+2026-12-12 06:56:55 RESULT UCEncH_red rc=1 secs=9 maxrss=2449670144 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncH_red.lean:39:8: error: Tactic `decide` failed to reduce
 2026-12-12 06:56:56 START UCReduction_stmt
 2026-12-12 06:56:58 RESULT UCReduction_stmt rc=0 secs=3 maxrss=2182496256 errors=0 stdaxioms=1 sorry=1 native=0 firsterr=
 2026-12-12 07:07:11 START UCEncH
 2026-12-12 07:07:17 RESULT UCEncH rc=0 secs=6 maxrss=2498232320 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:07:17 START UCEncR
-2026-12-12 07:07:21 RESULT UCEncR rc=1 secs=4 maxrss=2555904000 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCEncR.lean:30:42: error: mod_cast has type
+2026-12-12 07:07:21 RESULT UCEncR rc=1 secs=4 maxrss=2555904000 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncR.lean:30:42: error: mod_cast has type
 2026-12-12 07:07:40 START UCEncR
 2026-12-12 07:07:47 RESULT UCEncR rc=0 secs=7 maxrss=2443345920 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:07:54 START UCEncR_red
-2026-12-12 07:07:58 RESULT UCEncR_red rc=1 secs=4 maxrss=2432417792 errors=1 stdaxioms=1 sorry=0 native=0 firsterr=r16/lean/enc/UCEncR_red.lean:75:297: error: Tactic `decide` failed to reduce
+2026-12-12 07:07:58 RESULT UCEncR_red rc=1 secs=4 maxrss=2432417792 errors=1 stdaxioms=1 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncR_red.lean:75:297: error: Tactic `decide` failed to reduce
 2026-12-12 07:15:12 START UCEncEval
-2026-12-12 07:15:48 RESULT UCEncEval rc=1 secs=36 maxrss=2339405824 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCEncEval.lean:286:44: error: Tactic `rewrite` failed: Did not find an occurrence of th
+2026-12-12 07:15:48 RESULT UCEncEval rc=1 secs=36 maxrss=2339405824 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncEval.lean:286:44: error: Tactic `rewrite` failed: Did not find an occurrence of th
 2026-12-12 07:16:04 START UCEncEval
 2026-12-12 07:16:18 RESULT UCEncEval rc=0 secs=14 maxrss=2479767552 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:17:18 START UCEncK
 2026-12-12 07:17:34 RESULT UCEncK rc=0 secs=16 maxrss=2754297856 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:17:43 START UCEncK_red
-2026-12-12 07:17:49 RESULT UCEncK_red rc=1 secs=6 maxrss=2773680128 errors=1 stdaxioms=1 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK_red.lean:37:57: error: Tactic `decide` failed to reduce
+2026-12-12 07:17:49 RESULT UCEncK_red rc=1 secs=6 maxrss=2773680128 errors=1 stdaxioms=1 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK_red.lean:37:57: error: Tactic `decide` failed to reduce
 2026-12-12 07:31:02 START UCEncEval
 2026-12-12 07:31:12 RESULT UCEncEval rc=0 secs=10 maxrss=2549776384 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
 2026-12-12 07:32:19 START UCEncK2
-2026-12-12 07:32:19 RESULT UCEncK2 rc=1 secs=0 maxrss=129613824 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK2.lean:1:0: error: unknown module prefix 'UCEncK'
+2026-12-12 07:32:19 RESULT UCEncK2 rc=1 secs=0 maxrss=129613824 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK2.lean:1:0: error: unknown module prefix 'UCEncK'
 2026-12-12 07:32:19 START UCEncK2_red
-2026-12-12 07:32:20 RESULT UCEncK2_red rc=1 secs=1 maxrss=130482176 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK2_red.lean:1:0: error: unknown module prefix 'UCEncK'
+2026-12-12 07:32:20 RESULT UCEncK2_red rc=1 secs=1 maxrss=130482176 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK2_red.lean:1:0: error: unknown module prefix 'UCEncK'
 2026-12-12 07:32:29 START UCEncK
 2026-12-12 07:32:36 RESULT UCEncK rc=0 secs=7 maxrss=2741370880 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:32:36 START UCEncK2
 2026-12-12 07:32:41 RESULT UCEncK2 rc=0 secs=5 maxrss=2930409472 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:32:41 START UCEncK2_red
-2026-12-12 07:32:49 RESULT UCEncK2_red rc=1 secs=8 maxrss=2947497984 errors=1 stdaxioms=1 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK2_red.lean:35:62: error: Tactic `decide` failed to reduce
+2026-12-12 07:32:49 RESULT UCEncK2_red rc=1 secs=8 maxrss=2947497984 errors=1 stdaxioms=1 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK2_red.lean:35:62: error: Tactic `decide` failed to reduce
 2026-12-12 07:34:24 START UCEncKR
 2026-12-12 07:34:32 RESULT UCEncKR rc=0 secs=8 maxrss=2489597952 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:35:51 START UCEncK3
-2026-12-12 07:36:13 RESULT UCEncK3 rc=1 secs=22 maxrss=2859646976 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK3.lean:49:4: error: `UCEnc.eQL3` has already been declared
+2026-12-12 07:36:13 RESULT UCEncK3 rc=1 secs=22 maxrss=2859646976 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK3.lean:49:4: error: `UCEnc.eQL3` has already been declared
 2026-12-12 07:36:13 START UCEncK3_red
-2026-12-12 07:36:28 RESULT UCEncK3_red rc=1 secs=15 maxrss=2550661120 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK3_red.lean:49:4: error: `UCEnc.eQL3` has already been declared
+2026-12-12 07:36:28 RESULT UCEncK3_red rc=1 secs=15 maxrss=2550661120 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK3_red.lean:49:4: error: `UCEnc.eQL3` has already been declared
 2026-12-12 07:36:41 START UCEncK3
 2026-12-12 07:36:51 RESULT UCEncK3 rc=0 secs=10 maxrss=2982559744 errors=0 stdaxioms=0 sorry=0 native=0 firsterr=
 2026-12-12 07:36:52 START UCEncK3_red
-2026-12-12 07:37:04 RESULT UCEncK3_red rc=1 secs=12 maxrss=2918793216 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEncK3_red.lean:59:66: error: Tactic `decide` failed to reduce
+2026-12-12 07:37:04 RESULT UCEncK3_red rc=1 secs=12 maxrss=2918793216 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncK3_red.lean:59:66: error: Tactic `decide` failed to reduce
 2026-12-12 07:37:53 START UCEncAll
-2026-12-12 07:37:59 RESULT UCEncAll rc=1 secs=6 maxrss=2627272704 errors=3 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCEncAll.lean:30:102: error: Tactic `simp` failed with a nested error:
+2026-12-12 07:37:59 RESULT UCEncAll rc=1 secs=6 maxrss=2627272704 errors=3 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncAll.lean:30:102: error: Tactic `simp` failed with a nested error:
 2026-12-12 07:38:20 START UCEncAll
-2026-12-12 07:38:29 RESULT UCEncAll rc=1 secs=9 maxrss=2799714304 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCEncAll.lean:49:39: error: unsolved goals
+2026-12-12 07:38:29 RESULT UCEncAll rc=1 secs=9 maxrss=2799714304 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncAll.lean:49:39: error: unsolved goals
 2026-12-12 07:38:45 START UCEncAll
 2026-12-12 07:38:54 RESULT UCEncAll rc=0 secs=9 maxrss=2876817408 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:38:54 START UCEncAll_red
-2026-12-12 07:39:02 RESULT UCEncAll_red rc=1 secs=8 maxrss=2870362112 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCEncAll_red.lean:49:60: error: Tactic `decide` failed to reduce
+2026-12-12 07:39:02 RESULT UCEncAll_red rc=1 secs=8 maxrss=2870362112 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEncAll_red.lean:49:60: error: Tactic `decide` failed to reduce
 2026-12-12 07:45:03 START UCRedL61
-2026-12-12 07:45:24 RESULT UCRedL61 rc=1 secs=21 maxrss=2346434560 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCRedL61.lean:25:2: error: `simp` made no progress
+2026-12-12 07:45:24 RESULT UCRedL61 rc=1 secs=21 maxrss=2346434560 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedL61.lean:25:2: error: `simp` made no progress
 2026-12-12 07:45:31 START UCRedL61
 2026-12-12 07:45:35 RESULT UCRedL61 rc=0 secs=4 maxrss=2345680896 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 07:56:57 START UCRedAlg
-2026-12-12 07:57:03 RESULT UCRedAlg rc=1 secs=6 maxrss=2457845760 errors=2 stdaxioms=12 sorry=2 native=0 firsterr=r16/lean/enc/UCRedAlg.lean:48:106: error: No goals to be solved
+2026-12-12 07:57:03 RESULT UCRedAlg rc=1 secs=6 maxrss=2457845760 errors=2 stdaxioms=12 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedAlg.lean:48:106: error: No goals to be solved
 2026-12-12 07:57:21 START UCRedAlg
-2026-12-12 07:57:26 RESULT UCRedAlg rc=1 secs=5 maxrss=2455207936 errors=1 stdaxioms=12 sorry=1 native=0 firsterr=r16/lean/enc/UCRedAlg.lean:48:106: error: No goals to be solved
+2026-12-12 07:57:26 RESULT UCRedAlg rc=1 secs=5 maxrss=2455207936 errors=1 stdaxioms=12 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedAlg.lean:48:106: error: No goals to be solved
 2026-12-12 07:57:41 START UCRedAlg
 2026-12-12 07:57:50 RESULT UCRedAlg rc=0 secs=9 maxrss=2458779648 errors=0 stdaxioms=12 sorry=0 native=0 firsterr=
 2026-12-12 07:59:19 START UCRedLocal
-2026-12-12 07:59:24 RESULT UCRedLocal rc=1 secs=5 maxrss=2400419840 errors=2 stdaxioms=5 sorry=2 native=0 firsterr=r16/lean/enc/UCRedLocal.lean:25:41: error: unsolved goals
+2026-12-12 07:59:24 RESULT UCRedLocal rc=1 secs=5 maxrss=2400419840 errors=2 stdaxioms=5 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedLocal.lean:25:41: error: unsolved goals
 2026-12-12 08:00:08 START UCRedLocal
 2026-12-12 08:00:15 RESULT UCRedLocal rc=0 secs=7 maxrss=2395275264 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
 2026-12-12 08:00:35 START UCRedAlg_red
-2026-12-12 08:00:42 RESULT UCRedAlg_red rc=1 secs=7 maxrss=2322038784 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedAlg_red.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of t
+2026-12-12 08:00:42 RESULT UCRedAlg_red rc=1 secs=7 maxrss=2322038784 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedAlg_red.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of t
 2026-12-12 08:00:42 START UCRedLocal_red
-2026-12-12 08:00:45 RESULT UCRedLocal_red rc=1 secs=4 maxrss=2354970624 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
+2026-12-12 08:00:45 RESULT UCRedLocal_red rc=1 secs=4 maxrss=2354970624 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
 2026-12-12 08:01:06 START UCRedJensen
-2026-12-12 08:01:12 RESULT UCRedJensen rc=1 secs=6 maxrss=2443788288 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCRedJensen.lean:12:12: error(lean.unknownIdentifier): Unknown constant `Real.strictCon
+2026-12-12 08:01:12 RESULT UCRedJensen rc=1 secs=6 maxrss=2443788288 errors=2 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedJensen.lean:12:12: error(lean.unknownIdentifier): Unknown constant `Real.strictCon
 2026-12-12 08:01:37 START UCRedJensen
 2026-12-12 08:01:39 RESULT UCRedJensen rc=0 secs=2 maxrss=2447130624 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 08:01:50 START UCRedJensen_red
-2026-12-12 08:01:52 RESULT UCRedJensen_red rc=1 secs=2 maxrss=2448687104 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term
+2026-12-12 08:01:52 RESULT UCRedJensen_red rc=1 secs=2 maxrss=2448687104 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term
 2026-12-12 08:04:11 START UCRedAlg
 2026-12-12 08:04:17 RESULT UCRedAlg rc=0 secs=6 maxrss=2460712960 errors=0 stdaxioms=12 sorry=0 native=0 firsterr=
 2026-12-12 08:04:17 START UCRedLocal
@@ -91,20 +91,20 @@
 2026-12-12 08:04:55 START UCRedAlg
 2026-12-12 08:05:01 RESULT UCRedAlg rc=0 secs=6 maxrss=2457796608 errors=0 stdaxioms=12 sorry=0 native=0 firsterr=
 2026-12-12 08:05:01 START UCRedAlg_red
-2026-12-12 08:05:03 RESULT UCRedAlg_red rc=1 secs=2 maxrss=2373582848 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedAlg_red.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of t
+2026-12-12 08:05:03 RESULT UCRedAlg_red rc=1 secs=2 maxrss=2373582848 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedAlg_red.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of t
 2026-12-12 08:05:03 START UCRedLocal
 2026-12-12 08:05:05 RESULT UCRedLocal rc=0 secs=2 maxrss=2395684864 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
 2026-12-12 08:05:06 START UCRedLocal_red
-2026-12-12 08:05:07 RESULT UCRedLocal_red rc=1 secs=1 maxrss=2354888704 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
+2026-12-12 08:05:07 RESULT UCRedLocal_red rc=1 secs=1 maxrss=2354888704 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedLocal_red.lean:23:2: error: Type mismatch
 2026-12-12 08:05:07 START UCRedJensen_red
-2026-12-12 08:05:10 RESULT UCRedJensen_red rc=1 secs=3 maxrss=2447491072 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term
+2026-12-12 08:05:10 RESULT UCRedJensen_red rc=1 secs=3 maxrss=2447491072 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCRedJensen_red.lean:13:2: error: Type mismatch: After simplification, term
 2026-12-12 08:14:54 START UCConcave
 2026-12-12 08:14:54 START UCEntropy
-2026-12-12 08:15:12 RESULT UCConcave rc=1 secs=18 maxrss=2486779904 errors=1 stdaxioms=3 sorry=2 native=0 firsterr=r16/lean/enc/UCConcave.lean:26:4: error: Type mismatch
-2026-12-12 08:15:13 RESULT UCEntropy rc=1 secs=19 maxrss=2503901184 errors=4 stdaxioms=9 sorry=5 native=0 firsterr=r16/lean/enc/UCEntropy.lean:95:8: error(lean.unknownIdentifier): Unknown constant `Finset.sum_div`
+2026-12-12 08:15:12 RESULT UCConcave rc=1 secs=18 maxrss=2486779904 errors=1 stdaxioms=3 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCConcave.lean:26:4: error: Type mismatch
+2026-12-12 08:15:13 RESULT UCEntropy rc=1 secs=19 maxrss=2503901184 errors=4 stdaxioms=9 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEntropy.lean:95:8: error(lean.unknownIdentifier): Unknown constant `Finset.sum_div`
 2026-12-12 08:16:07 START UCEntropy
 2026-12-12 08:16:07 START UCConcave
-2026-12-12 08:16:13 RESULT UCConcave rc=1 secs=6 maxrss=2484862976 errors=1 stdaxioms=3 sorry=2 native=0 firsterr=r16/lean/enc/UCConcave.lean:30:2: error: `simp` made no progress
+2026-12-12 08:16:13 RESULT UCConcave rc=1 secs=6 maxrss=2484862976 errors=1 stdaxioms=3 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCConcave.lean:30:2: error: `simp` made no progress
 2026-12-12 08:16:13 RESULT UCEntropy rc=0 secs=6 maxrss=2515927040 errors=0 stdaxioms=9 sorry=0 native=0 firsterr=
 2026-12-12 08:16:28 START UCConcave
 2026-12-12 08:16:31 RESULT UCConcave rc=0 secs=3 maxrss=2493693952 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
@@ -112,53 +112,63 @@
 2026-12-12 08:18:56 START UCConcave_red
 2026-12-12 08:18:56 START UCEntropy2
 2026-12-12 08:18:56 START UCConcave2
-2026-12-12 08:19:01 RESULT UCEntropy_red rc=1 secs=5 maxrss=2444967936 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCEntropy_red.lean:6:2: error: Type mismatch
-2026-12-12 08:19:01 RESULT UCConcave_red rc=1 secs=5 maxrss=2441920512 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCConcave_red.lean:5:24: error: Application type mismatch: The argument
+2026-12-12 08:19:01 RESULT UCEntropy_red rc=1 secs=5 maxrss=2444967936 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCEntropy_red.lean:6:2: error: Type mismatch
+2026-12-12 08:19:01 RESULT UCConcave_red rc=1 secs=5 maxrss=2441920512 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCConcave_red.lean:5:24: error: Application type mismatch: The argument
 2026-12-12 08:19:01 RESULT UCEntropy2 rc=0 secs=5 maxrss=2485010432 errors=0 stdaxioms=6 sorry=0 native=0 firsterr=
 2026-12-12 08:19:08 RESULT UCConcave2 rc=0 secs=12 maxrss=2479915008 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
 2026-12-12 08:27:33 START UCProto
-2026-12-12 08:27:46 RESULT UCProto rc=1 secs=13 maxrss=2510897152 errors=4 stdaxioms=6 sorry=1 native=0 firsterr=r16/lean/enc/UCProto.lean:146:10: error: (deterministic) timeout at `whnf`, maximum number of heartb
+2026-12-12 08:27:46 RESULT UCProto rc=1 secs=13 maxrss=2510897152 errors=4 stdaxioms=6 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCProto.lean:146:10: error: (deterministic) timeout at `whnf`, maximum number of heartb
 2026-12-12 08:28:15 START UCProto
 2026-12-12 08:28:17 RESULT UCProto rc=0 secs=2 maxrss=2503016448 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
 2026-12-12 08:31:00 START UCProfile
-2026-12-12 08:31:06 RESULT UCProfile rc=1 secs=6 maxrss=2510651392 errors=2 stdaxioms=5 sorry=0 native=0 firsterr=r16/lean/enc/UCProfile.lean:69:32: error: unexpected token 'Π'; expected '_' or identifier
+2026-12-12 08:31:06 RESULT UCProfile rc=1 secs=6 maxrss=2510651392 errors=2 stdaxioms=5 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCProfile.lean:69:32: error: unexpected token 'Π'; expected '_' or identifier
 2026-12-12 08:31:15 START UCProfile
-2026-12-12 08:31:19 RESULT UCProfile rc=1 secs=4 maxrss=2514796544 errors=4 stdaxioms=6 sorry=1 native=0 firsterr=r16/lean/enc/UCProfile.lean:70:58: error: Invalid pattern variable: Variable name must be atomic, bu
+2026-12-12 08:31:19 RESULT UCProfile rc=1 secs=4 maxrss=2514796544 errors=4 stdaxioms=6 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCProfile.lean:70:58: error: Invalid pattern variable: Variable name must be atomic, bu
 2026-12-12 08:31:28 START UCProfile
 2026-12-12 08:31:34 RESULT UCProfile rc=0 secs=6 maxrss=2523054080 errors=0 stdaxioms=6 sorry=0 native=0 firsterr=
 2026-12-12 08:33:50 START UCProto2
 2026-12-12 08:33:54 RESULT UCProto2 rc=0 secs=4 maxrss=2459533312 errors=0 stdaxioms=2 sorry=0 native=0 firsterr=
 2026-12-12 08:33:54 START UCSeries
-2026-12-12 08:33:56 RESULT UCSeries rc=1 secs=2 maxrss=2491121664 errors=2 stdaxioms=5 sorry=4 native=0 firsterr=r16/lean/enc/UCSeries.lean:39:58: error: Type mismatch
+2026-12-12 08:33:56 RESULT UCSeries rc=1 secs=2 maxrss=2491121664 errors=2 stdaxioms=5 sorry=4 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCSeries.lean:39:58: error: Type mismatch
 2026-12-12 08:34:05 START UCSeries
 2026-12-12 08:34:07 RESULT UCSeries rc=0 secs=2 maxrss=2503229440 errors=0 stdaxioms=5 sorry=0 native=0 firsterr=
 2026-12-12 08:35:25 START UCSeries2
 2026-12-12 08:35:30 RESULT UCSeries2 rc=0 secs=5 maxrss=2489237504 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
 2026-12-12 08:35:51 START UCProto_red
-2026-12-12 08:35:53 RESULT UCProto_red rc=1 secs=2 maxrss=2445737984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProto_red.lean:7:47: error: Type mismatch
+2026-12-12 08:35:53 RESULT UCProto_red rc=1 secs=2 maxrss=2445737984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCProto_red.lean:7:47: error: Type mismatch
 2026-12-12 08:35:53 START UCProfile_red
-2026-12-12 08:35:56 RESULT UCProfile_red rc=1 secs=3 maxrss=2470854656 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProfile_red.lean:8:2: error: Type mismatch
+2026-12-12 08:35:56 RESULT UCProfile_red rc=1 secs=3 maxrss=2470854656 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCProfile_red.lean:8:2: error: Type mismatch
 2026-12-12 08:35:56 START UCSeries_red
-2026-12-12 08:35:58 RESULT UCSeries_red rc=1 secs=2 maxrss=2443624448 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCSeries_red.lean:4:90: error: Type mismatch
+2026-12-12 08:35:58 RESULT UCSeries_red rc=1 secs=2 maxrss=2443624448 errors=2 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCSeries_red.lean:4:90: error: Type mismatch
 2026-12-12 08:37:32 START UCBeta
-2026-12-12 08:37:39 RESULT UCBeta rc=1 secs=7 maxrss=2778480640 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCBeta.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pat
+2026-12-12 08:37:39 RESULT UCBeta rc=1 secs=7 maxrss=2778480640 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCBeta.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pat
 2026-12-12 08:37:51 START UCBeta
-2026-12-12 08:37:55 RESULT UCBeta rc=1 secs=4 maxrss=2777677824 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=r16/lean/enc/UCBeta.lean:47:43: error: No goals to be solved
+2026-12-12 08:37:55 RESULT UCBeta rc=1 secs=4 maxrss=2777677824 errors=1 stdaxioms=1 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCBeta.lean:47:43: error: No goals to be solved
 2026-12-12 08:38:03 START UCBeta
 2026-12-12 08:38:05 RESULT UCBeta rc=0 secs=3 maxrss=2789294080 errors=0 stdaxioms=1 sorry=0 native=0 firsterr=
 2026-12-12 08:38:24 START UCBeta_red
-2026-12-12 08:38:34 RESULT UCBeta_red rc=1 secs=10 maxrss=2756591616 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCBeta_red.lean:9:43: error: Type mismatch
+2026-12-12 08:38:34 RESULT UCBeta_red rc=1 secs=10 maxrss=2756591616 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCBeta_red.lean:9:43: error: Type mismatch
 2026-12-12 08:38:34 START UCProto2_red
-2026-12-12 08:38:37 RESULT UCProto2_red rc=1 secs=3 maxrss=2443689984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCProto2_red.lean:10:2: error: Type mismatch
+2026-12-12 08:38:37 RESULT UCProto2_red rc=1 secs=3 maxrss=2443689984 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCProto2_red.lean:10:2: error: Type mismatch
 2026-12-12 08:49:47 START UCCouple
-2026-12-12 08:49:54 RESULT UCCouple rc=1 secs=8 maxrss=2556313600 errors=8 stdaxioms=7 sorry=5 native=0 firsterr=r16/lean/enc/UCCouple.lean:112:17: error: Tactic `rewrite` failed: motive is not type correct:
+2026-12-12 08:49:54 RESULT UCCouple rc=1 secs=8 maxrss=2556313600 errors=8 stdaxioms=7 sorry=5 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCCouple.lean:112:17: error: Tactic `rewrite` failed: motive is not type correct:
 2026-12-12 08:50:50 START UCCouple
-2026-12-12 08:50:57 RESULT UCCouple rc=1 secs=7 maxrss=2563489792 errors=1 stdaxioms=7 sorry=1 native=0 firsterr=r16/lean/enc/UCCouple.lean:379:16: error: unsolved goals
+2026-12-12 08:50:57 RESULT UCCouple rc=1 secs=7 maxrss=2563489792 errors=1 stdaxioms=7 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCCouple.lean:379:16: error: unsolved goals
 2026-12-12 08:51:16 START UCCouple
 2026-12-12 08:51:19 RESULT UCCouple rc=0 secs=3 maxrss=2580365312 errors=0 stdaxioms=7 sorry=0 native=0 firsterr=
 2026-12-12 08:54:10 START UCCouple2
 2026-12-12 08:54:17 RESULT UCCouple2 rc=0 secs=7 maxrss=2535964672 errors=0 stdaxioms=4 sorry=0 native=0 firsterr=
 2026-12-12 08:54:34 START UCCouple_red
-2026-12-12 08:54:39 RESULT UCCouple_red rc=1 secs=5 maxrss=2444443648 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCCouple_red.lean:8:2: error: Type mismatch
+2026-12-12 08:54:39 RESULT UCCouple_red rc=1 secs=5 maxrss=2444443648 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCCouple_red.lean:8:2: error: Type mismatch
 2026-12-12 08:54:39 START UCCouple2_red
-2026-12-12 08:54:41 RESULT UCCouple2_red rc=1 secs=2 maxrss=2471149568 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=r16/lean/enc/UCCouple2_red.lean:12:2: error: Type mismatch
+2026-12-12 08:54:41 RESULT UCCouple2_red rc=1 secs=2 maxrss=2471149568 errors=1 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCCouple2_red.lean:12:2: error: Type mismatch
+2026-12-12 09:07:54 START UCJ
+2026-12-12 09:11:25 RESULT UCJ rc=1 secs=211 maxrss=4960616448 errors=10 stdaxioms=0 sorry=0 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJ.lean:45:46: error: unsolved goals
+2026-12-12 09:12:19 START UCJ
+2026-12-12 09:13:25 RESULT UCJ rc=0 secs=66 maxrss=6145556480 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
+2026-12-12 09:13:34 START UCJ_red
+2026-12-12 09:13:52 RESULT UCJ_red rc=1 secs=18 maxrss=6085033984 errors=11 stdaxioms=2 sorry=2 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJ_red.lean:131:33: error: Application type mismatch: The argument
+2026-12-12 09:14:38 START UCJ2
+2026-12-12 09:16:19 RESULT UCJ2 rc=0 secs=102 maxrss=5737906176 errors=0 stdaxioms=3 sorry=0 native=0 firsterr=
+2026-12-12 09:16:19 START UCJ2_red
+2026-12-12 09:17:05 RESULT UCJ2_red rc=1 secs=46 maxrss=5402411008 errors=1 stdaxioms=3 sorry=1 native=0 firsterr=/Users/arhancanli/quantavane-hq/research/tier2/union-closed/r16/lean/enc/UCJ2_red.lean:18:39: error: linarith failed to find a contradiction
